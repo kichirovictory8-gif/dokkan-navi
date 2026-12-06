@@ -1,5 +1,5 @@
 /* オフライン用 Service Worker。ファイルを更新したら VERSION を上げる */
-const VERSION = 'navi-v2';
+const VERSION = 'navi-v3';
 const FILES = ['./', './index.html', './data.js', './app.js', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

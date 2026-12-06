@@ -10,7 +10,6 @@
   const MOD_TYPES = { turnUp: 'ターンごとATK+v%', counterUp: 'カウンターごとATK+v%', hpUp: '敵HP th%以下でATK+v%', firstTurns: '最初のturnsターンATK+v%' };
   const SMOD_TYPES = { hpDefDown: '敵HP th%以下で味方DEF-v%', flagDefDown: '旗中は味方DEF-v%' };
   const TAC_W = { always: '常に', ehpGT: '敵HPが閾値より上', ehpLE: '敵HPが閾値以下', flagOn: '旗あり', flagOff: '旗なし', odd: '奇数ターン', even: '偶数ターン' };
-  const TKEYS = [['atk', '攻撃'], ['hit', '被弾'], ['orb', '気玉'], ['rb', '虹気玉'], ['sp', '必殺12-17'], ['ult', '超必殺18+']];
 
   /* ---------- 小道具 ---------- */
   const clone = o => JSON.parse(JSON.stringify(o));
@@ -40,7 +39,9 @@
     const c = lib.chars[id];
     return { uid: uid(), id, def: null, link: 0, cal: 1, leadPct: 0, form: c && c.forms[0] ? c.forms[0].key : '' };
   }
-  function newBM() { return { turn: zeroT(), cumAtk: 0, cumHit: 0, stacks: {} }; }
+  function newBM() { return { turn: zeroT(), cumAtk: 0, cumHit: 0, perm: {}, mode: 'none' }; }
+  // このターンの行動(必殺はモードから)
+  function turnOf(x) { const t = Object.assign(zeroT(), x.turn); t.sp = x.mode === 'sp' ? 1 : 0; t.ult = x.mode === 'ult' ? 1 : 0; return t; }
   function firstStage(ev) { const k = Object.keys((ev && ev.stages) || {}).map(Number).sort((a, b) => a - b); return k.length ? k[0] : 1; }
   function newBattle(st, evId) {
     evId = evId && st.lib.events[evId] ? evId : Object.keys(st.lib.events)[0] || '';
@@ -68,7 +69,17 @@
     if (!st.battle) newBattle(st);
     const b = st.battle;
     b.mem = b.mem || {};
-    st.team.forEach(m => { if (!b.mem[m.uid]) b.mem[m.uid] = newBM(); });
+    st.team.forEach(m => {
+      if (!b.mem[m.uid]) b.mem[m.uid] = newBM();
+      const x = b.mem[m.uid], c = st.lib.chars[m.id];
+      if (!x.perm) {   // 旧形式(必殺の回数)から積み上げDEF%へ
+        x.perm = {};
+        Object.entries(x.stacks || {}).forEach(([k, q]) => { const f = c && c.forms.find(z => z.key === k); if (f) { const a = num(f.sp && f.sp.perm), u = num(f.ult && f.ult.perm); x.perm[k] = num(q.sp) * a + num(q.ult) * u + num(q.any) * Math.max(a, u); } });
+        delete x.stacks;
+      }
+      if (!x.mode) x.mode = 'none';
+      x.turn = Object.assign(zeroT(), x.turn, { sp: 0, ult: 0 });
+    });
     const uids = st.team.map(m => m.uid);
     b.field = predict(st, b.T || 1);
     return st;
@@ -140,7 +151,7 @@
   function ctxFor(st, m, over) {
     over = over || {};
     const b = st.battle, x = bm(st, m.uid);
-    const t = Object.assign(zeroT(), over.t || x.turn);
+    const t = Object.assign(zeroT(), over.t || turnOf(x));
     return { st, m, t, cumAtk: x.cumAtk, cumHit: x.cumHit, firstT: firstAppear(st, m.uid, b.T), T: b.T, hp: hpPct(b), field: over.field || b.field || [], future: !!over.future };
   }
   function condCount(e, cx) {
@@ -204,7 +215,7 @@
     let s = 0;
     field.forEach(u => {
       const o = memByUid(st, u), of = frm(st, o); if (!of) return;
-      const t = u === selfUid && selfT ? selfT : bm(st, u).turn;
+      const t = u === selfUid && selfT ? selfT : turnOf(bm(st, u));
       s += num(t.sp) * num(of.sp && of.sp.ally) + num(t.ult) * num(of.ult && of.ult.ally);
     });
     return s;
@@ -225,17 +236,14 @@
     const prov = !has(m.def);
     const base = prov ? num(c.def) : num(m.def);
     const lp = leaderPct(st, m);
-    const stk = x.stacks[f.key] || { sp: 0, ult: 0 };
-    const nSp = (over.noPerm ? 0 : stk.sp) + t.sp, nUlt = (over.noPerm ? 0 : stk.ult) + t.ult;
     const sp = f.sp || {}, ul = f.ult || {};
-    const anyV = num(stk.any) * Math.max(num(sp.perm), num(ul.perm));
-    const perm = nSp * num(sp.perm) + nUlt * num(ul.perm) + (over.noPerm ? 0 : anyV);
-    const permNow = num(stk.sp) * num(sp.perm) + num(stk.ult) * num(ul.perm) + anyV;
+    const permNow = num((x.perm || {})[f.key]);
+    const perm = (over.noPerm ? 0 : permNow) + t.sp * num(sp.perm) + t.ult * num(ul.perm);
     const turn = t.sp * num(sp.turn) + t.ult * num(ul.turn) + allyTurn(st, ev.cx.field, m.uid, t);
     const sm = over.noStage ? { mul: 1, notes: [] } : stageDefMul(st, curStage(st));
     const cal = over.noCal ? 1 : (num(m.cal, 1) || 1);
     const def = base * (1 + lp.pct / 100) * (1 + ev.add / 100) * (1 + ev.mul / 100) * (1 + num(st.memPct) / 100) * (1 + num(m.link) / 100) * cal * (1 + (perm + turn) / 100) * sm.mul;
-    return { def: Math.floor(def + 1e-6), base, prov, L: lp.pct, Lprov: lp.prov, add: ev.add, mul: ev.mul, sup: ev.sup, red: ev.red, guard: ev.guard, perm, permNow, turn, stageMul: sm.mul, stageNotes: sm.notes, cal, notes: ev.notes, stk, form: f };
+    return { def: Math.floor(def + 1e-6), base, prov, L: lp.pct, Lprov: lp.prov, add: ev.add, mul: ev.mul, sup: ev.sup, red: ev.red, guard: ev.guard, perm, permNow, turn, stageMul: sm.mul, stageNotes: sm.notes, cal, notes: ev.notes, form: f };
   }
   // 被ダメ = max(0, 敵ATK×乱数×(1−軽減)[×0.8] − DEF)[×0.5]
   function dmgOf(atkMan, d, rnd) {
@@ -338,7 +346,7 @@
     if (b.hpMax <= 0) out.push({ c: 'wn', t: 'HPを入れると、倒れる危険があるかを判定します。' });
     // 攻撃順(行動でDEFが伸びる倍率が大きい順)
     const ord = rows.map(r => {
-      const x = bm(st, r.m.uid).turn;
+      const x = turnOf(bm(st, r.m.uid));
       const acted = x.atk + x.sp + x.ult > 0;
       const t1 = acted ? x : Object.assign(zeroT(), { atk: 1, sp: 1, orb: x.orb, rb: x.rb });
       const d0 = calcDef(st, r.m, { t: Object.assign(zeroT(), { orb: x.orb, rb: x.rb }) }).def;
@@ -348,7 +356,7 @@
     if (ord.length > 1) out.push({ c: '', t: '攻撃する順:' + ord.map(o => nameOf(st, o.r.m)).join(' → ') });
     // 気玉(1個増やしたときのDEFの伸びが大きい順)
     const orb = rows.map(r => {
-      const x = bm(st, r.m.uid).turn, d0 = calcDef(st, r.m).def;
+      const x = turnOf(bm(st, r.m.uid)), d0 = calcDef(st, r.m).def;
       const g = calcDef(st, r.m, { t: Object.assign({}, x, { orb: x.orb + 1 }) }).def - d0;
       const gr = calcDef(st, r.m, { t: Object.assign({}, x, { rb: x.rb + 1 }) }).def - d0;
       return { r, g, gr };
@@ -378,24 +386,147 @@
       const sp = num(f.sp && f.sp.perm), ul = num(f.ult && f.ult.perm), step = Math.max(sp, ul);
       if (step <= 0) return;
       const d = calcDef(st, m, { t: zeroT(), noPerm: true, noStage: true, future: true });
-      const stk = bm(st, m.uid).stacks[f.key] || { sp: 0, ult: 0 };
-      const permNow = num(stk.sp) * sp + num(stk.ult) * ul + num(stk.any) * step;
+      const permNow = num((bm(st, m.uid).perm || {})[f.key]);
       const res = out.targets.map(tg => {
         const need = Math.ceil(tg.s * 1e4 * 1.03 * (1 - d.red / 100) * (d.guard ? 0.8 : 1));
         const P = d.def > 0 ? Math.max(0, (need / d.def - 1) * 100) : Infinity;
         const total = isFinite(P) ? Math.ceil(P / step - 1e-9) : Infinity;
         const remain = isFinite(P) ? Math.max(0, Math.ceil((P - permNow) / step - 1e-9)) : Infinity;
-        return { need, P, total, remain };
+        return { need, P, total, remain, remainPct: isFinite(P) ? Math.max(0, P - permNow) : Infinity };
       });
-      out.members.push({ m, f, step, by: ul >= sp ? '超必殺' : '必殺', permNow, cnt: num(stk.sp) + num(stk.ult) + num(stk.any), base: d.def, res });
+      out.members.push({ m, f, step, by: ul >= sp ? '超必殺' : '必殺', permNow, base: d.def, res });
     });
     return out;
+  }
+
+  /* ---------- 貼り付けた文の読み取り(スマホの文字認識でコピーした文を効果に変える) ---------- */
+  function normText(t) {
+    return String(t || '')
+      .replace(/[０-９Ａ-Ｚａ-ｚ]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+      .replace(/％/g, '%').replace(/（/g, '(').replace(/）/g, ')').replace(/＋/g, '+').replace(/『/g, '「').replace(/』/g, '」')
+      .replace(/\r/g, '').replace(/[ \t　]+/g, '');
+  }
+  const catsIn = s => (String(s).match(/「([^」]+)」/g) || []).map(x => x.slice(1, -1));
+  const EFF_WORD = /UP|上昇|軽減|ガード|回避|見極め|無効化/;
+  const DEF_WORD = /DEF|軽減|ガード|回避|見極め|無効化/;
+  function probOf(s) {
+    const m = s.match(/(\d+)%の確率/); if (m) return +m[1];
+    if (/超高確率/.test(s)) return 70; if (/高確率/.test(s)) return 50; if (/低確率/.test(s)) return 10;
+    return null;
+  }
+  // 条件の判定。返り値 [条件, パラメータ] / 未対応は ['?', 理由]
+  function condOf(s) {
+    let m;
+    if ((m = s.match(/登場から(\d+)ターン/))) return ['early', +m[1]];
+    if (/虹気玉(を)?1個(取得)?につき|虹気玉1個につき/.test(s)) return ['perRainbow'];
+    if (/気玉(を)?1個(取得)?につき|気玉1個につき/.test(s)) return ['perOrb'];
+    if (/攻撃を受けるたび|被弾するたび/.test(s)) return ['perHit'];
+    if ((m = s.match(/(\d+)回以上攻撃/))) return ['attacksGE', +m[1]];
+    if (/攻撃するたび/.test(s)) return ['perAttack'];
+    if (/必殺技(を)?発動(時|すると|するたび)|必殺技発動時/.test(s)) return ['onSuper'];
+    if ((m = s.match(/HP(\d+)%以上/))) return m[1] === '50' ? ['hp50'] : ['?', 'HP' + m[1] + '%以上'];
+    if ((m = s.match(/HP(\d+)%以下/))) return m[1] === '70' ? ['hp70le'] : ['?', 'HP' + m[1] + '%以下'];
+    if (/場の(味方|キャラ)全員が/.test(s)) return ['allCat', catsIn(s.split(/全員が/)[1] || '').join('|')];
+    if (/場に「|場の味方に「|カテゴリの味方がいる/.test(s)) return ['allyCat', catsIn(s.split(/いる/)[0]).join('|')];
+    if (/攻撃時|攻撃する(時|際|とき)/.test(s)) return ['onAct'];
+    if (/ターン終了時|とどめ|回避すると|ガードすると|チャージ|攻撃を受けると|敵の数|ターン経過/.test(s)) return ['?', '未対応の条件'];
+    return null;
+  }
+  const MUL_CONDS = ['perHit', 'perAttack', 'onSuper', 'onAct'];
+  function parsePassive(text) {
+    const rows = [], miss = [];
+    let ctx = null;
+    normText(text).split(/\n|。/).map(s => s.replace(/^[・●■◆◇○\-*]+/, '')).filter(Boolean).forEach(line => {
+      if (!EFF_WORD.test(line)) { const c = condOf(line); ctx = c || null; return; }   // 条件だけの見出し行
+      if (!DEF_WORD.test(line)) return;                                                  // ATKや気力だけの行は関係ない
+      let local = '', lineC = null;
+      line.split('、').forEach(p => {
+        if (!EFF_WORD.test(p)) { local += p; return; }
+        if (!DEF_WORD.test(p)) { local = ''; return; }
+        const src = (local ? local + '、' : '') + p;
+        const c = condOf(local + p) || lineC || ctx || ['always'];
+        lineC = c;
+        local = '';
+        if (c[0] === '?') { miss.push(src + '(' + c[1] + ')'); return; }
+        const capM = p.match(/最大(\d+)%/), cap = capM ? +capM[1] : null, P = c[1] == null ? null : c[1];
+        let m;
+        if (/ガード/.test(p)) rows.push({ e: ['guard', c[0], null, null, P], src });
+        else if ((m = p.match(/(\d+)%軽減/) || p.match(/ダメージを(\d+)%/))) rows.push({ e: ['red', c[0], +m[1], cap, P], src });
+        else if (/回避|見極め/.test(p)) { const v = probOf(p); if (v == null) miss.push(src + '(確率が不明)'); else rows.push({ e: ['evade', c[0], v, null, /見極め/.test(p) ? '必殺見極め' : '回避'], src }); }
+        else if (/無効化/.test(p)) { const v = probOf(p); if (v == null) miss.push(src + '(確率が不明)'); else rows.push({ e: ['nullify', c[0], v, null, '必殺'], src }); }
+        else if ((m = p.match(/DEF(?:が)?(\d+)%(?:UP|上昇)/))) {
+          const v = +m[1];
+          if (/味方全員|味方の/.test(p) && c[0] !== 'allCat') { const cs = catsIn(p.split('味方')[0]); rows.push({ e: ['allyDef', c[0] === 'always' ? 'always' : c[0], v, cap, cs.length ? cs.join('|') : '*'], src }); }
+          else rows.push({ e: [MUL_CONDS.includes(c[0]) ? 'mul' : 'add', c[0], v, cap, P], src });
+        } else miss.push(src + '(数値が読めません)');
+      });
+    });
+    return { rows, miss };
+  }
+  // 必殺技の追加効果: 上昇30・大幅50・超大幅100。ターン指定ありは1ターン、なしは積み上げ、味方全員は味方
+  function parseSuper(text) {
+    const v = { perm: 0, turn: 0, ally: 0 }, src = [];
+    normText(text).split(/、|。|\n/).forEach(p => {
+      if (!/DEF/.test(p) || !/上昇|UP/.test(p)) return;
+      const nm = p.match(/DEF(\d+)%/);
+      const lv = nm ? +nm[1] : /超大幅/.test(p) ? 100 : /大幅/.test(p) ? 50 : 30;
+      if (/味方全員|味方の/.test(p)) v.ally += lv;
+      else if (/\dターン|そのターン/.test(p) && !/∞|無限/.test(p)) v.turn += lv;
+      else v.perm += lv;
+      src.push(p);
+    });
+    return { v, src };
+  }
+  // リーダースキル:「A」または「B」カテゴリの…DEF170%UP、さらに「C」カテゴリなら…DEF50%UP
+  function parseLeader(text) {
+    const rules = [];
+    normText(text).split(/。|\n/).filter(Boolean).forEach(sent => {
+      const parts = sent.split(/、?さらに/), main = parts[0], bonus = parts[1];
+      const dm = main.match(/DEF(\d+)%UP/); if (!dm) return;
+      const r = { cats: /カテゴリ/.test(main) ? catsIn(main.split('カテゴリ')[0]) : [], def: +dm[1] };
+      const am = main.match(/(技|速|知|力|体)属性/g);
+      if (am && !/全属性/.test(main)) r.attr = am.map(x => x[0]);
+      if (/全属性/.test(main) && !r.cats.length) r.all = 1;
+      if (bonus) { const bm2 = bonus.match(/DEF(\d+)%UP/); if (bm2) r.bonus = { cats: catsIn(bonus.split('カテゴリ')[0]), def: +bm2[1] }; }
+      rules.push(r);
+    });
+    return rules;
+  }
+  const effLabel = e => EFF_TYPES[e[0]] + '・' + CONDS[e[1]] + (has(e[4]) ? '(' + e[4] + ')' : '') + (has(e[2]) ? ' ' + e[2] + '%' : '') + (has(e[3]) ? '(最大' + e[3] + '%)' : '');
+  const missHtml = miss => miss.length ? '<p class="note">読み取れなかった文(必要なら下の「効果」に手で入れてください):</p><ul class="miss">' + miss.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '';
+
+  /* ---------- アイコンの切り抜き ---------- */
+  let CROP = null, cropDrag = null;
+  function openCrop(file) {
+    const img = new Image();
+    img.onload = () => { CROP = { img, z: 1, x: 0, y: 0 }; renderData(); drawCrop(); };
+    img.src = URL.createObjectURL(file);
+  }
+  function drawImgTo(g, size) {
+    const im = CROP.img, k = size / 280, sc = Math.max(size / im.width, size / im.height) * CROP.z;
+    g.fillStyle = '#fff'; g.fillRect(0, 0, size, size);
+    g.drawImage(im, size / 2 - im.width * sc / 2 + CROP.x * k, size / 2 - im.height * sc / 2 + CROP.y * k, im.width * sc, im.height * sc);
+  }
+  function drawCrop() {
+    const cv = $('#cropCv'); if (!cv || !CROP) return;
+    const g = cv.getContext && cv.getContext('2d'); if (!g) return;
+    drawImgTo(g, 280);
+    g.save(); g.fillStyle = 'rgba(255,255,255,.65)'; g.beginPath(); g.rect(0, 0, 280, 280); g.arc(140, 140, 136, 0, Math.PI * 2, true); g.fill(); g.restore();
+    g.strokeStyle = '#e2700a'; g.lineWidth = 3; g.beginPath(); g.arc(140, 140, 136, 0, Math.PI * 2); g.stroke();
+  }
+  function cropToIcon() {
+    const out = document.createElement('canvas'); out.width = out.height = 128;
+    const g = out.getContext && out.getContext('2d'); if (!g) return null;
+    drawImgTo(g, 128);
+    return out.toDataURL('image/jpeg', 0.85);
   }
 
   /* ---------- 描画 ---------- */
   const $ = (s, r) => (r || document).querySelector(s);
   function toast(msg) { const t = $('#toast'); if (!t) return; t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 1800); }
-  const icon = (c, cls) => '<span class="ic ' + (cls || '') + '" style="background:' + (ATTR_COLOR[c && c.attr] || '#555') + '">' + esc(c ? c.icon || c.name.slice(0, 2) : '?') + '</span>';
+  const icon = (c, cls) => (c && c.img)
+    ? '<span class="ic img ' + (cls || '') + '" style="box-shadow:0 0 0 2px ' + (ATTR_COLOR[c.attr] || '#999') + '"><img src="' + esc(c.img) + '" alt=""></span>'
+    : '<span class="ic ' + (cls || '') + '" style="background:' + (ATTR_COLOR[c && c.attr] || '#888') + '">' + esc(c ? c.icon || (c.name || '?').slice(0, 2) : '?') + '</span>';
   const opts = (o, v) => Object.entries(o).map(([k, t]) => '<option value="' + esc(k) + '"' + (String(k) === String(v == null ? '' : v) ? ' selected' : '') + '>' + esc(t) + '</option>').join('');
   const stp = (k, v, label) => '<label class="f">' + esc(label) + '<div class="stp"><button data-act="step" data-k="' + k + '" data-d="-1" aria-label="' + esc(label) + 'を減らす">−</button><span class="v">' + v + '</span><button data-act="step" data-k="' + k + '" data-d="1" aria-label="' + esc(label) + 'を増やす">＋</button></div></label>';
   const lvBadge = lv => '<span class="lv lv-' + lv + '">' + lv + '</span>';
@@ -409,17 +540,17 @@
     if (curTab === 'data') renderData();
   }
 
-  const LBL = { atk: '攻撃(必殺含む)', hit: '被弾', orb: '気玉', rb: '虹気玉', sp: '必殺', ult: '超必殺' };
-  // そのキャラの計算に使う入力だけを出す
-  function relevantKeys(f) {
-    const cs = new Set((f.eff || []).map(e => e[1])), k = [];
-    if (cs.has('perAttack') || cs.has('attacksGE') || cs.has('onAct')) k.push('atk');
-    if (cs.has('perHit')) k.push('hit');
-    if (cs.has('perOrb')) k.push('orb');
-    if (cs.has('perRainbow')) k.push('rb');
+  const LBL = { atk: '攻撃(必殺含む)', hit: '被弾', orb: '気玉', rb: '虹気玉' };
+  // そのキャラの計算に使う入力欄。形態の inputs があればそれを使い、なければ効果から決める
+  function inputsOf(f) {
+    if (Array.isArray(f.inputs)) return { keys: ['atk', 'hit', 'orb', 'rb'].filter(k => f.inputs.includes(k)), sup: f.inputs.includes('sup') };
+    const cs = new Set((f.eff || []).map(e => e[1])), keys = [];
+    if (cs.has('perAttack') || cs.has('attacksGE') || cs.has('onAct')) keys.push('atk');
+    if (cs.has('perHit')) keys.push('hit');
+    if (cs.has('perOrb')) keys.push('orb');
+    if (cs.has('perRainbow')) keys.push('rb');
     const sup = ['perm', 'turn', 'ally'].some(q => num(f.sp && f.sp[q]) || num(f.ult && f.ult[q])) || cs.has('onSuper');
-    if (sup) k.push('sp', 'ult');
-    return k;
+    return { keys, sup };
   }
   const permStep = f => Math.max(num(f.sp && f.sp.perm), num(f.ult && f.ult.perm));
   const srow = (k, v, label) => '<div class="srow"><span>' + esc(label) + '</span><button data-act="step" data-k="' + k + '" data-d="-1" aria-label="' + esc(label) + 'を減らす">−</button><b>' + v + '</b><button data-act="step" data-k="' + k + '" data-d="1" aria-label="' + esc(label) + 'を増やす">＋</button></div>';
@@ -471,7 +602,7 @@
 
     // 場の3体
     rows.forEach(r => {
-      const m = r.m, c = chr(st, m), d = r.d, x = bm(st, m.uid), keys = relevantKeys(d.form);
+      const m = r.m, c = chr(st, m), d = r.d, x = bm(st, m.uid), io = inputsOf(d.form), keys = io.keys, step = permStep(d.form);
       const fOpts = {}; c.forms.forEach(f => { fOpts[f.key] = f.name; });
       const lf = (st.lead[0] === m.uid ? '<span class="badge">L</span>' : '') + (st.lead[1] === m.uid ? '<span class="badge">F</span>' : '');
       const multi = r.rows.some(e => e.ds && e.x > 1);
@@ -480,8 +611,15 @@
       h += lvBadge(r.lv) + '</div>';
       h += '<div class="kpi"><div><span class="sub">行動後のDEF</span><b class="big">' + fmt(d.def) + '</b>' + (d.prov || d.Lprov ? '<span class="badge prov">仮</span>' : '') + '</div>';
       h += '<div><span class="sub">必殺を受けると' + (multi ? '(2回分)' : '') + '</span><b class="big dmg-' + r.lv + '">' + (r.worst === 0 ? '0 完封' : man(r.worst)) + '</b></div></div>';
-      if (keys.length) h += '<div class="steps">' + keys.map(k => srow('t.' + m.uid + '.' + k, x.turn[k], LBL[k])).join('') + '</div>';
-      else h += '<p class="note">このキャラは入力しなくても計算できます。</p>';
+      let inn = keys.map(k => srow('t.' + m.uid + '.' + k, x.turn[k], LBL[k])).join('');
+      if (step > 0) inn += '<label class="srow"><span>積み上げDEF%</span><input class="pin" data-bind="cum.' + m.uid + '.perm" inputmode="decimal" value="' + Math.round(d.permNow) + '"></label>';
+      if (inn) h += '<div class="steps">' + inn + '</div>';
+      if (io.sup) {
+        h += '<div class="seg"><span>このターンの必殺</span>' + [['none', 'なし'], ['sp', '必殺'], ['ult', '超必殺']].map(([v, lb]) => '<button data-act="mode" data-u="' + m.uid + '" data-v="' + v + '" class="' + (x.mode === v ? 'on' : '') + '">' + lb + '</button>').join('') + '</div>';
+        const add = x.mode === 'sp' ? num(d.form.sp && d.form.sp.perm) : x.mode === 'ult' ? num(d.form.ult && d.form.ult.perm) : 0;
+        if (add > 0) h += '<p class="note">このまま次のターンへ進むと、積み上げDEF%に+' + add + '%を足します。</p>';
+      }
+      if (!inn && !io.sup) h += '<p class="note">このキャラは入力しなくても計算できます。</p>';
       h += '<details class="more"><summary>くわしく</summary><table><tr><th>敵</th><th>通常</th><th>必殺</th><th>完封DEF</th></tr>';
       r.rows.forEach(e => {
         h += '<tr><td>' + esc(e.lb) + (e.a.up ? ' +' + fmt(e.a.up) + '%' : '') + '</td><td>' + (e.dn ? man(e.dn.dmg) : '-') + '</td><td>' + (e.ds ? man(e.ds.dmg) + (e.x > 1 ? '×' + e.x : '') : '-') + '</td><td>' + (e.ds ? fmt(e.ds.need) : '-') + '</td></tr>';
@@ -500,22 +638,22 @@
       h += '<div class="card"><h2>無限上昇の目標</h2><p class="note">' + tg.targets.map(t => t.lb + ':' + t.k + '戦目 必殺' + man(t.s * 1e4) + (t.open ? '+α' : '')).join(' / ') + '</p>';
       if (!tg.members.length) h += '<p class="note">いまの形態で積み上げ効果を持つキャラはいません。</p>';
       tg.members.forEach(mm => {
-        h += '<div class="goal"><div><b>' + esc(nameOf(st, mm.m)) + '</b> <span class="sub">いま' + mm.cnt + '回</span></div><div>' + mm.res.map((r, i) => '<span class="gl">' + tg.targets[i].lb + ' ' + (!isFinite(r.total) ? '計算不可' : r.remain === 0 ? '<b class="okc">達成</b>' : 'あと<b class="hl">' + r.remain + '</b>回') + '</span>').join('') + '</div></div>';
+        h += '<div class="goal"><div><b>' + esc(nameOf(st, mm.m)) + '</b> <span class="sub">いま+' + fmt(mm.permNow) + '%(' + mm.by + '1回+' + mm.step + '%)</span></div><div>' + mm.res.map((r, i) => '<span class="gl">' + tg.targets[i].lb + ' ' + (!isFinite(r.total) ? '計算不可' : r.remainPct <= 0 ? '<b class="okc">達成</b>' : 'あと<b class="hl">+' + fmt(Math.ceil(r.remainPct)) + '%</b>') + '</span>').join('') + '</div></div>';
       });
-      h += '<p class="note">素のDEFで必殺を完封できる回数です。持続は999ターンの扱い(99ターンという記述もあり未確定)。</p></div>';
+      h += '<p class="note">素のDEFで必殺を完封するのに必要な積み上げDEF%との差です。持続は999ターンの扱い(99ターンという記述もあり未確定)。</p></div>';
     }
 
     // 途中から始める
-    h += '<details class="card"><summary>途中から始める・これまでの回数を直す</summary><p class="note">上でステージと通算ターンを合わせてから、各キャラのこれまでの回数を入れてください。必殺は超必殺と区別せず、DEFが積み上がる必殺を撃った回数を入れます。</p>';
+    h += '<details class="card"><summary>途中から始める・これまでの値を直す</summary><p class="note">上でステージと通算ターンを合わせてから、各キャラのいまの積み上げDEF%と、これまでの回数を入れてください。</p>';
     st.team.forEach(m => {
       const f = frm(st, m), c = chr(st, m); if (!f) return;
-      const x = bm(st, m.uid), stk = x.stacks[f.key] || {}, step = permStep(f), cs = new Set((f.eff || []).map(e => e[1]));
+      const x = bm(st, m.uid), step = permStep(f), cs = new Set((f.eff || []).map(e => e[1]));
       const fOpts = {}; c.forms.forEach(q => { fOpts[q.key] = q.name; });
       let inn = '';
-      if (step > 0) inn += '<label class="f">必殺の回数(1回+' + step + '%)<input data-bind="cum.' + m.uid + '.sup" inputmode="numeric" value="' + (num(stk.sp) + num(stk.ult) + num(stk.any)) + '"></label>';
+      if (step > 0) inn += '<label class="f">積み上げDEF%<input data-bind="cum.' + m.uid + '.perm" inputmode="decimal" value="' + Math.round(num((x.perm || {})[f.key])) + '"></label>';
       if (cs.has('perAttack') || cs.has('attacksGE')) inn += '<label class="f">攻撃の回数<input data-bind="cum.' + m.uid + '.atk" inputmode="numeric" value="' + x.cumAtk + '"></label>';
       if (cs.has('perHit')) inn += '<label class="f">被弾の回数<input data-bind="cum.' + m.uid + '.hit" inputmode="numeric" value="' + x.cumHit + '"></label>';
-      h += '<div class="box"><div class="mh">' + icon(c) + '<div class="nm">' + esc(c.name) + '</div>' + (c.forms.length > 1 ? '<select data-bind="form.' + m.uid + '" aria-label="形態">' + opts(fOpts, f.key) + '</select>' : '') + '</div>' + (inn ? '<div class="grid3">' + inn + '</div>' : '<p class="note">回数の入力はいりません。</p>') + '</div>';
+      h += '<div class="box"><div class="mh">' + icon(c) + '<div class="nm">' + esc(c.name) + '</div>' + (c.forms.length > 1 ? '<select data-bind="form.' + m.uid + '" aria-label="形態">' + opts(fOpts, f.key) + '</select>' : '') + '</div>' + (inn ? '<div class="grid3">' + inn + '</div>' : '<p class="note">入力はいりません。</p>') + '</div>';
     });
     h += '</details>';
 
@@ -711,10 +849,30 @@
     o.tactics = s.tactics.filter(t => has(t.t));
     return o;
   }
+  const INP = [['atk', '攻撃の回数'], ['hit', '被弾の回数'], ['orb', '気玉の数'], ['rb', '虹気玉の数'], ['sup', '必殺の種類']];
   function renderCharEditor() {
-    const c = ED.obj; let h = '<div class="card"><h2>' + (ED.isNew ? 'キャラを追加' : 'キャラを編集') + '</h2>';
-    h += '<div class="grid2">' + fl('名前', edIn('name', c.name)) + fl('アイコン文字(2字)', edIn('icon', c.icon)) + fl('属性', edSel('attr', c.attr, Object.fromEntries(ATTRS.map(a => [a, a])))) + fl('詳細DEF(仮の初期値)', edIn('def', c.def, 'num')) + '</div>';
-    h += fl('カテゴリ(、区切り)', edIn('cats', c.cats, 'list')) + fl('リーダーのメモ(「仮」「要確認」を含むと仮表示)', edIn('leadNote', c.leadNote));
+    const c = ED.obj, tx = ED.txt || (ED.txt = {});
+    let h = '<div class="card"><h2>' + (ED.isNew ? 'キャラを作る' : 'キャラを編集') + '</h2>';
+    // アイコン
+    h += '<div class="mh">' + icon(c, 'lg') + '<div class="nm"><label class="fbtn">画像からアイコンを作る<input type="file" id="iconFile" accept="image/*" hidden></label>' + (c.img ? '<button class="sm" data-act="iconClear">画像を外す</button>' : '') + '</div></div>';
+    if (CROP) h += '<div class="crop"><canvas id="cropCv" width="280" height="280"></canvas><label class="f">拡大<input type="range" id="cropZ" min="1" max="8" step="0.05" value="' + CROP.z + '"></label><p class="note">ドラッグで位置を動かし、丸の中に顔が入るようにしてください。</p><div class="row"><button class="pri" data-act="cropOk">この範囲で決定</button><button data-act="cropCancel">やめる</button></div></div>';
+    h += '<div class="grid2 mt">' + fl('名前', edIn('name', c.name)) + fl('アイコン文字(画像がないとき)', edIn('icon', c.icon)) + fl('属性', edSel('attr', c.attr, Object.fromEntries(ATTRS.map(a => [a, a])))) + fl('詳細DEF(潜在込み)', edIn('def', c.def, 'num')) + '</div>';
+    h += '<div class="mt">' + fl('カテゴリ(、区切り)', edIn('cats', c.cats, 'list')) + '</div>';
+
+    // スクショから読み取る
+    h += '<h3>スクショから読み取る</h3><label class="fbtn">スクショを表示する<input type="file" id="shotFile" accept="image/*" hidden></label>';
+    if (ED.shot) h += '<div class="shot"><img src="' + ED.shot + '" alt="読み取り用のスクショ"></div><p class="note">iPhone:画像の文字を長押しして範囲を選び「コピー」。Android:画像を長押し →「Googleレンズで検索」→ 文字を選んでコピー。下の欄に貼り付けてください。</p>';
+    else h += '<p class="note">パッシブスキルなどの画面のスクショを表示し、スマホの文字認識で文字をコピーして、下の欄に貼り付けます。画像は保存されません。</p>';
+    const fi = Math.min(ED.fi || 0, c.forms.length - 1);
+    if (c.forms.length > 1) h += '<div class="mt">' + fl('読み取り先の形態', '<select id="rdForm">' + opts(Object.fromEntries(c.forms.map((f, i) => [i, f.name])), fi) + '</select>') + '</div>';
+    h += '<div class="mt">' + fl('パッシブスキルの文', '<textarea data-rd="passive">' + esc(tx.passive || '') + '</textarea>') + '</div><button class="mt" data-act="readPassive">パッシブを読み取る</button>';
+    h += '<div class="grid2 mt">' + fl('必殺技(気力12〜17)の文', '<textarea data-rd="sp" class="short">' + esc(tx.sp || '') + '</textarea>') + fl('超必殺技(18以上)の文', '<textarea data-rd="ult" class="short">' + esc(tx.ult || '') + '</textarea>') + '</div><button class="mt" data-act="readSuper">必殺技を読み取る</button>';
+    h += '<div class="mt">' + fl('リーダースキルの文', '<textarea data-rd="lead" class="short">' + esc(tx.lead || '') + '</textarea>') + '</div><button class="mt" data-act="readLead">リーダースキルを読み取る</button>';
+    if (ED.report) h += '<div class="report">' + ED.report + '</div>';
+
+    // 中身(読み取り結果の確認・手直し)
+    h += '<details class="more mt"' + (ED.open ? ' open' : '') + '><summary>リーダースキル・効果の中身を確認・手直しする</summary>';
+    h += fl('リーダーのメモ(「仮」「要確認」を含むと仮表示)', edIn('leadNote', c.leadNote));
     h += '<h3>リーダースキル(DEF)</h3>';
     c.lead.forEach((r, i) => {
       const p = 'lead.' + i;
@@ -722,24 +880,25 @@
     });
     h += addBtn('lead', 'lead', 'ルール');
     h += '<h3>形態</h3>';
-    c.forms.forEach((f, fi) => {
-      const p = 'forms.' + fi;
+    c.forms.forEach((f, fi2) => {
+      const p = 'forms.' + fi2, io = inputsOf(f);
       h += '<div class="box"><div class="grid2">' + fl('キー', edIn(p + '.key', f.key)) + fl('形態名', edIn(p + '.name', f.name)) + '</div>';
-      h += '<div class="sub" style="margin-top:6px">効果 [種類・条件・値%・上限%・パラメータP]</div>';
+      h += '<div class="sub mt">バトルで出す入力欄 ' + (Array.isArray(f.inputs) ? '(手で選択中) <button class="sm" data-act="inpAuto" data-fi="' + fi2 + '">効果から自動に戻す</button>' : '(効果から自動)') + '</div><div class="row">' + INP.map(([k, lb]) => '<label class="chk"><input type="checkbox" data-inp="' + fi2 + '.' + k + '"' + ((k === 'sup' ? io.sup : io.keys.includes(k)) ? ' checked' : '') + '>' + lb + '</label>').join('') + '</div>';
+      h += '<div class="sub mt">効果 [種類・条件・値%・上限%・パラメータP]</div>';
       f.eff.forEach((e, ei) => {
         const q = p + '.eff.' + ei;
-        h += '<div class="box"><div class="grid2">' + edSel(q + '.0', e[0], EFF_TYPES) + edSel(q + '.1', e[1], CONDS) + fl('値%', edIn(q + '.2', e[2], 'num')) + fl('上限%', edIn(q + '.3', e[3], 'num')) + fl('P(ターン・回数・カテゴリ|区切り・メモ)', edIn(q + '.4', e[4], 'auto')) + '<div style="align-self:end">' + delBtn(p + '.eff', ei) + '</div></div></div>';
+        h += '<div class="box"><div class="grid2">' + edSel(q + '.0', e[0], EFF_TYPES) + edSel(q + '.1', e[1], CONDS) + fl('値%', edIn(q + '.2', e[2], 'num')) + fl('上限%', edIn(q + '.3', e[3], 'num')) + fl('P(ターン・回数・カテゴリ|区切り・メモ)', edIn(q + '.4', e[4], 'auto')) + '<div>' + delBtn(p + '.eff', ei) + '</div></div></div>';
       });
       h += addBtn(p + '.eff', 'eff', '効果');
-      h += '<div class="sub" style="margin-top:6px">必殺のDEF%(目安:上昇30/大幅50/超大幅100)</div>';
+      h += '<div class="sub mt">必殺のDEF%(目安:上昇30/大幅50/超大幅100)</div>';
       [['sp', '必殺(12〜17)'], ['ult', '超必殺(18+)']].forEach(([k, lb]) => {
         h += '<div class="grid3">' + fl(lb + ' 積み上げ', edIn(p + '.' + k + '.perm', f[k].perm, 'num')) + fl('1ターン', edIn(p + '.' + k + '.turn', f[k].turn, 'num')) + fl('味方全員', edIn(p + '.' + k + '.ally', f[k].ally, 'num')) + '</div>';
       });
-      h += fl('メモ(1行に1つ)', '<textarea data-ed="' + p + '.notes" data-type="lines">' + esc(f.notes.join('\n')) + '</textarea>');
-      h += delBtn('forms', fi) + '</div>';
+      h += '<div class="mt">' + fl('メモ(1行に1つ)', '<textarea data-ed="' + p + '.notes" data-type="lines" class="short">' + esc(f.notes.join('\n')) + '</textarea>') + '</div>';
+      h += delBtn('forms', fi2) + '</div>';
     });
-    h += addBtn('forms', 'form', '形態');
-    h += '<div class="row" style="margin-top:10px"><button class="pri" data-act="edSave">保存</button><button data-act="edCancel">やめる</button></div></div>';
+    h += addBtn('forms', 'form', '形態(変身・交代など)') + '</details>';
+    h += '<div class="row mt"><button class="pri" data-act="edSave">保存</button><button data-act="edCancel">やめる</button></div></div>';
     return h;
   }
   function renderStageEditor() {
@@ -776,11 +935,11 @@
   function renderData() {
     const st = S, el = $('#tab-data'); let h = '';
     if (ED) { el.innerHTML = ED.kind === 'char' ? renderCharEditor() : renderStageEditor(); return; }
-    h += '<div class="card"><h2>キャラ</h2><div class="list">';
+    h += '<div class="card"><h2>データバンク(キャラ)</h2><button class="pri" data-act="newChar">＋キャラを作る</button><p class="note">スクショからパッシブ・必殺技・リーダースキルの文を読み取って登録できます。アイコンもスクショから作れます。</p><input id="bankQ" class="mt" placeholder="名前・カテゴリで探す" aria-label="キャラを探す"><div class="list mt" id="bankList">';
     Object.entries(st.lib.chars).forEach(([k, c]) => {
-      h += '<div class="li">' + icon(c) + '<div class="nm">' + esc(c.name) + '<div class="sub">' + esc(c.attr) + ' / ' + esc((c.cats || []).join('、') || 'カテゴリ未登録') + ' / 形態' + (c.forms || []).length + '</div></div><button class="sm" data-act="editChar" data-k="' + esc(k) + '">編集</button><button class="sm dng" data-act="delChar" data-k="' + esc(k) + '">削除</button></div>';
+      h += '<div class="li" data-q="' + esc((c.name + ' ' + (c.cats || []).join(' ')).toLowerCase()) + '">' + icon(c) + '<div class="nm">' + esc(c.name) + '<div class="sub">' + esc(c.attr) + ' / ' + esc((c.cats || []).join('、') || 'カテゴリ未登録') + ' / 形態' + (c.forms || []).length + '</div></div><button class="sm" data-act="editChar" data-k="' + esc(k) + '">編集</button><button class="sm dng" data-act="delChar" data-k="' + esc(k) + '">削除</button></div>';
     });
-    h += '</div><button style="margin-top:8px" data-act="newChar">＋キャラを追加</button></div>';
+    h += '</div></div>';
     Object.entries(st.lib.events).forEach(([ek, ev]) => {
       h += '<div class="card"><div class="row"><input data-evname="' + esc(ek) + '" value="' + esc(ev.name) + '" aria-label="イベント名"><button class="sm dng auto" data-act="delEvent" data-k="' + esc(ek) + '">イベント削除</button></div><div class="list" style="margin-top:8px">';
       Object.keys(ev.stages).map(Number).sort((a, b) => a - b).forEach(k => {
@@ -808,9 +967,9 @@
   function commitTurn() {
     const b = S.battle;
     b.field.forEach(u => {
-      const x = bm(S, u), f = frm(S, memByUid(S, u)), t = x.turn;
+      const x = bm(S, u), f = frm(S, memByUid(S, u)), t = turnOf(x);
       x.cumAtk += t.atk; x.cumHit += t.hit;
-      if (f) { const s = x.stacks[f.key] || (x.stacks[f.key] = { sp: 0, ult: 0 }); s.sp += t.sp; s.ult += t.ult; }
+      if (f) { x.perm = x.perm || {}; x.perm[f.key] = num(x.perm[f.key]) + t.sp * num(f.sp && f.sp.perm) + t.ult * num(f.ult && f.ult.perm); }
     });
     Object.values(b.mem).forEach(x => { x.turn = zeroT(); });
   }
@@ -869,8 +1028,8 @@
         break;
       }
       case 'setLead': { const r = +d.r; S.lead[r] = d.u; break; }
-      case 'editChar': ED = { kind: 'char', key: d.k, obj: normChar(S.lib.chars[d.k]) }; break;
-      case 'newChar': ED = { kind: 'char', key: 'c' + Date.now().toString(36), isNew: true, obj: normChar({ name: '', icon: '', attr: '体', cats: [], def: 12000, lead: [], leadNote: '', forms: [TPL.form()] }) }; ED.obj.forms[0].key = 'base'; ED.obj.forms[0].name = '通常'; break;
+      case 'editChar': CROP = null; ED = { kind: 'char', key: d.k, obj: normChar(S.lib.chars[d.k]) }; break;
+      case 'newChar': CROP = null; ED = { kind: 'char', key: 'c' + Date.now().toString(36), isNew: true, obj: normChar({ name: '', icon: '', img: '', attr: '体', cats: [], def: 12000, lead: [], leadNote: '', forms: [TPL.form()] }) }; ED.obj.forms[0].key = 'base'; ED.obj.forms[0].name = '通常'; break;
       case 'delChar':
         if (S.team.some(m => m.id === d.k)) return toast('編成に入っているキャラは削除できません');
         if (!window.confirm('「' + S.lib.chars[d.k].name + '」を削除しますか?')) return;
@@ -894,7 +1053,30 @@
         break;
       case 'edAdd': { const arr = getPath(ED.obj, d.p); arr.push(TPL[d.tpl]()); renderData(); return; }
       case 'edDel': { const arr = getPath(ED.obj, d.p); arr.splice(+d.i, 1); renderData(); return; }
-      case 'edCancel': ED = null; break;
+      case 'edCancel': ED = null; CROP = null; break;
+      case 'mode': pushHist(); bm(S, d.u).mode = d.v; break;
+      case 'iconClear': ED.obj.img = ''; renderData(); return;
+      case 'cropCancel': CROP = null; renderData(); return;
+      case 'cropOk': { const u = cropToIcon(); if (u) ED.obj.img = u; CROP = null; renderData(); toast('アイコンを設定しました'); return; }
+      case 'inpAuto': delete ED.obj.forms[+d.fi].inputs; ED.open = true; renderData(); return;
+      case 'readPassive': {
+        const f = ED.obj.forms[Math.min(ED.fi || 0, ED.obj.forms.length - 1)], r = parsePassive((ED.txt || {}).passive);
+        if (!r.rows.length) ED.report = '<p class="note">DEFに関係する効果が見つかりませんでした。</p>' + missHtml(r.miss);
+        else { f.eff = r.rows.map(x => x.e); delete f.inputs; ED.report = '<b>「' + esc(f.name) + '」の効果を' + r.rows.length + '件読み取りました。保存する前に確認してください。</b><ul>' + r.rows.map(x => '<li>' + esc(effLabel(x.e)) + '<br><span class="sub">← ' + esc(x.src) + '</span></li>').join('') + '</ul>' + missHtml(r.miss); }
+        renderData(); return;
+      }
+      case 'readSuper': {
+        const f = ED.obj.forms[Math.min(ED.fi || 0, ED.obj.forms.length - 1)], tx = ED.txt || {}, out = [];
+        [['sp', '必殺'], ['ult', '超必殺']].forEach(([k, lb]) => { if (!has((tx[k] || '').trim())) return; const r = parseSuper(tx[k]); f[k] = r.v; out.push(lb + ':積み上げ+' + r.v.perm + '% / 1ターン+' + r.v.turn + '% / 味方+' + r.v.ally + '%' + (r.src.length ? '' : '(DEFの効果なし)')); });
+        ED.report = out.length ? '<b>必殺技を読み取りました。</b><ul>' + out.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul><p class="note">目安:上昇30%・大幅50%・超大幅100%。ターン指定がないDEF上昇は積み上げとして扱います。</p>' : '<p class="note">必殺技の文を貼り付けてください。</p>';
+        renderData(); return;
+      }
+      case 'readLead': {
+        const rules = parseLeader((ED.txt || {}).lead);
+        if (!rules.length) ED.report = '<p class="note">リーダースキルのDEFの倍率が見つかりませんでした。</p>';
+        else { ED.obj.lead = rules.map(r => Object.assign(TPL.lead(), r, { bonus: Object.assign({ cats: [], def: 0 }, r.bonus || {}) })); ED.obj.leadNote = 'スクショから読み取り'; ED.report = '<b>リーダースキルを読み取りました。</b><ul>' + rules.map(r => '<li>' + esc((r.all ? '全属性' : (r.cats.join('・') || '') + (r.attr ? ' ' + r.attr.join('・') + '属性' : ''))) + ' DEF' + r.def + '%' + (r.bonus ? '、さらに' + esc(r.bonus.cats.join('・')) + 'なら+' + r.bonus.def + '%' : '') + '</li>').join('') + '</ul>'; }
+        renderData(); return;
+      }
       case 'edSave': if (!edSave()) return; break;
       case 'export': {
         const txt = JSON.stringify(S, null, 1);
@@ -920,6 +1102,7 @@
       const keys = c.forms.map(f => f.key);
       if (keys.some(k => !has(k)) || new Set(keys).size !== keys.length) { toast('形態のキーは空にせず、重ならないようにしてください'); return false; }
       S.lib.chars[ED.key] = cleanChar(c);
+      CROP = null;
       S.team.forEach(m => { if (m.id === ED.key && !keys.includes(m.form)) m.form = keys[0]; });
       toast('キャラを保存しました');
     } else {
@@ -945,7 +1128,7 @@
         const [, u, f] = k.split('.'), x = bm(S, u), v = Math.max(0, Math.floor(num(t.value)));
         if (f === 'atk') x.cumAtk = v;
         else if (f === 'hit') x.cumHit = v;
-        else { const fm = frm(S, memByUid(S, u)); if (fm) { const q = x.stacks[fm.key] || (x.stacks[fm.key] = { sp: 0, ult: 0, any: 0 }); const known = num(q.sp) + num(q.ult); if (v >= known) q.any = v - known; else { q.sp = 0; q.ult = 0; q.any = v; } } }
+        else if (f === 'perm') { const fm = frm(S, memByUid(S, u)); if (fm) { x.perm = x.perm || {}; x.perm[fm.key] = Math.max(0, num(t.value)); } }
       }
       else if (k.startsWith('form.')) { const m = memByUid(S, k.slice(5)); if (m) m.form = t.value; }
       else if (['b.calU', 'b.calA', 'b.calD'].includes(k)) b[k.slice(2)] = t.value;
@@ -967,6 +1150,15 @@
       save(); render(); return;
     }
     if (t.dataset.ed && ED) { setPath(ED.obj, t.dataset.ed, parseVal(t)); return; }
+    if (t.dataset.inp && ED) {
+      const [fi, k] = t.dataset.inp.split('.'), f = ED.obj.forms[+fi], io = inputsOf(f);
+      let list = io.keys.concat(io.sup ? ['sup'] : []).filter(x => x !== k);
+      if (t.checked) list.push(k);
+      f.inputs = list; ED.open = true; renderData(); return;
+    }
+    if (t.id === 'rdForm' && ED) { ED.fi = +t.value; return; }
+    if (t.id === 'iconFile' && t.files && t.files[0]) { openCrop(t.files[0]); return; }
+    if (t.id === 'shotFile' && t.files && t.files[0]) { if (ED.shot) URL.revokeObjectURL(ED.shot); ED.shot = URL.createObjectURL(t.files[0]); renderData(); return; }
     if (t.dataset.evname) { const v = t.value.trim(); if (v) { S.lib.events[t.dataset.evname].name = v; save(); render(); } return; }
     if (t.id === 'importFile' && t.files && t.files[0]) {
       const r = new FileReader(); r.onload = () => importJSON(String(r.result)); r.readAsText(t.files[0]);
@@ -978,11 +1170,20 @@
     S = load();
     document.addEventListener('click', onClick);
     document.addEventListener('change', onChange);
+    document.addEventListener('input', e => {
+      const t = e.target;
+      if (t.id === 'cropZ' && CROP) { CROP.z = num(t.value, 1); drawCrop(); }
+      else if (t.dataset && t.dataset.rd && ED) { (ED.txt || (ED.txt = {}))[t.dataset.rd] = t.value; }
+      else if (t.id === 'bankQ') { const q = t.value.trim().toLowerCase(); document.querySelectorAll('#bankList .li').forEach(li => { li.hidden = !!q && !li.dataset.q.includes(q); }); }
+    });
+    document.addEventListener('pointerdown', e => { if (e.target.id === 'cropCv' && CROP) { cropDrag = { x: e.clientX, y: e.clientY }; try { e.target.setPointerCapture(e.pointerId); } catch (_) { /* なし */ } } });
+    document.addEventListener('pointermove', e => { if (!cropDrag || !CROP) return; e.preventDefault(); CROP.x += e.clientX - cropDrag.x; CROP.y += e.clientY - cropDrag.y; cropDrag = { x: e.clientX, y: e.clientY }; drawCrop(); });
+    document.addEventListener('pointerup', () => { cropDrag = null; });
     initDrag($('#tab-battle')); initDrag($('#tab-team'));
     window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; if (curTab === 'data') render(); });
     if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
     render();
   }
-  window.DokkanCore = { predict, calcDef, dmgOf, calibrate, leaderPct, stackTargets, buildTactics, memberRow, enemyAtk, defaultState, normalize, get state() { return S; }, set state(v) { S = v; } };
+  window.DokkanCore = { parsePassive, parseSuper, parseLeader, inputsOf, predict, calcDef, dmgOf, calibrate, leaderPct, stackTargets, buildTactics, memberRow, enemyAtk, defaultState, normalize, get state() { return S; }, set state(v) { S = v; } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
