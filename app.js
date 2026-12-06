@@ -40,11 +40,11 @@
     const c = lib.chars[id];
     return { uid: uid(), id, def: null, link: 0, cal: 1, leadPct: 0, form: c && c.forms[0] ? c.forms[0].key : '' };
   }
-  function newBM() { return { turn: zeroT(), cumAtk: 0, cumHit: 0, stacks: {}, firstT: null }; }
+  function newBM() { return { turn: zeroT(), cumAtk: 0, cumHit: 0, stacks: {} }; }
   function firstStage(ev) { const k = Object.keys((ev && ev.stages) || {}).map(Number).sort((a, b) => a - b); return k.length ? k[0] : 1; }
   function newBattle(st, evId) {
     evId = evId && st.lib.events[evId] ? evId : Object.keys(st.lib.events)[0] || '';
-    const b = { ev: evId, stage: firstStage(st.lib.events[evId]), sturn: 1, T: 1, hp: 0, hpMax: 0, ehp: 100, target: 0, flag: true, item: true, counter: 0, field: [], fieldManual: false, mem: {} };
+    const b = { ev: evId, stage: firstStage(st.lib.events[evId]), sturn: 1, T: 1, hp: 0, hpMax: 0, ehp: 100, target: 0, flag: true, item: true, counter: 0, field: [], mem: {} };
     st.team.forEach(m => { b.mem[m.uid] = newBM(); });
     st.battle = b;
     b.field = predict(st, 1);
@@ -70,7 +70,7 @@
     b.mem = b.mem || {};
     st.team.forEach(m => { if (!b.mem[m.uid]) b.mem[m.uid] = newBM(); });
     const uids = st.team.map(m => m.uid);
-    if (!Array.isArray(b.field) || b.field.some(u => !uids.includes(u))) b.field = predict(st, b.T || 1);
+    b.field = predict(st, b.T || 1);
     return st;
   }
   function load() {
@@ -78,12 +78,13 @@
     return defaultState();
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('保存に失敗しました'); } }
-  function snap() { return JSON.stringify({ battle: S.battle, forms: S.team.map(m => [m.uid, m.form]) }); }
+  function snap() { return JSON.stringify({ battle: S.battle, forms: S.team.map(m => [m.uid, m.form]), order: S.team.map(m => m.uid) }); }
   function pushHist() { HIST.push(snap()); if (HIST.length > HIST_MAX) HIST.shift(); }
   function undo() {
     if (!HIST.length) return toast('戻せる履歴がありません');
     const o = JSON.parse(HIST.pop());
     S.battle = o.battle;
+    if (o.order) S.team.sort((a, z) => o.order.indexOf(a.uid) - o.order.indexOf(z.uid));
     o.forms.forEach(([u, f]) => { const m = memByUid(S, u); if (m) m.form = f; });
     normalize(S); save(); render(); toast('1つ前に戻しました');
   }
@@ -110,6 +111,8 @@
     if (fl.length) out.push(fl[(T - 1) % fl.length]);
     return out;
   }
+  // 並び順から、そのキャラが初めて場に出た通算ターンを出す
+  function firstAppear(st, u, T) { for (let t = 1; t <= T; t++) if (predict(st, t).includes(u)) return t; return null; }
   function ruleMatch(r, c) {
     if (!c || !r) return false;
     if (r.all) return true;
@@ -138,7 +141,7 @@
     over = over || {};
     const b = st.battle, x = bm(st, m.uid);
     const t = Object.assign(zeroT(), over.t || x.turn);
-    return { st, m, t, cumAtk: x.cumAtk, cumHit: x.cumHit, firstT: x.firstT, T: b.T, hp: hpPct(b), field: over.field || b.field || [], future: !!over.future };
+    return { st, m, t, cumAtk: x.cumAtk, cumHit: x.cumHit, firstT: firstAppear(st, m.uid, b.T), T: b.T, hp: hpPct(b), field: over.field || b.field || [], future: !!over.future };
   }
   function condCount(e, cx) {
     const P = e[4], t = cx.t;
@@ -225,8 +228,9 @@
     const stk = x.stacks[f.key] || { sp: 0, ult: 0 };
     const nSp = (over.noPerm ? 0 : stk.sp) + t.sp, nUlt = (over.noPerm ? 0 : stk.ult) + t.ult;
     const sp = f.sp || {}, ul = f.ult || {};
-    const perm = nSp * num(sp.perm) + nUlt * num(ul.perm);
-    const permNow = stk.sp * num(sp.perm) + stk.ult * num(ul.perm);
+    const anyV = num(stk.any) * Math.max(num(sp.perm), num(ul.perm));
+    const perm = nSp * num(sp.perm) + nUlt * num(ul.perm) + (over.noPerm ? 0 : anyV);
+    const permNow = num(stk.sp) * num(sp.perm) + num(stk.ult) * num(ul.perm) + anyV;
     const turn = t.sp * num(sp.turn) + t.ult * num(ul.turn) + allyTurn(st, ev.cx.field, m.uid, t);
     const sm = over.noStage ? { mul: 1, notes: [] } : stageDefMul(st, curStage(st));
     const cal = over.noCal ? 1 : (num(m.cal, 1) || 1);
@@ -329,9 +333,9 @@
       if (sum >= b.hp) out.push({ c: 'ng', t: '危険:全員が必殺を受けると合計' + man(sum) + 'で、残りHP' + man(b.hp) + 'を超えます。' + (b.item ? 'アイテムを使ってください。' : '') });
       else if (sum > 0) out.push({ c: 'wn', t: '全員への必殺で合計' + man(sum) + '受けます(残りHP' + man(b.hp) + ')。' });
     }
-    danger.forEach(r => out.push({ c: 'ng', t: '危険:' + nameOf(st, r.m) + 'が必殺を受けると' + man(r.total) + (r.cut ? '(HP削り込み)' : '') + 'で倒れます。' + (b.item ? 'アイテムを検討してください。' : '受けさせない並びにしてください。') }));
-    caution.forEach(r => out.push({ c: 'wn', t: '注意:' + nameOf(st, r.m) + 'の必殺被ダメ' + man(r.total) + 'は最大HPの30%超です。' }));
-    if (b.hpMax <= 0) out.push({ c: 'wn', t: 'HPが未入力のため危険判定ができません。上でHPを入力してください。' });
+    danger.forEach(r => out.push({ c: 'ng', t: '危険:' + nameOf(st, r.m) + 'が必殺を受けると倒れます。' + (b.item ? 'アイテムを使ってください。' : '') }));
+    caution.forEach(r => out.push({ c: 'wn', t: '注意:' + nameOf(st, r.m) + 'は必殺で最大HPの30%以上減ります。' }));
+    if (b.hpMax <= 0) out.push({ c: 'wn', t: 'HPを入れると、倒れる危険があるかを判定します。' });
     // 攻撃順(行動でDEFが伸びる倍率が大きい順)
     const ord = rows.map(r => {
       const x = bm(st, r.m.uid).turn;
@@ -341,7 +345,7 @@
       const d1 = calcDef(st, r.m, { t: t1 }).def;
       return { r, k: d0 > 0 ? d1 / d0 : 1 };
     }).sort((a, z) => z.k - a.k);
-    if (ord.length) out.push({ c: '', t: '攻撃順:' + ord.map(o => nameOf(st, o.r.m) + '(×' + o.k.toFixed(2) + ')').join(' → ') });
+    if (ord.length > 1) out.push({ c: '', t: '攻撃する順:' + ord.map(o => nameOf(st, o.r.m)).join(' → ') });
     // 気玉(1個増やしたときのDEFの伸びが大きい順)
     const orb = rows.map(r => {
       const x = bm(st, r.m.uid).turn, d0 = calcDef(st, r.m).def;
@@ -350,13 +354,12 @@
       return { r, g, gr };
     }).sort((a, z) => z.g - a.g);
     if (orb.some(o => o.g > 0 || o.gr > 0)) {
-      out.push({ c: '', t: '気玉:' + orb.map(o => nameOf(st, o.r.m) + '(+' + fmt(o.g) + ')').join(' > ') });
+      const og = orb.filter(o => o.g > 0);
+      if (og.length) out.push({ c: '', t: '気玉は' + nameOf(st, og[0].r.m) + 'を優先' + (og[1] ? '、次に' + nameOf(st, og[1].r.m) : '') + '。' });
       const rbBest = orb.slice().sort((a, z) => z.gr - a.gr)[0];
-      if (rbBest && rbBest.gr > rbBest.g) out.push({ c: '', t: '虹気玉は' + nameOf(st, rbBest.r.m) + 'へ(1個で+' + fmt(rbBest.gr) + ')。' });
+      if (rbBest && rbBest.gr > rbBest.g) out.push({ c: '', t: '虹気玉は' + nameOf(st, rbBest.r.m) + 'へ。' });
     } else if (rows.length) out.push({ c: '', t: '気玉でDEFが伸びるキャラはいません。気力が必要なキャラに回してください。' });
     // 再現しないギミック
-    if (s.im) out.push({ c: 'sub', t: 'この敵はデバフ(状態異常)無効です。ATK低下・必殺封じは効きません。' });
-    if (s.hit) out.push({ c: 'sub', t: '必中:回避・見極めは効きません。' });
     return out;
   }
   // 無限上昇の目標
@@ -376,7 +379,7 @@
       if (step <= 0) return;
       const d = calcDef(st, m, { t: zeroT(), noPerm: true, noStage: true, future: true });
       const stk = bm(st, m.uid).stacks[f.key] || { sp: 0, ult: 0 };
-      const permNow = stk.sp * sp + stk.ult * ul;
+      const permNow = num(stk.sp) * sp + num(stk.ult) * ul + num(stk.any) * step;
       const res = out.targets.map(tg => {
         const need = Math.ceil(tg.s * 1e4 * 1.03 * (1 - d.red / 100) * (d.guard ? 0.8 : 1));
         const P = d.def > 0 ? Math.max(0, (need / d.def - 1) * 100) : Infinity;
@@ -384,7 +387,7 @@
         const remain = isFinite(P) ? Math.max(0, Math.ceil((P - permNow) / step - 1e-9)) : Infinity;
         return { need, P, total, remain };
       });
-      out.members.push({ m, f, step, by: ul >= sp ? '超必殺' : '必殺', permNow, cnt: stk.sp + stk.ult, base: d.def, res });
+      out.members.push({ m, f, step, by: ul >= sp ? '超必殺' : '必殺', permNow, cnt: num(stk.sp) + num(stk.ult) + num(stk.any), base: d.def, res });
     });
     return out;
   }
@@ -398,6 +401,7 @@
   const lvBadge = lv => '<span class="lv lv-' + lv + '">' + lv + '</span>';
 
   function render() {
+    S.battle.field = predict(S, S.battle.T);
     const b = S.battle, s = curStage(S), ev = curEvent(S);
     $('#hdrInfo').innerHTML = esc(ev ? ev.name : 'イベント未登録') + '<br>' + b.stage + '戦目 ' + (s && s.name ? esc(s.name) : '') + ' / T' + b.T;
     if (curTab === 'battle') renderBattle();
@@ -405,105 +409,136 @@
     if (curTab === 'data') renderData();
   }
 
+  const LBL = { atk: '攻撃(必殺含む)', hit: '被弾', orb: '気玉', rb: '虹気玉', sp: '必殺', ult: '超必殺' };
+  // そのキャラの計算に使う入力だけを出す
+  function relevantKeys(f) {
+    const cs = new Set((f.eff || []).map(e => e[1])), k = [];
+    if (cs.has('perAttack') || cs.has('attacksGE') || cs.has('onAct')) k.push('atk');
+    if (cs.has('perHit')) k.push('hit');
+    if (cs.has('perOrb')) k.push('orb');
+    if (cs.has('perRainbow')) k.push('rb');
+    const sup = ['perm', 'turn', 'ally'].some(q => num(f.sp && f.sp[q]) || num(f.ult && f.ult[q])) || cs.has('onSuper');
+    if (sup) k.push('sp', 'ult');
+    return k;
+  }
+  const permStep = f => Math.max(num(f.sp && f.sp.perm), num(f.ult && f.ult.perm));
+  const srow = (k, v, label) => '<div class="srow"><span>' + esc(label) + '</span><button data-act="step" data-k="' + k + '" data-d="-1" aria-label="' + esc(label) + 'を減らす">−</button><b>' + v + '</b><button data-act="step" data-k="' + k + '" data-d="1" aria-label="' + esc(label) + 'を増やす">＋</button></div>';
+  function tilesHtml(st, battle) {
+    const b = st.battle, now = battle ? predict(st, b.T) : [], nx = battle ? predict(st, b.T + 1) : [];
+    return '<div class="tiles">' + st.team.map((m, i) => {
+      const c = chr(st, m), role = [0, 1].includes(i) ? 'ローテA' : [3, 4].includes(i) ? 'ローテB' : '浮き';
+      const on = now.includes(m.uid), n = !on && nx.includes(m.uid);
+      const tag = battle ? (on ? '場' : n ? '次' : '') : role;
+      const lf = (st.lead[0] === m.uid ? 'L' : '') + (st.lead[1] === m.uid ? 'F' : '');
+      return '<div class="tile' + (on ? ' on' : '') + (n ? ' nx' : '') + (tapSel === i ? ' sel' : '') + '" data-i="' + i + '" tabindex="0" role="button" aria-label="' + (i + 1) + '番目 ' + esc(nameOf(st, m)) + (on ? '(場)' : '') + '"><span class="no">' + (i + 1) + (lf ? ' ' + lf : '') + '</span>' + icon(c) + '<span class="tg">' + tag + '</span></div>';
+    }).join('') + '</div>';
+  }
+
   function renderBattle() {
     const st = S, b = st.battle, s = curStage(st), el = $('#tab-battle');
-    const evOpts = {}; Object.entries(st.lib.events).forEach(([k, e]) => { evOpts[k] = e.name; });
     const stOpts = {}; stageKeys(st).forEach(k => { const g = stageOf(st, k); stOpts[k] = k + '戦目' + (g.name ? ' ' + g.name : ''); });
-    const enOpts = {}; ((s && s.enemies) || []).forEach((e, i) => { enOpts[i] = e.lb || ('敵' + (i + 1)); });
-    const hasCounter = s && (s.counter || (s.enemies || []).some(e => (e.mods || []).some(md => md.t === 'counterUp')));
-    const pred = predict(st, b.T);
-    const uOpts = {}; st.team.forEach((m, i) => { uOpts[m.uid] = (i + 1) + '. ' + nameOf(st, m); });
+    const ens = (s && s.enemies) || [];
+    const enOpts = {}; ens.forEach((e, i) => { enOpts[i] = e.lb || ('敵' + (i + 1)); });
+    const hasCounter = s && (s.counter || ens.some(e => (e.mods || []).some(md => md.t === 'counterUp')));
     const rows = b.field.map(u => memByUid(st, u)).filter(Boolean).map(m => memberRow(st, m)).filter(Boolean);
-    const provCnt = st.team.filter(m => !has(m.def)).length;
-    const lprov = st.team.some(m => leaderPct(st, m).prov);
+    const prov = st.team.some(m => !has(m.def) || leaderPct(st, m).prov);
     let h = '';
-    h += '<div class="card"><div class="grid2">';
-    h += '<label class="f">イベント<select data-bind="b.ev">' + opts(evOpts, b.ev) + '</select></label>';
-    h += '<label class="f">ステージ<select data-bind="b.stage">' + opts(stOpts, b.stage) + '</select></label>';
-    h += '</div><div class="grid2" style="margin-top:6px">' + stp('b.sturn', b.sturn, 'ステージ内ターン') + stp('b.T', b.T, '通算ターンT') + '</div>';
-    h += '<div class="grid3" style="margin-top:6px"><label class="f">自分のHP<input data-bind="b.hp" inputmode="numeric" value="' + (b.hp || '') + '" placeholder="現在"></label>';
+
+    // いまの状況
+    h += '<div class="card"><select data-bind="b.stage" aria-label="ステージ" class="stsel">' + opts(stOpts, b.stage) + '</select>';
+    h += '<div class="grid2 mt">' + stp('b.sturn', b.sturn, 'このステージの何ターン目') + stp('b.T', b.T, '通算ターン') + '</div>';
+    h += '<div class="grid3 mt"><label class="f">自分のHP<input data-bind="b.hp" inputmode="numeric" value="' + (b.hp || '') + '" placeholder="いま"></label>';
     h += '<label class="f">最大HP<input data-bind="b.hpMax" inputmode="numeric" value="' + (b.hpMax || '') + '" placeholder="最大"></label>';
-    h += '<label class="f">敵HP%(開始時)<input data-bind="b.ehp" inputmode="decimal" value="' + b.ehp + '"></label></div>';
-    h += '<div class="grid2" style="margin-top:6px">';
-    h += '<label class="f">いま狙う敵<select data-bind="b.target">' + opts(enOpts, b.target) + '</select></label>';
-    h += hasCounter ? stp('b.counter', b.counter, (s.counter || 'カウンター')) : '<div></div>';
-    h += '</div><div class="row" style="margin-top:6px">';
-    if (s && s.flag) h += '<button data-act="toggle" data-k="flag" class="' + (b.flag ? 'on' : '') + '">旗:' + (b.flag ? 'あり' : 'なし') + '</button>';
-    h += '<button data-act="toggle" data-k="item" class="' + (b.item ? 'on' : '') + '">アイテム:' + (b.item ? 'あり' : '使用済') + '</button></div>';
-    if (s) h += '<p class="note">ギミック:' + esc(s.gim || 'なし') + (s.flag ? ' / 旗=' + esc(s.flag) : '') + (s.req ? ' / 必要ダメ' + s.req + '億' : '') + '</p>';
-    if (provCnt || lprov) h += '<p class="note"><span class="badge prov">仮</span> ' + (provCnt ? '詳細DEF未入力' + provCnt + '体(キャラの仮DEFで計算)。' : '') + (lprov ? 'リーダースキルに仮・要確認の値があります。' : '') + '</p>';
+    h += '<label class="f">敵の残りHP%<input data-bind="b.ehp" inputmode="decimal" value="' + b.ehp + '"></label></div>';
+    let ex = '';
+    if (s && s.flag) ex += '<button data-act="toggle" data-k="flag" class="' + (b.flag ? 'on' : '') + '">' + (b.flag ? '✓ ' : '× ') + esc(s.flag) + '</button>';
+    if (hasCounter) ex += stp('b.counter', b.counter, s.counter || 'カウンター');
+    if (ens.length > 1) ex += '<label class="f">いま狙う敵<select data-bind="b.target">' + opts(enOpts, b.target) + '</select></label>';
+    ex += '<button data-act="toggle" data-k="item" class="' + (b.item ? '' : 'off') + '">アイテム:' + (b.item ? '残っている' : '使用済み') + '</button>';
+    h += '<div class="grid2 mt">' + ex + '</div>';
+    if (s) h += '<p class="note">ギミック:' + esc(s.gim || 'なし') + '</p>';
+    if (prov) h += '<p class="note"><span class="badge prov">仮</span>DEFやリーダーに仮の値があります(編成タブで入力)</p>';
     h += '</div>';
 
-    // 場の3体
-    h += '<div class="card"><h2>場の3体 <span class="sub">' + (b.fieldManual ? '手で修正中' : 'ローテ予測') + '</span></h2><div class="grid3">';
-    for (let i = 0; i < 3; i++) h += '<select data-bind="field.' + i + '" aria-label="場の' + (i + 1) + '番目">' + opts(uOpts, b.field[i]) + '</select>';
-    h += '</div><p class="note">予測:' + pred.map(u => esc(nameOf(st, memByUid(st, u)))).join(' / ') + '</p>';
-    if (b.fieldManual) h += '<button data-act="resetField" class="sm">予測に戻す</button>';
+    // 並び順
+    h += '<div class="card"><h2>並び順 <span class="sub">ドラッグで入れ替え</span></h2>' + tilesHtml(st, true);
+    if (b.T === 1) h += '<p class="note">戦いの最初に、ゲームと同じ並びにしてください。あとは「次のターン」で、場の3体が自動で入れ替わります。</p>';
     h += '</div>';
 
     // 立ち回り
     const tac = buildTactics(st, rows);
     h += '<div class="card"><h2>このターンの立ち回り</h2><ul class="tac">' + tac.map(x => '<li class="' + x.c + '">' + esc(x.t) + '</li>').join('') + '</ul></div>';
 
-    // メンバー
+    // 場の3体
     rows.forEach(r => {
-      const m = r.m, c = chr(st, m), d = r.d, x = bm(st, m.uid);
+      const m = r.m, c = chr(st, m), d = r.d, x = bm(st, m.uid), keys = relevantKeys(d.form);
       const fOpts = {}; c.forms.forEach(f => { fOpts[f.key] = f.name; });
-      const isL = st.lead[0] === m.uid, isF = st.lead[1] === m.uid;
-      h += '<div class="card"><div class="mh">' + icon(c) + '<div class="nm">' + esc(c.name) + (isL ? '<span class="badge">L</span>' : '') + (isF ? '<span class="badge">F</span>' : '') + '</div>';
+      const lf = (st.lead[0] === m.uid ? '<span class="badge">L</span>' : '') + (st.lead[1] === m.uid ? '<span class="badge">F</span>' : '');
+      const multi = r.rows.some(e => e.ds && e.x > 1);
+      h += '<div class="card mem lvc-' + r.lv + '"><div class="mh">' + icon(c) + '<div class="nm">' + esc(c.name) + lf + '</div>';
       if (c.forms.length > 1) h += '<select data-bind="form.' + m.uid + '" aria-label="形態">' + opts(fOpts, d.form.key) + '</select>';
-      h += lvBadge(r.lv) + '</div><div class="grid3">';
-      TKEYS.forEach(([k, lb]) => { h += stp('t.' + m.uid + '.' + k, x.turn[k], lb); });
-      h += '</div><div class="out"><div class="row"><div><span class="sub">行動後DEF</span><br><span class="big">' + fmt(d.def) + '</span>' + (d.prov ? '<span class="badge prov">仮</span>' : '') + (d.Lprov ? '<span class="badge prov">L仮</span>' : '') + '</div>';
-      h += '<div class="sub" style="flex:1.4">軽減' + fmt(d.red) + '%' + (d.guard ? ' / ガード' : '') + '<br>積み上げ+' + fmt(d.perm) + '% / 1ターン+' + fmt(d.turn) + '%<br>累計 攻撃' + (x.cumAtk + x.turn.atk) + '・被弾' + (x.cumHit + x.turn.hit) + '</div></div>';
-      h += '<table><tr><th>敵</th><th>通常</th><th>必殺</th><th>完封DEF</th></tr>';
+      h += lvBadge(r.lv) + '</div>';
+      h += '<div class="kpi"><div><span class="sub">行動後のDEF</span><b class="big">' + fmt(d.def) + '</b>' + (d.prov || d.Lprov ? '<span class="badge prov">仮</span>' : '') + '</div>';
+      h += '<div><span class="sub">必殺を受けると' + (multi ? '(2回分)' : '') + '</span><b class="big dmg-' + r.lv + '">' + (r.worst === 0 ? '0 完封' : man(r.worst)) + '</b></div></div>';
+      if (keys.length) h += '<div class="steps">' + keys.map(k => srow('t.' + m.uid + '.' + k, x.turn[k], LBL[k])).join('') + '</div>';
+      else h += '<p class="note">このキャラは入力しなくても計算できます。</p>';
+      h += '<details class="more"><summary>くわしく</summary><table><tr><th>敵</th><th>通常</th><th>必殺</th><th>完封DEF</th></tr>';
       r.rows.forEach(e => {
-        h += '<tr><td>' + esc(e.lb) + (e.a.up ? ' <span class="sub">+' + fmt(e.a.up) + '%</span>' : '') + '</td><td>' + (e.dn ? man(e.dn.dmg) : '-') + '</td><td>' + (e.ds ? man(e.ds.dmg) + (e.x > 1 ? '×' + e.x : '') : '-') + '</td><td>' + (e.ds ? fmt(e.ds.need) : '-') + '</td></tr>';
+        h += '<tr><td>' + esc(e.lb) + (e.a.up ? ' +' + fmt(e.a.up) + '%' : '') + '</td><td>' + (e.dn ? man(e.dn.dmg) : '-') + '</td><td>' + (e.ds ? man(e.ds.dmg) + (e.x > 1 ? '×' + e.x : '') : '-') + '</td><td>' + (e.ds ? fmt(e.ds.need) : '-') + '</td></tr>';
       });
-      h += '</table>';
-      const notes = d.stageNotes.concat(d.notes).concat((d.form.notes || []));
+      h += '</table><p class="note">軽減' + fmt(d.red) + '%' + (d.guard ? '・ガード' : '') + ' / 積み上げ+' + fmt(d.perm) + '% / 1ターン+' + fmt(d.turn) + '% / これまで 攻撃' + (x.cumAtk + x.turn.atk) + '・被弾' + (x.cumHit + x.turn.hit) + '</p>';
+      const notes = d.stageNotes.concat(d.notes).concat(d.form.notes || []);
       if (r.cut) notes.unshift('HP削り' + man(r.cut) + '込みで判定');
       if (notes.length) h += '<p class="note">' + notes.map(esc).join(' / ') + '</p>';
-      h += '<details><summary class="sub">内訳</summary><p class="note">詳細DEF ' + fmt(d.base) + ' ×リーダー(1+' + fmt(d.L) + '%) ×足し算(1+' + fmt(d.add) + '%' + (d.sup ? '、うちサポート' + fmt(d.sup) + '%' : '') + ') ×掛け算(1+' + fmt(d.mul) + '%) ×メモリー(1+' + fmt(num(st.memPct)) + '%) ×リンク(1+' + fmt(num(m.link)) + '%) ×補正' + d.cal.toFixed(3) + ' ×必殺(1+' + fmt(d.perm + d.turn) + '%) ×ステージ' + d.stageMul + '</p></details>';
-      h += '</div></div>';
+      h += '<p class="note">詳細DEF ' + fmt(d.base) + ' ×リーダー(1+' + fmt(d.L) + '%) ×足し算(1+' + fmt(d.add) + '%' + (d.sup ? '、うちサポート' + fmt(d.sup) + '%' : '') + ') ×掛け算(1+' + fmt(d.mul) + '%) ×メモリー(1+' + fmt(num(st.memPct)) + '%) ×リンク(1+' + fmt(num(m.link)) + '%) ×補正' + d.cal.toFixed(3) + ' ×必殺(1+' + fmt(d.perm + d.turn) + '%) ×ステージ' + d.stageMul + '</p></details></div>';
     });
     if (!rows.length) h += '<div class="card">場のキャラがいません。編成を確認してください。</div>';
 
     // 無限上昇の目標
     const tg = stackTargets(st);
-    h += '<div class="card"><h2>無限上昇の目標</h2>';
-    if (!tg.targets.length) h += '<p class="note">残りのステージはありません。</p>';
-    else {
-      h += '<p class="note">' + tg.targets.map(t => t.lb + ':' + t.k + '戦目' + (t.name ? '(' + esc(t.name) + ')' : '') + ' 必殺' + man(t.s * 1e4) + (t.up ? '(上昇' + fmt(t.up) + '%込み)' : '') + (t.open ? '+カウンター分' : '')).join(' / ') + '</p>';
-      if (!tg.members.length) h += '<p class="note">いまの形態で積み上げ効果を持つキャラがいません。</p>';
+    if (tg.targets.length) {
+      h += '<div class="card"><h2>無限上昇の目標</h2><p class="note">' + tg.targets.map(t => t.lb + ':' + t.k + '戦目 必殺' + man(t.s * 1e4) + (t.open ? '+α' : '')).join(' / ') + '</p>';
+      if (!tg.members.length) h += '<p class="note">いまの形態で積み上げ効果を持つキャラはいません。</p>';
       tg.members.forEach(mm => {
-        h += '<div class="box"><b>' + esc(nameOf(st, mm.m)) + '</b> <span class="sub">' + esc(mm.f.name) + ' / ' + mm.by + '1回+' + mm.step + '% / 今' + mm.cnt + '回(+' + fmt(mm.permNow) + '%)</span>';
-        mm.res.forEach((r, i) => {
-          const t = tg.targets[i];
-          h += '<div>' + t.lb + '(' + t.k + '戦):' + (isFinite(r.total) ? (r.total === 0 ? '積まなくても完封' : '必要+' + fmt(r.P) + '%=' + r.total + '回分 → <span class="hl">あと' + r.remain + '回</span>') : '計算できません') + '</div>';
-        });
-        h += '</div>';
+        h += '<div class="goal"><div><b>' + esc(nameOf(st, mm.m)) + '</b> <span class="sub">いま' + mm.cnt + '回</span></div><div>' + mm.res.map((r, i) => '<span class="gl">' + tg.targets[i].lb + ' ' + (!isFinite(r.total) ? '計算不可' : r.remain === 0 ? '<b class="okc">達成</b>' : 'あと<b class="hl">' + r.remain + '</b>回') + '</span>').join('') + '</div></div>';
       });
-      h += '<p class="note">素のDEF(行動なし・登場時ガードなし・ステージ効果なし)で、必殺を軽減込みで完封できる回数です。持続は999ターンの扱い(攻略サイトには99ターンとの記述もあり未確定)。</p>';
+      h += '<p class="note">素のDEFで必殺を完封できる回数です。持続は999ターンの扱い(99ターンという記述もあり未確定)。</p></div>';
     }
-    h += '</div>';
+
+    // 途中から始める
+    h += '<details class="card"><summary>途中から始める・これまでの回数を直す</summary><p class="note">上でステージと通算ターンを合わせてから、各キャラのこれまでの回数を入れてください。必殺は超必殺と区別せず、DEFが積み上がる必殺を撃った回数を入れます。</p>';
+    st.team.forEach(m => {
+      const f = frm(st, m), c = chr(st, m); if (!f) return;
+      const x = bm(st, m.uid), stk = x.stacks[f.key] || {}, step = permStep(f), cs = new Set((f.eff || []).map(e => e[1]));
+      const fOpts = {}; c.forms.forEach(q => { fOpts[q.key] = q.name; });
+      let inn = '';
+      if (step > 0) inn += '<label class="f">必殺の回数(1回+' + step + '%)<input data-bind="cum.' + m.uid + '.sup" inputmode="numeric" value="' + (num(stk.sp) + num(stk.ult) + num(stk.any)) + '"></label>';
+      if (cs.has('perAttack') || cs.has('attacksGE')) inn += '<label class="f">攻撃の回数<input data-bind="cum.' + m.uid + '.atk" inputmode="numeric" value="' + x.cumAtk + '"></label>';
+      if (cs.has('perHit')) inn += '<label class="f">被弾の回数<input data-bind="cum.' + m.uid + '.hit" inputmode="numeric" value="' + x.cumHit + '"></label>';
+      h += '<div class="box"><div class="mh">' + icon(c) + '<div class="nm">' + esc(c.name) + '</div>' + (c.forms.length > 1 ? '<select data-bind="form.' + m.uid + '" aria-label="形態">' + opts(fOpts, f.key) + '</select>' : '') + '</div>' + (inn ? '<div class="grid3">' + inn + '</div>' : '<p class="note">回数の入力はいりません。</p>') + '</div>';
+    });
+    h += '</details>';
 
     // 実測補正
-    const calM = memByUid(st, b.calU) || rows[0] && rows[0].m;
+    const calM = memByUid(st, b.calU) || (rows[0] && rows[0].m);
     h += '<details class="card"><summary>実測補正(受けたダメージから逆算)</summary>';
     if (calM) {
-      const ens = activeEnemies(st), eo = {};
-      ens.forEach(({ e, i }) => { eo[i + ':n'] = (e.lb || '敵' + (i + 1)) + ' 通常'; eo[i + ':s'] = (e.lb || '敵' + (i + 1)) + ' 必殺'; });
+      const eo = {};
+      activeEnemies(st).forEach(({ e, i }) => { eo[i + ':n'] = (e.lb || '敵' + (i + 1)) + ' 通常'; eo[i + ':s'] = (e.lb || '敵' + (i + 1)) + ' 必殺'; });
       const fo = {}; rows.forEach(r => { fo[r.m.uid] = nameOf(st, r.m); });
       h += '<div class="grid2"><label class="f">キャラ<select data-bind="b.calU">' + opts(fo, calM.uid) + '</select></label><label class="f">受けた攻撃<select data-bind="b.calA">' + opts(eo, b.calA) + '</select></label></div>';
-      h += '<label class="f">実際の被ダメージ<input data-bind="b.calD" inputmode="numeric" value="' + (b.calD || '') + '"></label>';
+      h += '<label class="f mt">実際の被ダメージ<input data-bind="b.calD" inputmode="numeric" value="' + (b.calD || '') + '"></label>';
       const res = calcCal(st, calM);
-      if (res) h += '<p class="note">逆算DEF ' + fmt(res.real) + ' / 計算DEF(補正なし) ' + fmt(res.d0) + ' → 補正 <b>' + res.cal.toFixed(3) + '</b>' + (res.zero ? '(被ダメ0では逆算できません)' : '') + '</p><button data-act="saveCal" ' + (res.zero ? 'disabled' : '') + '>この補正を保存</button>';
-      h += '<p class="note">いま入力している行動(攻撃・被弾・気玉・必殺)の状態で受けたダメージを入れてください。乱数は平均1.015倍で逆算します。</p>';
+      if (res) h += '<p class="note">逆算DEF ' + fmt(res.real) + ' / 計算DEF ' + fmt(res.d0) + ' → 補正 <b>' + res.cal.toFixed(3) + '</b>' + (res.zero ? '(被ダメ0では逆算できません)' : '') + '</p><button data-act="saveCal" ' + (res.zero ? 'disabled' : '') + '>この補正を保存</button>';
+      h += '<p class="note">いま入力している行動の状態で受けたダメージを入れてください。</p>';
     }
     h += '</details>';
 
-    h += '<div class="bar"><button data-act="undo">元に戻す(' + HIST.length + ')</button><button data-act="nextTurn" class="pri">次のターン</button><button data-act="nextStage">次のステージ</button></div>';
+    // イベント切り替え
+    const evOpts = {}; Object.entries(st.lib.events).forEach(([k, e]) => { evOpts[k] = e.name; });
+    h += '<details class="card"><summary>イベントを切り替える</summary><select data-bind="b.ev">' + opts(evOpts, b.ev) + '</select><p class="note">切り替えると、戦いの記録は最初からになります。</p></details>';
+
+    h += '<div class="bar"><button data-act="undo">戻す' + (HIST.length ? '(' + HIST.length + ')' : '') + '</button><button data-act="nextTurn" class="pri">次のターン</button><button data-act="nextStage">次のステージ</button></div>';
     el.innerHTML = h;
   }
   function calcCal(st, m) {
@@ -521,12 +556,8 @@
   function renderTeam() {
     const st = S, el = $('#tab-team');
     const cOpts = {}; Object.entries(st.lib.chars).forEach(([k, c]) => { cOpts[k] = c.name; });
-    let h = '<div class="card"><h2>並び順 <span class="sub">ドラッグ/2回タップで入れ替え/矢印キー</span></h2><div class="tiles" id="tiles">';
-    st.team.forEach((m, i) => {
-      const c = chr(st, m), role = [0, 1].includes(i) ? 'ローテA' : [3, 4].includes(i) ? 'ローテB' : '浮き';
-      h += '<div class="tile' + (tapSel === i ? ' sel' : '') + '" data-i="' + i + '" tabindex="0" role="button" aria-label="' + (i + 1) + '番目 ' + esc(nameOf(st, m)) + '">' + (i + 1) + icon(c) + '<span>' + role + (st.lead[0] === m.uid ? ' L' : '') + (st.lead[1] === m.uid ? ' F' : '') + '</span></div>';
-    });
-    h += '</div><p class="note">1・2番目と4・5番目がローテ、3・6・7番目が浮き(1体ずつ順番に入る)。実際の並びと違うときはここで直してください。</p></div>';
+    let h = '<div class="card"><h2>並び順 <span class="sub">ドラッグで入れ替え</span></h2>' + tilesHtml(st, false);
+    h += '<p class="note">1・2番目と4・5番目がローテ、3・6・7番目が浮き(1体ずつ順番に入る)。実際の並びと違うときはここで直してください。</p></div>';
     h += '<div class="card"><h2>全体</h2><div class="grid2"><label class="f">サポートメモリー+アイテム DEF%<input data-tb="memPct" inputmode="decimal" value="' + num(st.memPct) + '"></label><div></div></div>';
     h += '<label class="sw"><input type="checkbox" data-tb="leadManual"' + (st.leadManual ? ' checked' : '') + '>リーダー倍率を手入力する</label>';
     h += '<label class="sw"><input type="checkbox" data-tb="carryCum"' + (st.carryCum ? ' checked' : '') + '>「攻撃するたび」「受けるたび」の累計をステージをまたいで持ち越す(要確認)</label></div>';
@@ -546,18 +577,19 @@
   }
   function moveMember(i, j) {
     if (i === j || j < 0 || j >= S.team.length) return;
+    pushHist();
     const [m] = S.team.splice(i, 1); S.team.splice(j, 0, m);
-    if (!S.battle.fieldManual) S.battle.field = predict(S, S.battle.T);
+    S.battle.field = predict(S, S.battle.T);
     save(); render();
   }
   function swapMember(i, j) {
     if (i === j) return;
+    pushHist();
     const t = S.team; [t[i], t[j]] = [t[j], t[i]];
-    if (!S.battle.fieldManual) S.battle.field = predict(S, S.battle.T);
+    S.battle.field = predict(S, S.battle.T);
     save(); render();
   }
-  function initDrag() {
-    const root = $('#tab-team');
+  function initDrag(root) {
     let dr = null;
     const prevent = e => { if (dr && dr.moved) e.preventDefault(); };
     const end = () => {
@@ -600,7 +632,7 @@
       const i = +t.dataset.i, j = e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? i - 1 : e.key === 'ArrowRight' || e.key === 'ArrowDown' ? i + 1 : null;
       if (j == null || j < 0 || j >= S.team.length) return;
       e.preventDefault(); moveMember(i, j);
-      const n = $('#tiles .tile[data-i="' + j + '"]'); if (n) n.focus();
+      const n = root.querySelector('.tile[data-i="' + j + '"]'); if (n) n.focus();
     });
   }
 
@@ -758,7 +790,7 @@
       h += '</div><button style="margin-top:8px" data-act="newStage" data-e="' + esc(ek) + '">＋ステージを追加</button></div>';
     });
     h += '<div class="card"><h2>イベントを追加</h2><div class="row"><input id="newEvName" placeholder="イベント名"><button class="auto" data-act="newEvent">追加</button></div></div>';
-    h += '<div class="card"><h2>書き出し・読み込み</h2><p class="note">端末間の移行用です。データはこの端末の中(localStorage)にだけ保存されます。</p><div class="row"><button data-act="export">JSONを書き出す</button><label class="btn auto"><input type="file" id="importFile" accept="application/json,.json" style="display:none"><span class="sm" style="display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:#2a303c">ファイルから読み込む</span></label></div>';
+    h += '<div class="card"><h2>書き出し・読み込み</h2><p class="note">端末間の移行用です。データはこの端末の中(localStorage)にだけ保存されます。</p><div class="row"><button data-act="export">JSONを書き出す</button><label class="btn auto"><input type="file" id="importFile" accept="application/json,.json" style="display:none"><span class="sm" style="display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#fff">ファイルから読み込む</span></label></div>';
     h += '<textarea id="ioText" placeholder="ここにJSONを貼り付けて「貼り付けを読み込む」、または書き出したJSONがここに出ます" style="margin-top:8px"></textarea><div class="row"><button data-act="importText">貼り付けを読み込む</button><button data-act="copyText">コピー</button></div></div>';
     h += '<div class="card"><h2>初期化</h2><p class="note">内蔵データと初期編成に戻します(元に戻せません)。先に書き出しておくと安心です。</p><button class="dng" data-act="reset">初期化する</button></div>';
     h += '<div class="card"><h2>ホーム画面に追加</h2>' + (deferredInstall ? '<button class="pri" data-act="install">ホーム画面に追加</button>' : '') + '<p class="note">iPhone(Safari):共有ボタン →「ホーム画面に追加」。<br>Android(Chrome):右上のメニュー →「ホーム画面に追加」または「アプリをインストール」。<br>オフラインでも使えるのは、https で公開したページを一度開いた後です。</p></div>';
@@ -779,7 +811,6 @@
       const x = bm(S, u), f = frm(S, memByUid(S, u)), t = x.turn;
       x.cumAtk += t.atk; x.cumHit += t.hit;
       if (f) { const s = x.stacks[f.key] || (x.stacks[f.key] = { sp: 0, ult: 0 }); s.sp += t.sp; s.ult += t.ult; }
-      if (x.firstT == null) x.firstT = b.T;
     });
     Object.values(b.mem).forEach(x => { x.turn = zeroT(); });
   }
@@ -788,7 +819,7 @@
     b.stage = k; b.sturn = 1; b.ehp = 100; b.counter = 0; b.flag = true; b.target = 0; b.calD = '';
     if (!keepT) b.T++;
     if (!S.carryCum) Object.values(b.mem).forEach(x => { x.cumAtk = 0; x.cumHit = 0; });
-    b.field = predict(S, b.T); b.fieldManual = false;
+    b.field = predict(S, b.T);
   }
   function download(name, text) {
     try {
@@ -817,7 +848,7 @@
         if (k.startsWith('b.')) {
           const f = k.slice(2), min = f === 'counter' ? 0 : 1;
           b[f] = Math.max(min, num(b[f]) + dv);
-          if (f === 'T' && !b.fieldManual) b.field = predict(S, b.T);
+          if (f === 'T') b.field = predict(S, b.T);
         } else if (k.startsWith('t.')) {
           const [, u, f] = k.split('.'); const x = bm(S, u);
           x.turn[f] = Math.max(0, num(x.turn[f]) + dv);
@@ -825,9 +856,8 @@
         break;
       }
       case 'toggle': pushHist(); b[d.k] = !b[d.k]; break;
-      case 'resetField': pushHist(); b.field = predict(S, b.T); b.fieldManual = false; break;
       case 'undo': return undo();
-      case 'nextTurn': pushHist(); commitTurn(); b.T++; b.sturn++; b.field = predict(S, b.T); b.fieldManual = false; b.calD = ''; toast('T' + b.T + 'へ'); break;
+      case 'nextTurn': pushHist(); commitTurn(); b.T++; b.sturn++; b.field = predict(S, b.T); b.calD = ''; toast('T' + b.T + 'へ'); break;
       case 'nextStage': {
         const ks = stageKeys(S).filter(k => k > b.stage);
         if (!ks.length) return toast('最後のステージです');
@@ -911,7 +941,12 @@
       pushHist();
       if (k === 'b.ev') { HIST = []; newBattle(S, t.value); }
       else if (k === 'b.stage') gotoStage(+t.value, true);
-      else if (k.startsWith('field.')) { b.field[+k.split('.')[1]] = t.value; b.fieldManual = true; }
+      else if (k.startsWith('cum.')) {
+        const [, u, f] = k.split('.'), x = bm(S, u), v = Math.max(0, Math.floor(num(t.value)));
+        if (f === 'atk') x.cumAtk = v;
+        else if (f === 'hit') x.cumHit = v;
+        else { const fm = frm(S, memByUid(S, u)); if (fm) { const q = x.stacks[fm.key] || (x.stacks[fm.key] = { sp: 0, ult: 0, any: 0 }); const known = num(q.sp) + num(q.ult); if (v >= known) q.any = v - known; else { q.sp = 0; q.ult = 0; q.any = v; } } }
+      }
       else if (k.startsWith('form.')) { const m = memByUid(S, k.slice(5)); if (m) m.form = t.value; }
       else if (['b.calU', 'b.calA', 'b.calD'].includes(k)) b[k.slice(2)] = t.value;
       else if (k === 'b.target') b.target = +t.value;
@@ -943,7 +978,7 @@
     S = load();
     document.addEventListener('click', onClick);
     document.addEventListener('change', onChange);
-    initDrag();
+    initDrag($('#tab-battle')); initDrag($('#tab-team'));
     window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; if (curTab === 'data') render(); });
     if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
     render();

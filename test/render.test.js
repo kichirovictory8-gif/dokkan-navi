@@ -51,9 +51,9 @@ eq(C.calibrate(1000, r.def, dmg, r.red, true).cal * 1000, 1000, '実測補正の
 d.dispatchEvent(new w.Event('DOMContentLoaded'));
 ok(d.querySelector('#tab-battle .card'), 'バトル描画');
 click(d.querySelector('[data-tab="team"]'));
-ok(!d.querySelector('#tab-team').hidden && d.querySelectorAll('.tile').length === 7, '編成タブ(7タイル)');
-click(d.querySelectorAll('.tile')[0]); // タップ入れ替えは pointer で行うのでキーボードで代用
-d.querySelectorAll('.tile')[0].dispatchEvent(new w.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+ok(!d.querySelector('#tab-team').hidden && d.querySelectorAll('#tab-team .tile').length === 7, '編成タブ(7タイル)');
+click(d.querySelectorAll('#tab-team .tile')[0]); // タップ入れ替えは pointer で行うのでキーボードで代用
+d.querySelectorAll('#tab-team .tile')[0].dispatchEvent(new w.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
 S = C.state;
 ok(S.team[1].id === 'shukumei', '矢印キーで並べ替え');
 click(d.querySelector('[data-tab="data"]'));
@@ -80,6 +80,16 @@ click(d.querySelector('[data-act="undo"]'));
 ok(C.state.battle.T === 1, '元に戻す');
 click(d.querySelector('[data-act="nextStage"]'));
 ok(C.state.battle.stage === 2, '次のステージ');
+{ const st = C.state, b = st.battle;
+  ok(JSON.stringify(b.field) === JSON.stringify(C.predict(st, b.T)) && d.querySelectorAll('#tab-battle .tile.on').length === 3, '場の3体が並び順から自動で出る');
+  const sk = st.team.find(m => m.id === 'shukumei');
+  change(d.querySelector('[data-bind="cum.' + sk.uid + '.sup"]'), '4');
+  ok(C.calcDef(C.state, sk).permNow === 200, '途中から:必殺4回で積み上げ+200%');
+  change(d.querySelector('[data-bind="cum.' + sk.uid + '.hit"]'), '5');
+  ok(C.state.battle.mem[sk.uid].cumHit === 5, '途中から:被弾の累計');
+  const zg = st.team.find(m => m.id === 'z_genki');
+  ok(!d.querySelector('[data-k="t.' + zg.uid + '.hit"]') && d.querySelector('[data-k="t.' + zg.uid + '.orb"]'), 'Z元気玉(通常)には被弾の入力を出さず気玉は出す');
+}
 for (let k = 1; k <= 20; k++) { change(d.querySelector('[data-bind="b.stage"]'), String(k)); }
 ok(d.querySelector('.tac li'), '全20ステージ描画');
 d.querySelector('#ioText') || click(d.querySelector('[data-tab="data"]'));
