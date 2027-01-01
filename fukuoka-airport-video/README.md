@@ -36,5 +36,7 @@ ln -s "$(python -c 'import pyopenjtalk,os;print(os.path.dirname(pyopenjtalk.__fi
 cd .. && python scripts/tts.py voicevox
 ```
 
+BGMを変える場合は、`python scripts/bgm.py`（numpyが必要）のあと `ffmpeg -i public/bgm.wav -b:a 192k public/bgm.mp3` を実行します。
+
 ## ライセンス上の注意
 Remotionは個人や小規模な組織は無料ですが、一定規模以上の企業は有料ライセンスが必要です（https://remotion.dev/license ）。素材の条件は `sources.md` を参照してください。
