@@ -1,0 +1,67 @@
+{
+ "no": 30,
+ "title": "都心はなぜ天神と博多駅の2つあるのか",
+ "file": "videos/no30.mp4",
+ "poster": "videos/no30.jpg",
+ "sec": 101,
+ "asof": "2027年1月",
+ "chapters": [
+  [
+   "問い",
+   0
+  ],
+  [
+   "2つの町",
+   12.0
+  ],
+  [
+   "天神の始まり",
+   25.4
+  ],
+  [
+   "博多駅の引っ越し",
+   45.8
+  ],
+  [
+   "なぜ2つ？",
+   76.2
+  ]
+ ],
+ "points": [
+  "もとは城下町の福岡と、商人の町・博多",
+  "県庁や私鉄の駅で天神が育ち、1963年に移った博多駅の前に新しい街ができた",
+  "古い2つの町に、別々の駅が重なったことが大きな理由と考えられる"
+ ],
+ "src": [
+  [
+   "福岡市の文化財「博多と福岡」",
+   "https://bunkazai.city.fukuoka.lg.jp/fukuoka_histories/detail/1"
+  ],
+  [
+   "福岡市博物館 企画展示 No.137",
+   "https://museum.city.fukuoka.jp/archives/leaflet/137/index.html"
+  ],
+  [
+   "福岡市博物館 企画展示 No.324",
+   "https://museum.city.fukuoka.jp/archives/leaflet/324/index.html"
+  ],
+  [
+   "福岡市博物館 企画展示 No.532",
+   "https://museum.city.fukuoka.jp/archives/leaflet/532/index.html"
+  ],
+  [
+   "福岡市「博多駅地区土地区画整理事業」",
+   "https://www.city.fukuoka.lg.jp/jutaku-toshi/chiikikeikaku/chikeihp/03/02/hakata-st.html"
+  ],
+  [
+   "福岡市博物館 企画展示 No.532（2ページ目）",
+   "https://museum.city.fukuoka.jp/archives/leaflet/532/index02.html"
+  ]
+ ],
+ "credits": [
+  [
+   "空中写真：国土地理院 地理院タイル（加工）",
+   "https://maps.gsi.go.jp/development/ichiran.html"
+  ]
+ ]
+}

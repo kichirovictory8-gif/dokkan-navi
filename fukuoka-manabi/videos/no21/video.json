@@ -1,0 +1,59 @@
+{
+ "no": 21,
+ "title": "市の名前はなぜ博多市ではないのか",
+ "file": "videos/no21.mp4",
+ "poster": "videos/no21.jpg",
+ "sec": 94,
+ "asof": "2027年1月",
+ "chapters": [
+  [
+   "問い",
+   0
+  ],
+  [
+   "福岡市の誕生",
+   10.1
+  ],
+  [
+   "名前をめぐる争い",
+   34.3
+  ],
+  [
+   "駅の名前",
+   52.0
+  ],
+  [
+   "残った「博多」",
+   66.6
+  ]
+ ],
+ "points": [
+  "1889年4月1日、福岡と博多が1つになって福岡市が誕生",
+  "翌年「博多市」への変更案は、1票差で否決された",
+  "博多の名は、駅・区・祭り・港に残った"
+ ],
+ "src": [
+  [
+   "福岡市「福岡歴史コラム」（新修 福岡市史）",
+   "https://www.city.fukuoka.lg.jp/shishi/column_b01.html"
+  ],
+  [
+   "福岡市の文化財「博多と福岡」",
+   "https://bunkazai.city.fukuoka.lg.jp/fukuoka_histories/detail/1"
+  ],
+  [
+   "福岡市博物館 企画展示 No.532",
+   "https://museum.city.fukuoka.jp/archives/leaflet/532/index.html"
+  ],
+  [
+   "福岡市博物館 企画展示 No.324",
+   "https://museum.city.fukuoka.jp/archives/leaflet/324/index.html"
+  ]
+ ],
+ "credits": [
+  [
+   "空中写真：国土地理院 地理院タイル（加工）",
+   "https://maps.gsi.go.jp/development/ichiran.html"
+  ]
+ ]
+}
