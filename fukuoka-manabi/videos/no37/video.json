@@ -1,0 +1,67 @@
+{
+ "no": 37,
+ "title": "天神はいつ、なぜ商業の中心になったのか",
+ "file": "videos/no37.mp4",
+ "poster": "videos/no37.jpg",
+ "sec": 116,
+ "asof": "2027年1月",
+ "chapters": [
+  [
+   "問い",
+   0
+  ],
+  [
+   "もとの中心は博多",
+   13.6
+  ],
+  [
+   "その1 乗り物",
+   35.9
+  ],
+  [
+   "その2 戦後の立ち直り",
+   58.7
+  ],
+  [
+   "その3 大型店",
+   78.5
+  ],
+  [
+   "まとめ",
+   101.3
+  ]
+ ],
+ "points": [
+  "昭和30年代のはじめまで、商業の中心は博多の側だった",
+  "電車と百貨店、戦後の新天町、大型店の順に積み重なった",
+  "九州一の商業地区になるのは、昭和50年代以降"
+ ],
+ "src": [
+  [
+   "福岡市博物館 No.324 天神の歴史",
+   "https://museum.city.fukuoka.jp/archives/leaflet/324/index.html"
+  ],
+  [
+   "二宮「商業集積による中心市街地の誕生」（福岡大学）",
+   "https://fukuoka-u.repo.nii.ac.jp/record/1639/files/C5604_0397.pdf"
+  ],
+  [
+   "福岡市博物館 No.356 路面電車の開業",
+   "https://museum.city.fukuoka.jp/archives/leaflet/356/index.html"
+  ],
+  [
+   "福岡市 中央区の概要",
+   "https://www.city.fukuoka.lg.jp/chuoku/kikaku/charm-kankou/chuokugaiyo.html"
+  ],
+  [
+   "福岡市 2026年8月26日 報道資料（PDF）",
+   "https://www.city.fukuoka.lg.jp/shisei/kouhou-hodo/hodo-happyo/2026/documents/260826hukuokachikagaikaihatsukabushikikaishatenjin.pdf"
+  ]
+ ],
+ "credits": [
+  [
+   "国土地理院 地理院タイル（加工）",
+   "https://maps.gsi.go.jp/development/ichiran.html"
+  ]
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "no": 48,
+ "title": "七隈線の延伸で何が変わったか",
+ "file": "videos/no48.mp4",
+ "poster": "videos/no48.jpg",
+ "sec": 106,
+ "asof": "2027年1月",
+ "chapters": [
+  [
+   "問い",
+   0
+  ],
+  [
+   "延伸の前と後",
+   15.0
+  ],
+  [
+   "利用者は2倍に",
+   33.1
+  ],
+  [
+   "追い風と課題",
+   60.2
+  ],
+  [
+   "まとめ",
+   81.2
+  ]
+ ],
+ "points": [
+  "延伸はわずか1.6km。天神南から博多まで乗り換えなしに",
+  "七隈線の利用者は1日約7万人から約15万6000人へ",
+  "朝の混雑という課題も生まれ、車両を4編成増やす計画"
+ ],
+ "src": [
+  [
+   "福岡市交通局 令和7年度決算説明資料（2026年9月・PDF）",
+   "https://www.city.fukuoka.lg.jp/gikaizimukyoku/giji/shisei/documents/260928_R7_ko-tsu-kessannsetumeishiryo.pdf"
+  ],
+  [
+   "福岡市地下鉄長期ビジョン（2025年2月・PDF）",
+   "https://subway.city.fukuoka.lg.jp/subway_webapp/files/uploads/福岡市地下鉄長期ビジョン_本編.pdf"
+  ],
+  [
+   "福岡市交通局 地下鉄事業概要（令和5年度・PDF）",
+   "https://subway.city.fukuoka.lg.jp/subway/about/pdf/subway_01.pdf"
+  ]
+ ],
+ "credits": [
+  [
+   "国土地理院 地理院タイル（加工）",
+   "https://maps.gsi.go.jp/development/ichiran.html"
+  ],
+  [
+   "国土地理院 ベクトルタイル「鉄道中心線」（加工）",
+   "https://maps.gsi.go.jp/development/ichiran.html"
+  ]
+ ]
+}

@@ -1,0 +1,14 @@
+/** 道路と車の部品(横から見た路面電車・真上から見た車) */
+import React from 'react';
+import {C} from './common';
+export const SV: React.FC<{children: React.ReactNode}> = ({children}) => <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0}}>{children}</svg>;
+export const CARS = ['#dfe7ee', C.danger, C.tenjin, '#8fa9c0', '#fff', C.hakata];
+/** 横から見た路面電車。y=レールの高さ、幅約420 */
+export const Tram: React.FC<{x: number; y: number; s?: number; flip?: boolean; o?: number}> = ({x, y, s = 1, flip, o = 1}) => <g opacity={o} transform={`translate(${x},${y}) scale(${flip ? -s : s},${s})`}><path d="M-10,-176 L40,-222 L90,-176 M20,-222 H62" stroke="#cfd9e2" strokeWidth={6} fill="none" /><rect x={-210} y={-176} width={420} height={150} rx={20} fill="#efe3c2" /><rect x={-210} y={-92} width={420} height={56} fill="#8c3b34" /><rect x={-210} y={-182} width={420} height={18} rx={9} fill="#6d7f8f" />{[-186, -118, -20, 48, 116].map((v) => <rect key={v} x={v} y={-154} width={56} height={52} rx={4} fill="#2c4a66" />)}<rect x={-54} y={-158} width={28} height={124} fill="#c9b98e" /><rect x={178} y={-154} width={26} height={52} fill="#2c4a66" /><circle cx={202} cy={-60} r={9} fill="#ffe9a6" />{[-130, -74, 74, 130].map((v) => <circle key={v} cx={v} cy={-18} r={18} fill="#0b1a28" stroke="#8fa9c0" strokeWidth={6} />)}</g>;
+/** 真上から見た車 */
+export const TopCar: React.FC<{x: number; y: number; c?: string; r?: number; s?: number}> = ({x, y, c = '#dfe7ee', r = 0, s = 1}) => <g transform={`translate(${x},${y}) rotate(${r}) scale(${s})`}><rect x={-46} y={-22} width={92} height={44} rx={12} fill={c} /><rect x={6} y={-17} width={16} height={34} rx={4} fill="#22384d" /><rect x={-34} y={-16} width={12} height={32} rx={4} fill="#22384d" /></g>;
+/** 真上から見た路面電車・バス */
+export const TopLong: React.FC<{x: number; y: number; c: string; w?: number; r?: number}> = ({x, y, c, w = 330, r = 0}) => <g transform={`translate(${x},${y}) rotate(${r})`}><rect x={-w / 2} y={-32} width={w} height={64} rx={12} fill={c} /><rect x={-w / 2 + 16} y={-20} width={w - 32} height={40} rx={8} fill="#ffffff44" /><rect x={w / 2 - 18} y={-26} width={12} height={52} rx={4} fill="#22384d" /></g>;
+/** 駐車場の看板 */
+export const Park: React.FC<{x: number; y: number; s?: number; c?: string}> = ({x, y, s = 1, c = '#2f7fd0'}) => <g transform={`translate(${x},${y}) scale(${s})`}><rect x={-50} y={-50} width={100} height={100} rx={18} fill={c} stroke="#fff" strokeWidth={6} /><text y={30} textAnchor="middle" fontSize={84} fontWeight={800} fill="#fff" fontFamily="NotoJP">P</text></g>;
+export const House: React.FC<{x: number; y: number; s?: number; c?: string}> = ({x, y, s = 1, c = '#e9dcc0'}) => <g transform={`translate(${x},${y}) scale(${s})`}><rect x={-60} y={-78} width={120} height={78} fill={c} /><path d="M-76,-76 L0,-134 L76,-76Z" fill="#a9604f" /><rect x={-16} y={-44} width={32} height={44} fill="#6d5543" /><rect x={28} y={-60} width={22} height={22} fill="#2c4a66" /></g>;

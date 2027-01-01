@@ -2335,6 +2335,250 @@
 "https://maps.gsi.go.jp/development/ichiran.html"
 ]
 ]
+},
+{
+"no": 37,
+"title": "天神はいつ、なぜ商業の中心になったのか",
+"file": "videos/no37.mp4",
+"poster": "videos/no37.jpg",
+"sec": 116,
+"asof": "2027年1月",
+"chapters": [
+[
+"問い",
+0
+],
+[
+"もとの中心は博多",
+13.6
+],
+[
+"その1 乗り物",
+35.9
+],
+[
+"その2 戦後の立ち直り",
+58.7
+],
+[
+"その3 大型店",
+78.5
+],
+[
+"まとめ",
+101.3
+]
+],
+"points": [
+"昭和30年代のはじめまで、商業の中心は博多の側だった",
+"電車と百貨店、戦後の新天町、大型店の順に積み重なった",
+"九州一の商業地区になるのは、昭和50年代以降"
+],
+"src": [
+[
+"福岡市博物館 No.324 天神の歴史",
+"https://museum.city.fukuoka.jp/archives/leaflet/324/index.html"
+],
+[
+"二宮「商業集積による中心市街地の誕生」（福岡大学）",
+"https://fukuoka-u.repo.nii.ac.jp/record/1639/files/C5604_0397.pdf"
+],
+[
+"福岡市博物館 No.356 路面電車の開業",
+"https://museum.city.fukuoka.jp/archives/leaflet/356/index.html"
+],
+[
+"福岡市 中央区の概要",
+"https://www.city.fukuoka.lg.jp/chuoku/kikaku/charm-kankou/chuokugaiyo.html"
+],
+[
+"福岡市 2026年8月26日 報道資料（PDF）",
+"https://www.city.fukuoka.lg.jp/shisei/kouhou-hodo/hodo-happyo/2026/documents/260826hukuokachikagaikaihatsukabushikikaishatenjin.pdf"
+]
+],
+"credits": [
+[
+"国土地理院 地理院タイル（加工）",
+"https://maps.gsi.go.jp/development/ichiran.html"
+]
+]
+},
+{
+"no": 47,
+"title": "地下鉄3路線はどうつながっているのか",
+"file": "videos/no47.mp4",
+"poster": "videos/no47.jpg",
+"sec": 106,
+"asof": "2027年1月",
+"chapters": [
+[
+"問い",
+0
+],
+[
+"空港線",
+13.8
+],
+[
+"箱崎線",
+34.4
+],
+[
+"七隈線",
+47.0
+],
+[
+"博多でつながる",
+69.6
+],
+[
+"まとめ",
+90.5
+]
+],
+"points": [
+"空港線と箱崎線は中洲川端で線路がつながり、直通できる",
+"七隈線は2023年に博多駅へ延び、駅の中で乗り換えられる",
+"七隈線はレールの幅が違うため、ほかの線と直通できない"
+],
+"src": [
+[
+"福岡市交通局 地下鉄事業概要（令和5年度・PDF）",
+"https://subway.city.fukuoka.lg.jp/subway/about/pdf/subway_01.pdf"
+],
+[
+"福岡市交通局 地下鉄の概要",
+"https://subway.city.fukuoka.lg.jp/subway/about/"
+],
+[
+"福岡市交通局 令和7年度決算説明資料（2026年9月・PDF）",
+"https://www.city.fukuoka.lg.jp/gikaizimukyoku/giji/shisei/documents/260928_R7_ko-tsu-kessannsetumeishiryo.pdf"
+]
+],
+"credits": [
+[
+"国土地理院 地理院タイル（加工）",
+"https://maps.gsi.go.jp/development/ichiran.html"
+],
+[
+"国土地理院 ベクトルタイル「鉄道中心線」（加工）",
+"https://maps.gsi.go.jp/development/ichiran.html"
+]
+]
+},
+{
+"no": 48,
+"title": "七隈線の延伸で何が変わったか",
+"file": "videos/no48.mp4",
+"poster": "videos/no48.jpg",
+"sec": 106,
+"asof": "2027年1月",
+"chapters": [
+[
+"問い",
+0
+],
+[
+"延伸の前と後",
+15.0
+],
+[
+"利用者は2倍に",
+33.1
+],
+[
+"追い風と課題",
+60.2
+],
+[
+"まとめ",
+81.2
+]
+],
+"points": [
+"延伸はわずか1.6km。天神南から博多まで乗り換えなしに",
+"七隈線の利用者は1日約7万人から約15万6000人へ",
+"朝の混雑という課題も生まれ、車両を4編成増やす計画"
+],
+"src": [
+[
+"福岡市交通局 令和7年度決算説明資料（2026年9月・PDF）",
+"https://www.city.fukuoka.lg.jp/gikaizimukyoku/giji/shisei/documents/260928_R7_ko-tsu-kessannsetumeishiryo.pdf"
+],
+[
+"福岡市地下鉄長期ビジョン（2025年2月・PDF）",
+"https://subway.city.fukuoka.lg.jp/subway_webapp/files/uploads/福岡市地下鉄長期ビジョン_本編.pdf"
+],
+[
+"福岡市交通局 地下鉄事業概要（令和5年度・PDF）",
+"https://subway.city.fukuoka.lg.jp/subway/about/pdf/subway_01.pdf"
+]
+],
+"credits": [
+[
+"国土地理院 地理院タイル（加工）",
+"https://maps.gsi.go.jp/development/ichiran.html"
+],
+[
+"国土地理院 ベクトルタイル「鉄道中心線」（加工）",
+"https://maps.gsi.go.jp/development/ichiran.html"
+]
+]
+},
+{
+"no": 49,
+"title": "博多駅前の陥没はなぜ起き、なぜ7日で直せたのか",
+"file": "videos/no49.mp4",
+"poster": "videos/no49.jpg",
+"sec": 118,
+"asof": "2027年1月",
+"chapters": [
+[
+"問い",
+0
+],
+[
+"何が起きた？",
+16.2
+],
+[
+"なぜ落ちた？",
+35.0
+],
+[
+"なぜ7日で？",
+67.0
+],
+[
+"その後",
+95.8
+]
+],
+"points": [
+"トンネルの上の岩が薄く弱く、地下水を含む砂が流れ込んだと推定",
+"水の中でも固まる「流動化処理土」を7時間後から投入",
+"7日で終わったのは仮復旧。延伸の開業は2023年に延びた"
+],
+"src": [
+[
+"福岡市交通局 道路陥没事故報告（2017年5月・PDF）",
+"https://subway.city.fukuoka.lg.jp/subway_webapp/files/uploads/4houkoku.pdf"
+],
+[
+"福岡市交通局 道路開放までの7日間（2017年11月・PDF）",
+"https://subway.city.fukuoka.lg.jp/subway_webapp/files/uploads/0.dourokaihoumade__2.pdf"
+],
+[
+"福岡市交通局 地下鉄事業概要（令和5年度・PDF）",
+"https://subway.city.fukuoka.lg.jp/subway/about/pdf/subway_01.pdf"
+]
+],
+"credits": [
+[
+"国土地理院 地理院タイル（加工）",
+"https://maps.gsi.go.jp/development/ichiran.html"
+]
+]
 }
 ]
 }

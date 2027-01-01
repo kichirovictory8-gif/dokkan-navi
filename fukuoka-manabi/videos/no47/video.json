@@ -1,0 +1,63 @@
+{
+ "no": 47,
+ "title": "地下鉄3路線はどうつながっているのか",
+ "file": "videos/no47.mp4",
+ "poster": "videos/no47.jpg",
+ "sec": 106,
+ "asof": "2027年1月",
+ "chapters": [
+  [
+   "問い",
+   0
+  ],
+  [
+   "空港線",
+   13.8
+  ],
+  [
+   "箱崎線",
+   34.4
+  ],
+  [
+   "七隈線",
+   47.0
+  ],
+  [
+   "博多でつながる",
+   69.6
+  ],
+  [
+   "まとめ",
+   90.5
+  ]
+ ],
+ "points": [
+  "空港線と箱崎線は中洲川端で線路がつながり、直通できる",
+  "七隈線は2023年に博多駅へ延び、駅の中で乗り換えられる",
+  "七隈線はレールの幅が違うため、ほかの線と直通できない"
+ ],
+ "src": [
+  [
+   "福岡市交通局 地下鉄事業概要（令和5年度・PDF）",
+   "https://subway.city.fukuoka.lg.jp/subway/about/pdf/subway_01.pdf"
+  ],
+  [
+   "福岡市交通局 地下鉄の概要",
+   "https://subway.city.fukuoka.lg.jp/subway/about/"
+  ],
+  [
+   "福岡市交通局 令和7年度決算説明資料（2026年9月・PDF）",
+   "https://www.city.fukuoka.lg.jp/gikaizimukyoku/giji/shisei/documents/260928_R7_ko-tsu-kessannsetumeishiryo.pdf"
+  ]
+ ],
+ "credits": [
+  [
+   "国土地理院 地理院タイル（加工）",
+   "https://maps.gsi.go.jp/development/ichiran.html"
+  ],
+  [
+   "国土地理院 ベクトルタイル「鉄道中心線」（加工）",
+   "https://maps.gsi.go.jp/development/ichiran.html"
+  ]
+ ]
+}

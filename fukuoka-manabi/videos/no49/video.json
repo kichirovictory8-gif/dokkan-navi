@@ -1,0 +1,55 @@
+{
+ "no": 49,
+ "title": "博多駅前の陥没はなぜ起き、なぜ7日で直せたのか",
+ "file": "videos/no49.mp4",
+ "poster": "videos/no49.jpg",
+ "sec": 118,
+ "asof": "2027年1月",
+ "chapters": [
+  [
+   "問い",
+   0
+  ],
+  [
+   "何が起きた？",
+   16.2
+  ],
+  [
+   "なぜ落ちた？",
+   35.0
+  ],
+  [
+   "なぜ7日で？",
+   67.0
+  ],
+  [
+   "その後",
+   95.8
+  ]
+ ],
+ "points": [
+  "トンネルの上の岩が薄く弱く、地下水を含む砂が流れ込んだと推定",
+  "水の中でも固まる「流動化処理土」を7時間後から投入",
+  "7日で終わったのは仮復旧。延伸の開業は2023年に延びた"
+ ],
+ "src": [
+  [
+   "福岡市交通局 道路陥没事故報告（2017年5月・PDF）",
+   "https://subway.city.fukuoka.lg.jp/subway_webapp/files/uploads/4houkoku.pdf"
+  ],
+  [
+   "福岡市交通局 道路開放までの7日間（2017年11月・PDF）",
+   "https://subway.city.fukuoka.lg.jp/subway_webapp/files/uploads/0.dourokaihoumade__2.pdf"
+  ],
+  [
+   "福岡市交通局 地下鉄事業概要（令和5年度・PDF）",
+   "https://subway.city.fukuoka.lg.jp/subway/about/pdf/subway_01.pdf"
+  ]
+ ],
+ "credits": [
+  [
+   "国土地理院 地理院タイル（加工）",
+   "https://maps.gsi.go.jp/development/ichiran.html"
+  ]
+ ]
+}
