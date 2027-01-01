@@ -75,6 +75,7 @@ const LAYERS: [string, number[], number[] | null][] = [
   ['map/wide12.jpg', [129.95, 33.85, 130.92, 33.38], null],
   ['map/mid14.webp', [130.25, 33.71863, 130.62, 33.46], [0.17, 0.3]],
   ['map/now15.webp', [130.365, 33.635, 130.487, 33.5558], [0.25, 0.5]],
+  ['map/core17.webp', [130.386, 33.602, 130.434, 33.577], [1.05, 1.7]], // 都心(天神〜博多駅)
 ];
 export const BaseMap: React.FC<{cam: Cam; dim?: number; w?: number; h?: number}> = ({cam, dim = 0.35, w = 1920, h = 1080}) => {
   const P = proj(cam, w, h);

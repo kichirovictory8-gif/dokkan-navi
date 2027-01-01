@@ -16,5 +16,5 @@
 2. `narration.json` を書き、`cd studio && python scripts/tts.py no35 <voicevoxの場所>`（準備は `../fukuoka-airport-video/README.md`）
 3. `studio/src/no35/Video.tsx` を作り、`src/Root.tsx` に登録。図解はテーマごとに新しく作る
 4. `python scripts/bgm.py no35 <秒数> <キー>` → `ffmpeg -i public/no35/bgm.wav -b:a 128k public/no35/bgm.mp3`
-5. `bash scripts/stills.sh no35 out/check.jpg 5 20 40` で画面を確認し、`bash scripts/render.sh no35`
+5. `node scripts/stills.mjs out/st no35=5,20,40` で画面を確認し、`bash scripts/render.sh no35`
 6. `video.json` を書いて `python app/build_data.py`、アプリに動画・ポスター画像・`data.json` を公開

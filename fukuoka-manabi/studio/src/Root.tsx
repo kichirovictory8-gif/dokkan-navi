@@ -2,7 +2,10 @@ import React from 'react';
 import {Composition} from 'remotion';
 import {FPS, loadFonts} from './common';
 import {No34, DURATION as D34} from './no34/Video';
+import {No35, DURATION as D35} from './no35/Video';
+import {No36, DURATION as D36} from './no36/Video';
+import {No37, DURATION as D37} from './no37/Video';
+import {No38, DURATION as D38} from './no38/Video';
 loadFonts();
-export const Root = () => <>
-  <Composition id="no34" component={No34} width={1920} height={1080} fps={FPS} durationInFrames={Math.round(D34 * FPS)} />
-</>;
+const ALL: [string, React.FC, number][] = [['no34', No34, D34], ['no35', No35, D35], ['no36', No36, D36], ['no37', No37, D37], ['no38', No38, D38]];
+export const Root = () => <>{ALL.map(([id, V, d]) => <Composition key={id} id={id} component={V} width={1920} height={1080} fps={FPS} durationInFrames={Math.round(d * FPS)} />)}</>;

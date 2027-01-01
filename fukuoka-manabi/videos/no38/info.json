@@ -1,0 +1,132 @@
+{
+ "no": 38,
+ "title": "天神と博多の再開発はどう違うのか",
+ "asof": "2027年1月",
+ "checked": "2027年1月1日",
+ "chapters": [
+  [
+   "問い",
+   "s1a"
+  ],
+  [
+   "同じところ",
+   "s2a"
+  ],
+  [
+   "認めるビルの違い",
+   "s2b"
+  ],
+  [
+   "鍵は「つながり」",
+   "s3a"
+  ],
+  [
+   "進み具合と高さ",
+   "s4a"
+  ],
+  [
+   "まとめ",
+   "s5a"
+  ]
+ ],
+ "points": [
+  "どちらも半径約500m。条件を満たすビルに床の上乗せを認める",
+  "天神はデザイン、博多は賑わいの拡大を重視",
+  "2026年3月末までの完成は、天神85棟・博多30棟"
+ ],
+ "src": [
+  [
+   "福岡市 博多コネクティッド",
+   "https://www.city.fukuoka.lg.jp/jutaku-toshi/kaihatsu/toshi/HAKATA_CONNECTED.html"
+  ],
+  [
+   "福岡市 博多コネクティッド始動資料（2019年・PDF）",
+   "https://www.city.fukuoka.lg.jp/jutaku-toshi/kaihatsu/toshi/documents/HAKATA_CONNECTED_190104.pdf"
+  ],
+  [
+   "福岡市 天神ビッグバンボーナスとは",
+   "https://www.city.fukuoka.lg.jp/jutaku-toshi/kaihatsu/shisei/tbbb.html"
+  ],
+  [
+   "福岡市 天神ビッグバンの進捗",
+   "https://www.city.fukuoka.lg.jp/jutaku-toshi/kaihatsu/shisei/tbb_shintyoku.html"
+  ],
+  [
+   "福岡市 航空法の高さ制限の緩和",
+   "https://www.city.fukuoka.lg.jp/jutaku-toshi/kaihatsu/shisei/tbb_kiseikanwa.html"
+  ],
+  [
+   "西日本シティ銀行・福岡地所 2026年4月（PDF）",
+   "https://www.city.fukuoka.lg.jp/jutaku-toshi/kaihatsu/toshi/documents/260403_ncb_release.pdf"
+  ],
+  [
+   "福岡市 市の年表",
+   "https://www.city.fukuoka.lg.jp/shisei/profile/04.html"
+  ]
+ ],
+ "credits": [
+  [
+   "国土地理院 地理院タイル（加工）",
+   "https://maps.gsi.go.jp/development/ichiran.html"
+  ]
+ ],
+ "screens": {
+  "s1a": "傾けた空中写真に2つの中心",
+  "s1b": "2つの政策名",
+  "s2a": "左右に並べた地図、半径約500m",
+  "s2b": "天神：デザイン性の高いビル",
+  "s2c": "博多：駅から街へ広がる人の流れ",
+  "s3a": "駅と街を歩く道がつなぐ",
+  "s3b": "七隈線の延伸の線と、歩道の拡幅",
+  "s3c": "駅と西日本シティビルの断面",
+  "s4a": "85棟と30棟を年表上で比べる",
+  "s4b": "地区ごとの目安／計画ごとの相談",
+  "s5a": "2つの街並みを歩き比べる"
+ },
+ "facts": [
+  [
+   "半径約500m（約80ha）",
+   "天神交差点・博多駅が中心",
+   "AD"
+  ],
+  [
+   "認定要件の違い",
+   "天神＝デザイン性の高いビル、博多＝賑わいの拡大に寄与するビル",
+   "AC"
+  ],
+  [
+   "博多 2019年1月〜2026年3月末に竣工30棟",
+   "同",
+   "A"
+  ],
+  [
+   "天神 2015年2月〜2026年3月末に竣工85棟",
+   "同",
+   "D"
+  ],
+  [
+   "はかた駅前通りの歩道拡幅",
+   "同",
+   "A"
+  ],
+  [
+   "2023年 七隈線 天神南〜博多開業",
+   "同",
+   "G"
+  ],
+  [
+   "西日本シティビル 2026年3月31日竣工、地下直結、地上・地下の広場",
+   "同",
+   "F"
+  ],
+  [
+   "高さは、天神＝地区ごとの目安、博多＝計画ごとに国と相談",
+   "博多は2019年の資料の記載",
+   "BE"
+  ]
+ ],
+ "notes": [
+  "「デザインの天神、流れの博多」は、認定要件をもとにした整理です。実際のビルは両方の要素を持ちます。",
+  "博多の高さの決め方は2019年の資料によります。その後の個別の扱いは確認していません。"
+ ]
+}

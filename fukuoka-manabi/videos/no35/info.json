@@ -1,0 +1,115 @@
+{
+ "no": 35,
+ "title": "天神ビッグバンは何を変える政策なのか",
+ "asof": "2027年1月",
+ "checked": "2027年1月1日",
+ "chapters": [
+  [
+   "問い",
+   "s1a"
+  ],
+  [
+   "建て替えの壁",
+   "s2a"
+  ],
+  [
+   "変えたのはルール",
+   "s3a"
+  ],
+  [
+   "今、どこまで",
+   "s4a"
+  ],
+  [
+   "まとめ",
+   "s5a"
+  ]
+ ],
+ "points": [
+  "市が建てるのではなく、建て替えのルールを変えた",
+  "国の特区で高さを、市の制度で床の上限をゆるめた",
+  "2026年3月末までに85棟が完成。2030年代までに約120棟の予定"
+ ],
+ "src": [
+  [
+   "福岡市 天神ビッグバンとは",
+   "https://www.city.fukuoka.lg.jp/jutaku-toshi/kaihatsu/shisei/tenjinbigbang.html"
+  ],
+  [
+   "福岡市 天神ビッグバンの進捗",
+   "https://www.city.fukuoka.lg.jp/jutaku-toshi/kaihatsu/shisei/tbb_shintyoku.html"
+  ],
+  [
+   "福岡市 天神ビッグバンボーナスとは",
+   "https://www.city.fukuoka.lg.jp/jutaku-toshi/kaihatsu/shisei/tbbb.html"
+  ],
+  [
+   "福岡市 航空法の高さ制限の緩和",
+   "https://www.city.fukuoka.lg.jp/jutaku-toshi/kaihatsu/shisei/tbb_kiseikanwa.html"
+  ],
+  [
+   "福岡市 都心部機能更新誘導方策（PDF）",
+   "https://www.city.fukuoka.lg.jp/jutaku-toshi/kaihatsu/toshi/documents/yudouhousaku260501.pdf"
+  ],
+  [
+   "福岡アジア都市研究所 経済波及効果の概要（PDF）",
+   "https://www.city.fukuoka.lg.jp/jutaku-toshi/kaihatsu/shisei/documents/fukuokaajiatosikennkyuujoniyorukeizaihakyuukouka_gaiyoubann.pdf"
+  ]
+ ],
+ "credits": [
+  [
+   "国土地理院 地理院タイル（加工）",
+   "https://maps.gsi.go.jp/development/ichiran.html"
+  ]
+ ],
+ "screens": {
+  "s1a": "立体の街で、古いビルが新しいビルに置きかわる",
+  "s1b": "空中写真に天神の範囲",
+  "s2a": "市が建てる→×、主役は民間の持ち主",
+  "s2b": "飛行機と赤い高さの線",
+  "s2c": "昔のルールのビルを建て直すと床が減る立体図",
+  "s2d": "断層と揺れる古いビル",
+  "s3a": "2つのつまみ（高さ・床）を動かすと、ビルが伸びる",
+  "s3b": "広場・緑・地下の歩きやすい通路",
+  "s3c": "持ち主と街の交換の図",
+  "s4a": "85本の棒が並び、約120まで薄く続く",
+  "s4b": "約1兆8900億円。推計であることを表示",
+  "s5a": "ビルの足もとの広場を人が歩く"
+ },
+ "facts": [
+  [
+   "民間の建て替えを、規制緩和で後押しする政策",
+   "高さ制限の緩和と市独自の容積率緩和で、更新期のビルを耐震性の高いビルへ建て替える",
+   "AD"
+  ],
+  [
+   "昔のビルは建て替えると床が減ることがある",
+   "1973年の都市計画法改正以前に建った、今の容積率を超えるビル",
+   "E"
+  ],
+  [
+   "警固断層による地震のリスク",
+   "同",
+   "A"
+  ],
+  [
+   "広場や緑などの条件",
+   "認定要件、まちづくり取組みの評価",
+   "CE"
+  ],
+  [
+   "2015年2月〜2026年3月末に85棟、2030年代までに約120棟",
+   "同",
+   "B"
+  ],
+  [
+   "11プロジェクト全面開業時の経済活動波及効果 約1兆8,900億円",
+   "2026年4月の推計",
+   "BF"
+  ]
+ ],
+ "notes": [
+  "経済効果は実績ではなく推計。ナレーションと画面の両方で示しました。",
+  "図の建物の形と、床が減る量はイメージです。"
+ ]
+}

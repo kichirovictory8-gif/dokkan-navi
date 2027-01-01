@@ -1,0 +1,59 @@
+{
+ "no": 36,
+ "title": "容積率の緩和とは何か",
+ "file": "videos/no36.mp4",
+ "poster": "videos/no36.jpg",
+ "sec": 107,
+ "asof": "2027年1月",
+ "chapters": [
+  [
+   "問い",
+   0
+  ],
+  [
+   "容積率とは",
+   13.3
+  ],
+  [
+   "街への工夫で上乗せ",
+   44.3
+  ],
+  [
+   "博多駅の例",
+   79.2
+  ],
+  [
+   "まとめ",
+   91.7
+  ]
+ ],
+ "points": [
+  "容積率は、敷地の広さに対する床の合計の割合",
+  "上限は、道路などとのバランスを保つため",
+  "街に役立つ工夫をすると、床を上乗せできる"
+ ],
+ "src": [
+  [
+   "福岡市 都心部機能更新誘導方策",
+   "https://www.city.fukuoka.lg.jp/jutaku-toshi/kaihatsu/toshi/003.html"
+  ],
+  [
+   "福岡市 都心部機能更新誘導方策（2026年5月改定・PDF）",
+   "https://www.city.fukuoka.lg.jp/jutaku-toshi/kaihatsu/toshi/documents/yudouhousaku260501.pdf"
+  ],
+  [
+   "国土交通省 容積率規制の資料（PDF）",
+   "https://www.mlit.go.jp/common/001205298.pdf"
+  ],
+  [
+   "福岡市 博多コネクティッド始動資料（2019年・PDF）",
+   "https://www.city.fukuoka.lg.jp/jutaku-toshi/kaihatsu/toshi/documents/HAKATA_CONNECTED_190104.pdf"
+  ]
+ ],
+ "credits": [
+  [
+   "国土地理院 地理院タイル（加工）",
+   "https://maps.gsi.go.jp/development/ichiran.html"
+  ]
+ ]
+}
