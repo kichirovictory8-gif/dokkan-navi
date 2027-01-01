@@ -1,0 +1,32 @@
+{
+  "name": "fukuoka-airport-video",
+  "version": "1.0.0",
+  "description": "",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "bash scripts/render.sh"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kichirovictory8-gif/dokkan-navi.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/kichirovictory8-gif/dokkan-navi/issues"
+  },
+  "homepage": "https://github.com/kichirovictory8-gif/dokkan-navi#readme",
+  "dependencies": {
+    "@remotion/cli": "^4.0.553",
+    "@types/react": "^19.3.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.553",
+    "typescript": "^7.1.2"
+  },
+  "private": true
+}
