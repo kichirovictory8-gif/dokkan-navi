@@ -7,10 +7,14 @@ export const C = {
   air: '#ff8b3d', hakata: '#45d0c3', tenjin: '#ffd15c', danger: '#ff6b6b', field: '#7fb069',
 };
 export const FPS = 30;
-export const DURATION = 120;
+/** 全体のテンポ。画面の動きはすべて「元の時間軸(秒)」で書き、ここでまとめて倍速にする */
+export const TEMPO = 1.2;
+/** 元の時間軸での長さ。実際の長さは DURATION / TEMPO = 102秒 */
+export const DURATION = 122.4;
+export const FRAMES = Math.round((DURATION / TEMPO) * FPS);
 
-/** 秒単位の現在時刻 */
-export const useT = () => useCurrentFrame() / useVideoConfig().fps;
+/** 元の時間軸での現在時刻(秒) */
+export const useT = () => (useCurrentFrame() / useVideoConfig().fps) * TEMPO;
 /** a秒からd秒かけて0→1 */
 export const ease = (t: number, a: number, d = 0.6) =>
   interpolate(t, [a, a + d], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.bezier(0.22, 0.8, 0.3, 1)});
@@ -19,7 +23,11 @@ export const smooth = (t: number, a: number, d: number) =>
 /** a〜b秒の間だけ表示(前後フェード) */
 export const span = (t: number, a: number, b: number, f = 0.4) => Math.min(ease(t, a, f), 1 - ease(t, b - f, f));
 
-export const lines = timing.lines;
+const up = (v: number) => v * TEMPO;
+export const lines = timing.lines.map((l) => ({
+  ...l, start: up(l.start), dur: up(l.dur),
+  segs: l.segs.map((s) => ({...s, at: up(s.at)})), caps: l.caps.map((c) => ({...c, at: up(c.at)})),
+}));
 /** ナレーションの文id(+句番号)の開始秒。図解はすべてこれに同期する */
 export const at = (id: string, seg = 0) => lines.find((l) => l.id === id)!.segs[seg].at;
 export const endOf = (id: string) => { const l = lines.find((x) => x.id === id)!; return l.start + l.dur; };

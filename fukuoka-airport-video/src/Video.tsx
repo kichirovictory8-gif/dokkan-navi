@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, continueRender, delayRender, interpolate, staticFile} from 'remotion';
-import {C, Captions, DURATION, FPS, lines, at, useT} from './lib';
+import {C, Captions, DURATION, FPS, TEMPO, lines, at, useT} from './lib';
 import {SceneMap, SceneQuestion} from './SceneMap';
 import {SceneHistory} from './SceneHistory';
 import {SceneCity} from './SceneCity';
@@ -34,7 +34,7 @@ export const Video: React.FC = () => {
       <Range a={B.city} b={B.end}><SceneCity /></Range>
       <Range a={B.end} b={DURATION}><SceneEnd /></Range>
       <Captions />
-      {lines.map((l) => <Sequence key={l.id} from={Math.round(l.start * FPS)} layout="none"><Audio src={staticFile(`audio/${l.id}.wav`)} /></Sequence>)}
+      {lines.map((l) => <Sequence key={l.id} from={Math.round((l.start / TEMPO) * FPS)} layout="none"><Audio src={staticFile(`audio/${l.id}.wav`)} /></Sequence>)}
       <Audio src={staticFile('bgm.mp3')} volume={0.5} />
       <AbsoluteFill style={{background: '#000', opacity: interpolate(t, [0, 0.3, DURATION - 0.6, DURATION], [1, 0, 0, 1])}} />
     </AbsoluteFill>

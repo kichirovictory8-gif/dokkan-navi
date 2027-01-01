@@ -8,7 +8,7 @@ const P3: [string, string, string, string, number][] = [
   ['都市', '便利さと課題がとなり合う', '騒音対策・建物の高さ制限', C.tenjin, 3],
 ];
 export const SceneEnd: React.FC = () => {
-  const t = useT(); const a = at('s5a'); const cr = 116.3;
+  const t = useT(); const a = at('s5a'); const cr = 116;
   const T = [at('s5a', 1), at('s5a', 2), at('s5a', 2) + 1.3];
   const cam = mixCam({c: [130.4300, 33.5880], s: 1.0}, {c: [130.40, 33.60], s: 0.3}, smooth(t, a - 0.5, 15));
   return <AbsoluteFill>
@@ -30,7 +30,7 @@ export const SceneEnd: React.FC = () => {
         　　Landsat 8画像（GSI, TSIC, GEO Grid/AIST）, Landsat 8画像（courtesy of the U.S. Geological Survey）<br />
         <b>行政区域</b>　国土数値情報（国土交通省）を加工<br />
         <b>写真</b>　Chihaya Sta（CC BY-SA 3.0）／そらみみ（CC BY-SA 4.0）／JKT-c（CC BY 3.0）／米空軍（PD）<br />
-        <b>ナレーション</b>　VOICEVOX:九州そら<br />
+        <b>ナレーション</b>　VOICEVOX:玄野武宏<br />
         <b>調査時点</b>　2027年1月　　URL一覧は概要欄・sources.md
       </div>
     </AbsoluteFill>

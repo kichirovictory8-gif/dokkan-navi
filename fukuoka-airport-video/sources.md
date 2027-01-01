@@ -47,7 +47,7 @@
 | 空中写真（seamlessphoto、ort_old10）、地図 | 国土地理院 | 出典明示で利用可（加工して使用） | https://maps.gsi.go.jp/development/ichiran.html |
 | 広域の衛星画像 | Landsat 8画像（GSI, TSIC, GEO Grid/AIST）、Landsat 8画像（courtesy of the U.S. Geological Survey） | 出典明示 | 同上 |
 | 区の境界 | 国土数値情報 行政区域（国土交通省）。japan-topography（smartnews-smri）の簡略化データを利用 | 出典明示 | https://github.com/smartnews-smri/japan-topography |
-| ナレーション | VOICEVOX:九州そら | クレジット表記で商用・非商用可 | https://zunko.jp/con_ongen_kiyaku.html |
+| ナレーション | VOICEVOX:玄野武宏 | クレジット表記で商用・非商用可 | https://www.virvoxproject.com/voicevoxの利用規約 |
 | フォント Noto Sans JP | Google/Adobe | SIL OFL 1.1 | `public/fonts/OFL.txt` |
 | BGM | `scripts/bgm.py` で自作 | 制限なし | — |
 
@@ -75,5 +75,5 @@ JKT-c, CC BY 3.0 https://commons.wikimedia.org/wiki/File:Fukuoka_City_-_Watanabe
 U.S. Air Force, Public Domain
 
 ■音声
-VOICEVOX:九州そら
+VOICEVOX:玄野武宏
 ```

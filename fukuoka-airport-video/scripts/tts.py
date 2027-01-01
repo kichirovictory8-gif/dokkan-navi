@@ -3,10 +3,12 @@
 import json,re,sys,glob,wave,io,pathlib
 from voicevox_core.blocking import Onnxruntime,OpenJtalk,Synthesizer,VoiceModelFile
 V=pathlib.Path(sys.argv[1]);R=pathlib.Path(__file__).resolve().parent.parent
-STYLE,SPEED,LEAD=16,1.22,0.6   # 16=九州そら(ノーマル)
+MODEL,STYLE,SPEED='4.vvm',11,0.89   # 11=玄野武宏(ノーマル)。SPEEDは話速
+TEMPO=1.2                            # 文間の間(gap)を詰める倍率。src/lib.tsx の TEMPO と揃える
+LEAD=0.6/TEMPO
 ort=Onnxruntime.load_once(filename=glob.glob(str(V/'**/libvoicevox_onnxruntime.so*'),recursive=True)[0])
 s=Synthesizer(ort,OpenJtalk(str(V/'dict')))
-with VoiceModelFile.open(str(V/'2.vvm')) as m: s.load_voice_model(m)
+with VoiceModelFile.open(str(V/MODEL)) as m: s.load_voice_model(m)
 t=LEAD;out=[]
 for n in json.load(open(R/'narration.json')):
     q=s.create_audio_query(n.get('yomi',n['text']),STYLE)
@@ -29,6 +31,6 @@ for n in json.load(open(R/'narration.json')):
         if caps and len(caps[-1]['text']+g)<=26 and caps[-1]['text'][-1]=='、': caps[-1]['text']+=g
         else: caps.append({'text':g,'at':round(t+st,3)})
     out.append({**{k:n[k] for k in('id','scene','text')},'start':round(t,3),'dur':round(d,3),'segs':[{'text':g,'at':round(t+a,3)} for g,a in zip(segs,starts)],'caps':caps,'kana':q.kana})
-    print(n['id'],round(t,2),round(d,2),q.kana);t+=d+n['gap']
+    print(n['id'],round(t,2),round(d,2),q.kana);t+=d+n['gap']/TEMPO
 json.dump({'end':round(t,3),'lines':out},open(R/'src/timing.json','w'),ensure_ascii=False,indent=1)
 print('narration end',t)

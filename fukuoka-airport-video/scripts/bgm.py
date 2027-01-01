@@ -1,6 +1,6 @@
 """自作の控えめなBGM(著作権フリー)を生成: public/bgm.wav"""
 import numpy as np,wave,pathlib
-sr=48000;D=120;n=sr*D;t=np.arange(n)/sr;out=np.zeros((n,2));rng=np.random.default_rng(1)
+sr=48000;D=102;n=sr*D;t=np.arange(n)/sr;out=np.zeros((n,2));rng=np.random.default_rng(1)
 f=lambda m:440*2**((m-69)/12)
 ch=[[50,57,62,66,69],[47,54,62,66,71],[43,50,59,62,69],[45,52,57,61,64]]  # D Bm G A
 bar=5.0
