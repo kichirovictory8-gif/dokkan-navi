@@ -18,3 +18,10 @@
 4. `python scripts/bgm.py no35 <秒数> <キー>` → `ffmpeg -i public/no35/bgm.wav -b:a 128k public/no35/bgm.mp3`
 5. `node scripts/stills.mjs out/st no35=5,20,40` で画面を確認し、`bash scripts/render.sh no35`
 6. `video.json` を書いて `python app/build_data.py`、アプリに動画・ポスター画像・`data.json` を公開
+
+## 制作途中（2027年1月1日時点）
+「海と埋立て」路線（No.3・39・40・79・2）は途中です。
+- 5本とも台本（`videos/no*/narration.json`）、音声、BGMは完成。
+- No.3・79は図解まで作成済み。No.3は、広い地図（WIDE）で画面の上下が切れる点と、「開港のころの港」の札が字幕に重なる点の修正が残っています。No.79は静止画の確認まで済みました。
+- No.39・40・2は図解がまだです。共通の部品は `studio/src/bay.tsx`（湾の空中写真、船、クレーン、鳥など）。
+- 5本とも書き出し、検査、`info.json`（出典の記録）がまだです。

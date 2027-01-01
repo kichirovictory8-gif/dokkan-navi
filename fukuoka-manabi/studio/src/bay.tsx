@@ -1,0 +1,25 @@
+/** 博多湾の空中写真(1940年代・1960年代・1980年代末・現在)と、埋立地の形 */
+import React from 'react';
+import {AbsoluteFill, Img, staticFile} from 'remotion';
+import {C, Cam, LL, proj} from './common';
+export type Year = '1948' | '1961' | '1989' | 'now';
+export const YL: Record<Year, string> = {'1948': '1945〜50年', '1961': '1961〜69年', '1989': '1988〜90年', now: '現在'};
+const B = [130.3, 33.7, 130.45, 33.572];
+/** y0の写真の上に、左からkの割合までy1の写真を重ねる(wipe)。fadeなら透明度で */
+export const Bay: React.FC<{cam: Cam; y0: Year; y1?: Year; k?: number; wipe?: boolean; dim?: number; children?: (P: (a: number, b: number) => LL) => React.ReactNode}> = ({cam, y0, y1, k = 0, wipe, dim = 0.25, children}) => {
+  const P = proj(cam), [a, b] = P(B[0], B[1]), [c, d] = P(B[2], B[3]);
+  const im = (y: Year, o: number, clip?: string) => <div style={{position: 'absolute', inset: 0, opacity: o, clipPath: clip}}><Img src={staticFile(`map/bay${y}.webp`)} style={{position: 'absolute', left: a, top: b, width: c - a, height: d - b, maxWidth: 'none', filter: y === 'now' || y === '1989' ? 'saturate(0.8) brightness(1.05)' : 'sepia(0.18) contrast(1.08)'}} /></div>;
+  return <AbsoluteFill style={{background: '#23394a', overflow: 'hidden'}}>{im(y0, 1)}{y1 && k > 0 && im(y1, wipe ? 1 : k, wipe ? `inset(0 ${(1 - k) * 100}% 0 0)` : undefined)}<AbsoluteFill style={{background: C.bg, opacity: dim}} />{y1 && wipe && k > 0 && k < 1 && <div style={{position: 'absolute', left: k * 1920 - 4, top: 0, width: 8, height: 1080, background: '#fff'}} />}{children?.(P)}</AbsoluteFill>;
+};
+/* 埋立地の形(現在の写真からなぞった、おおよその範囲) */
+export const HAKO: LL[] = [[130.4109, 33.6435], [130.4225, 33.6403], [130.4227, 33.635], [130.4185, 33.6245], [130.4165, 33.6205], [130.4035, 33.6233], [130.404, 33.6272], [130.4095, 33.6328], [130.4045, 33.6348], [130.4074, 33.6423]];
+export const MOMO: LL[] = [[130.3468, 33.5903], [130.347, 33.5957], [130.355, 33.5958], [130.364, 33.5972], [130.3672, 33.5958], [130.3668, 33.5925], [130.357, 33.5898]];
+export const ICITY: LL[] = [[130.394, 33.6635], [130.3983, 33.6558], [130.415, 33.6613], [130.417, 33.66], [130.4262, 33.6632], [130.4278, 33.667], [130.424, 33.6745], [130.4188, 33.6765], [130.4, 33.6685]];
+export const WAJIRO: LL = [130.4265, 33.6835];
+export const Area: React.FC<{P: (a: number, b: number) => LL; p: LL[]; c: string; k?: number; o?: number}> = ({P, p, c, k = 1, o = 0.45}) => <path d={'M' + p.map((q) => P(...q).map((v) => v.toFixed(1)).join(',')).join('L') + 'Z'} fill={c} fillOpacity={o * k} stroke="#fff" strokeWidth={6} strokeOpacity={k} strokeLinejoin="round" />;
+/* ---- 横から見た海の絵 ---- */
+export const Cargo: React.FC<{x: number; y: number; s?: number; flip?: boolean}> = ({x, y, s = 1, flip}) => <g transform={`translate(${x},${y}) scale(${flip ? -s : s},${s})`}><path d="M-330,-70 H350 L300,60 H-300Z" fill="#b8473f" /><path d="M-330,-70 H350 L343,-50 H-325Z" fill="#8c322c" /><rect x={-300} y={-210} width={80} height={142} fill="#f1f1ea" /><rect x={-292} y={-196} width={64} height={18} fill="#31506b" />{[0, 1, 2].flatMap((r) => [0, 1, 2, 3, 4, 5, 6].map((i) => <rect key={`${r}${i}`} x={-200 + i * 70} y={-104 - r * 34} width={66} height={31} fill={['#4f9fd0', '#ffd05c', '#57b96b', '#e0574b', '#8fa9c0'][(i * 2 + r * 3) % 5]} />))}</g>;
+export const Crane: React.FC<{x: number; y: number; s?: number; flip?: boolean}> = ({x, y, s = 1, flip}) => <g transform={`translate(${x},${y}) scale(${flip ? -s : s},${s})`} stroke="#ff8b3d" strokeWidth={14} fill="none"><path d="M-60,0 V-330 M60,0 V-330 M-60,-170 H60 M-60,-330 H-330 M60,-330 H150 M0,-430 L-320,-334 M0,-430 L140,-334 M0,-430 V-330" /><path d="M-220,-330 V-230" stroke="#fff" strokeWidth={5} /><rect x={-250} y={-232} width={60} height={28} fill="#4f9fd0" stroke="none" /></g>;
+export const Bird: React.FC<{x: number; y: number; s?: number; t: number; c?: string}> = ({x, y, s = 1, t, c = '#fff'}) => { const f = 16 * Math.sin(t * 7); return <path transform={`translate(${x},${y}) scale(${s})`} d={`M-46,${-8 - f} Q-22,${-20 - f * 0.4} 0,0 Q22,${-20 - f * 0.4} 46,${-8 - f}`} stroke={c} strokeWidth={9} fill="none" strokeLinecap="round" />; };
+export const Wader: React.FC<{x: number; y: number; s?: number; c?: string; p?: number}> = ({x, y, s = 1, c = '#f1f1ea', p = 0}) => <g transform={`translate(${x},${y}) scale(${s})`}><path d="M-8,0 V-40 M8,0 V-40" stroke="#e0a34b" strokeWidth={5} /><ellipse cy={-56} rx={36} ry={20} fill={c} /><g transform={`rotate(${p} 24 -60)`}><path d="M24,-60 Q38,-84 34,-104" stroke={c} strokeWidth={11} fill="none" /><circle cx={34} cy={-108} r={11} fill={c} /><path d="M42,-108 L78,-100" stroke="#e0a34b" strokeWidth={5} /></g></g>;
+export const Crab: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => <g transform={`translate(${x},${y}) scale(${s})`}><path d="M-30,-8 L-52,6 M-28,0 L-44,16 M30,-8 L52,6 M28,0 L44,16 M-24,-24 L-46,-40 M24,-24 L46,-40" stroke="#c9503f" strokeWidth={6} /><ellipse cy={-14} rx={32} ry={20} fill="#e0694f" /><circle cx={-50} cy={-46} r={11} fill="#e0694f" /><circle cx={50} cy={-46} r={11} fill="#e0694f" /><circle cx={-9} cy={-36} r={5} fill="#22303b" /><circle cx={9} cy={-36} r={5} fill="#22303b" /></g>;

@@ -1,0 +1,67 @@
+{
+ "no": 20,
+ "title": "福岡と博多はなぜ別の町だったのか",
+ "file": "videos/no20.mp4",
+ "poster": "videos/no20.jpg",
+ "sec": 100,
+ "asof": "2027年1月",
+ "chapters": [
+  [
+   "問い",
+   0
+  ],
+  [
+   "先にあったのは博多",
+   13.3
+  ],
+  [
+   "福岡が生まれる",
+   28.3
+  ],
+  [
+   "川をはさむ2つの町",
+   57.4
+  ],
+  [
+   "1つの市に",
+   76.4
+  ]
+ ],
+ "points": [
+  "博多は8世紀には記録に現れ、福岡は1600年の後に城とともに生まれた",
+  "那珂川をはさみ、武士の福岡と商人の博多が並んだ",
+  "福岡側には高さ10mの石垣と門があり、はっきり分けられていた"
+ ],
+ "src": [
+  [
+   "福岡市「福岡歴史コラム」（新修 福岡市史）",
+   "https://www.city.fukuoka.lg.jp/shishi/column_b01.html"
+  ],
+  [
+   "福岡市の文化財「博多と福岡」",
+   "https://bunkazai.city.fukuoka.lg.jp/fukuoka_histories/detail/1"
+  ],
+  [
+   "福岡市博物館 企画展示 No.488",
+   "https://museum.city.fukuoka.jp/archives/leaflet/488/index.html"
+  ],
+  [
+   "福岡市博物館 企画展示 No.209",
+   "https://museum.city.fukuoka.jp/archives/leaflet/209/index.html"
+  ],
+  [
+   "福岡市博物館 企画展示 No.632",
+   "https://museum.city.fukuoka.jp/archives/leaflet/632/index.html"
+  ],
+  [
+   "福岡市 文化財の基本方針（PDF）p.21",
+   "https://bunkazai.city.fukuoka.lg.jp/files/NewsBlocks/9add22bc-a258-4899-9bd9-a910f1275ee8/value01/3c8a75019e3a259a7d26cd556dd7b600.pdf"
+  ]
+ ],
+ "credits": [
+  [
+   "空中写真：国土地理院 地理院タイル（加工）",
+   "https://maps.gsi.go.jp/development/ichiran.html"
+  ]
+ ]
+}
