@@ -1,0 +1,47 @@
+{
+ "no": 51,
+ "title": "都心への車は減ったのに、なぜまだ混むのか",
+ "file": "videos/no51.mp4",
+ "poster": "videos/no51.jpg",
+ "sec": 119,
+ "asof": "2027年1月",
+ "chapters": [
+  [
+   "問い",
+   0
+  ],
+  [
+   "車の数",
+   18.4
+  ],
+  [
+   "混む3つの理由",
+   44.3
+  ],
+  [
+   "どう減らす？",
+   73.3
+  ],
+  [
+   "まとめ",
+   101.3
+  ]
+ ],
+ "points": [
+  "都心へ入る車は1990年から約26%減った",
+  "混む場所のかたより、駐車場待ち、都心を目指す車の多さが残る",
+  "郊外や都心のふちに車を停めてもらう対策が進む"
+ ],
+ "src": [
+  [
+   "福岡市 都心部における交通混雑対策について（2026年11月・PDF）",
+   "https://www.city.fukuoka.lg.jp/gikaizimukyoku/giji/shisei/documents/20261130_tosinbukotuenkatuka.pdf"
+  ]
+ ],
+ "credits": [
+  [
+   "国土地理院 地理院タイル（加工）",
+   "https://maps.gsi.go.jp/development/ichiran.html"
+  ]
+ ]
+}

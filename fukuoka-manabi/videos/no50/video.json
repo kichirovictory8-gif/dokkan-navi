@@ -1,0 +1,42 @@
+{
+ "no": 50,
+ "title": "福岡のバス網は今後も維持できるのか",
+ "file": "videos/no50.mp4",
+ "poster": "videos/no50.jpg",
+ "sec": 113,
+ "asof": "2027年1月",
+ "chapters": [
+  [
+   "問い",
+   0
+  ],
+  [
+   "乗る人",
+   15.7
+  ],
+  [
+   "運転する人",
+   29.2
+  ],
+  [
+   "どう守る？",
+   61.7
+  ],
+  [
+   "残る課題",
+   92.2
+  ]
+ ],
+ "points": [
+  "西鉄バスの利用は、2023年で2019年のおよそ8割",
+  "全国のバス運転手は2030年までに2割近く減る推計",
+  "途中の駅で折り返し、都心へは地下鉄や連節バスで運ぶ考え方"
+ ],
+ "src": [
+  [
+   "福岡市地域公共交通計画の素案（PDF）",
+   "https://www.city.fukuoka.lg.jp/jutaku-toshi/kotsukeikaku/opinion/documents/2chikoukei_03_shiryou3.pdf"
+  ]
+ ],
+ "credits": []
+}

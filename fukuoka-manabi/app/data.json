@@ -2579,6 +2579,162 @@
 "https://maps.gsi.go.jp/development/ichiran.html"
 ]
 ]
+},
+{
+"no": 46,
+"title": "路面電車はなぜ消えたのか",
+"file": "videos/no46.mp4",
+"poster": "videos/no46.jpg",
+"sec": 114,
+"asof": "2027年1月",
+"chapters": [
+[
+"問い",
+0
+],
+[
+"はじまり",
+13.6
+],
+[
+"車が増えた",
+29.4
+],
+[
+"路面から地下へ",
+58.3
+],
+[
+"まとめ",
+89.9
+]
+],
+"points": [
+"1910年に開業し、1979年2月にすべて廃止",
+"自動車が増え、道路の混雑で路面電車の効率が下がった",
+"渋滞の解消をめざす地下鉄が、1981年に開業した"
+],
+"src": [
+[
+"福岡市博物館 企画展示 No.234「近代福岡交通史」",
+"https://museum.city.fukuoka.jp/archives/leaflet/234/index.html"
+],
+[
+"福岡市博物館 企画展示 No.356「近代福岡交通史2」",
+"https://museum.city.fukuoka.jp/archives/leaflet/356/index.html"
+],
+[
+"福岡市博物館 企画展示 No.539「福岡市 これまでとこれから2」",
+"https://museum.city.fukuoka.jp/archives/leaflet/539/index.html"
+],
+[
+"福岡市博物館 企画展示 No.567「近代福岡交通史3 福岡市地下鉄の40年」",
+"https://museum.city.fukuoka.jp/archives/leaflet/567/index.html"
+],
+[
+"国土交通省 日本鉄道史（PDF）",
+"https://www.mlit.go.jp/common/000218983.pdf"
+],
+[
+"福岡市交通局 地下鉄事業概要の年表（PDF）",
+"https://subway.city.fukuoka.lg.jp/subway_webapp/files/uploads/04_【参考2】福岡市地下鉄事業概要.pdf"
+]
+],
+"credits": [
+[
+"「福岡市内線 1001号 天神交差点 昭和42年」浮穴三郎、CC BY-SA 4.0（明るさ・色を加工）",
+"https://commons.wikimedia.org/wiki/File:福岡市内線_1001号_天神交差点_昭和42年.jpeg"
+]
+]
+},
+{
+"no": 50,
+"title": "福岡のバス網は今後も維持できるのか",
+"file": "videos/no50.mp4",
+"poster": "videos/no50.jpg",
+"sec": 113,
+"asof": "2027年1月",
+"chapters": [
+[
+"問い",
+0
+],
+[
+"乗る人",
+15.7
+],
+[
+"運転する人",
+29.2
+],
+[
+"どう守る？",
+61.7
+],
+[
+"残る課題",
+92.2
+]
+],
+"points": [
+"西鉄バスの利用は、2023年で2019年のおよそ8割",
+"全国のバス運転手は2030年までに2割近く減る推計",
+"途中の駅で折り返し、都心へは地下鉄や連節バスで運ぶ考え方"
+],
+"src": [
+[
+"福岡市地域公共交通計画の素案（PDF）",
+"https://www.city.fukuoka.lg.jp/jutaku-toshi/kotsukeikaku/opinion/documents/2chikoukei_03_shiryou3.pdf"
+]
+],
+"credits": []
+},
+{
+"no": 51,
+"title": "都心への車は減ったのに、なぜまだ混むのか",
+"file": "videos/no51.mp4",
+"poster": "videos/no51.jpg",
+"sec": 119,
+"asof": "2027年1月",
+"chapters": [
+[
+"問い",
+0
+],
+[
+"車の数",
+18.4
+],
+[
+"混む3つの理由",
+44.3
+],
+[
+"どう減らす？",
+73.3
+],
+[
+"まとめ",
+101.3
+]
+],
+"points": [
+"都心へ入る車は1990年から約26%減った",
+"混む場所のかたより、駐車場待ち、都心を目指す車の多さが残る",
+"郊外や都心のふちに車を停めてもらう対策が進む"
+],
+"src": [
+[
+"福岡市 都心部における交通混雑対策について（2026年11月・PDF）",
+"https://www.city.fukuoka.lg.jp/gikaizimukyoku/giji/shisei/documents/20261130_tosinbukotuenkatuka.pdf"
+]
+],
+"credits": [
+[
+"国土地理院 地理院タイル（加工）",
+"https://maps.gsi.go.jp/development/ichiran.html"
+]
+]
 }
 ]
 }
