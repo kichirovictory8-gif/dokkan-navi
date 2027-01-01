@@ -1,0 +1,1886 @@
+[
+{
+"no": 1,
+"q": "福岡市はどんな地形の上にあるのか",
+"ch": "1 地形と水",
+"lv": "入口",
+"point": "博多湾と脊振・油山に囲まれた半月型の平野",
+"src": [
+[
+"第10次福岡市基本計画",
+"https://www.city.fukuoka.lg.jp/soki/kikaku/shisei/fukuokashikihonkosokihonkeikaku/documents/dai10jikihonkeikaku.pdf"
+],
+[
+"国土数値情報",
+"https://nlftp.mlit.go.jp/ksj/"
+],
+[
+"文化財の保存活用に関する基本方針",
+"https://www.city.fukuoka.lg.jp/keizai/bunsei/shisei/documents/rekibunkousou_honpen.pdf"
+]
+]
+},
+{
+"no": 2,
+"q": "博多湾は本当に「良い港」だったのか",
+"ch": "1 地形と水",
+"lv": "基本",
+"point": "波を避けやすい湾だが、もともと浅く大型船には不向きだった",
+"src": [
+[
+"ウォーターフロントネクスト これまでの取組み",
+"https://www.city.fukuoka.lg.jp/jutaku-toshi/waterfront/shisei/wfn_koremade_2.html"
+],
+[
+"今昔マップ（福岡・北九州）",
+"https://ktgis.net/kjmapw/kjmapw.html?lat=33.59&lng=130.40&zoom=13&dataset=fukuoka&age=0&map2type=roadmap&dual=true"
+],
+[
+"アイランドシティ まちびらき20周年",
+"https://www.city.fukuoka.lg.jp/shicho/koho/fsdweb/reiwa7_dayori/1015/0201.html"
+]
+]
+},
+{
+"no": 3,
+"q": "海岸線は明治からどれだけ動いたか",
+"ch": "1 地形と水",
+"lv": "入口",
+"point": "埋め立てで陸地が海側へ広がった",
+"src": [
+[
+"ウォーターフロントネクスト これまでの取組み",
+"https://www.city.fukuoka.lg.jp/jutaku-toshi/waterfront/shisei/wfn_koremade_2.html"
+],
+[
+"今昔マップ（福岡・北九州）",
+"https://ktgis.net/kjmapw/kjmapw.html?lat=33.59&lng=130.40&zoom=13&dataset=fukuoka&age=0&map2type=roadmap&dual=true"
+],
+[
+"百道浜ものがたり",
+"https://museum.city.fukuoka.jp/archives/leaflet/254/index.html"
+]
+]
+},
+{
+"no": 4,
+"q": "福岡平野と早良平野はどう違うのか",
+"ch": "1 地形と水",
+"lv": "発展",
+"point": "要点は未確認。地形図と市史で確かめる",
+"src": [
+[
+"国土数値情報",
+"https://nlftp.mlit.go.jp/ksj/"
+],
+[
+"文化財の保存活用に関する基本方針",
+"https://www.city.fukuoka.lg.jp/keizai/bunsei/shisei/documents/rekibunkousou_honpen.pdf"
+]
+]
+},
+{
+"no": 5,
+"q": "なぜ福岡市は水不足の街だったのか",
+"ch": "1 地形と水",
+"lv": "入口",
+"point": "政令市で唯一、市内に一級河川がない",
+"src": [
+[
+"水資源開発",
+"https://www.city.fukuoka.lg.jp/mizu/keikaku/machi/0060_2.html"
+],
+[
+"国土数値情報",
+"https://nlftp.mlit.go.jp/ksj/"
+],
+[
+"渇水の記録",
+"https://www.f-suiki.or.jp/waterquality-info/kassui-record/"
+],
+[
+"2度の大渇水（水道のあゆみ）",
+"https://www.city.fukuoka.lg.jp/mizu/somu/shisei/documents/6ayumi2-1.pdf"
+]
+]
+},
+{
+"no": 6,
+"q": "287日と295日、2度の大渇水で何が起きたか",
+"ch": "1 地形と水",
+"lv": "基本",
+"point": "1978年と1994年。断水は最大19時間と12時間",
+"src": [
+[
+"水資源開発",
+"https://www.city.fukuoka.lg.jp/mizu/keikaku/machi/0060_2.html"
+],
+[
+"渇水の記録",
+"https://www.f-suiki.or.jp/waterquality-info/kassui-record/"
+],
+[
+"2度の大渇水（水道のあゆみ）",
+"https://www.city.fukuoka.lg.jp/mizu/somu/shisei/documents/6ayumi2-1.pdf"
+]
+]
+},
+{
+"no": 7,
+"q": "今の水道水はどこから来るのか",
+"ch": "1 地形と水",
+"lv": "入口",
+"point": "約3分の1を筑後川を主な水源とする企業団に頼る",
+"src": [
+[
+"福岡市水道長期ビジョン2028",
+"https://www.city.fukuoka.lg.jp/mizu/k-kikaku/machi/documents/vision2028all.pdf"
+],
+[
+"国土数値情報",
+"https://nlftp.mlit.go.jp/ksj/"
+],
+[
+"福岡市水道事業統計年報",
+"https://www.city.fukuoka.lg.jp/mizu/eigyo/machi/documents/2022sannnenndo.pdf"
+],
+[
+"2度の大渇水（水道のあゆみ）",
+"https://www.city.fukuoka.lg.jp/mizu/somu/shisei/documents/6ayumi2-1.pdf"
+]
+]
+},
+{
+"no": 8,
+"q": "なぜ海水を飲み水に変えるのか",
+"ch": "1 地形と水",
+"lv": "発展",
+"point": "ダム適地と大きな川が少ない",
+"src": [
+[
+"淡水化事業の目的",
+"https://www.f-suiki.or.jp/facility/kaitan-center/kaitan-facility/tansui-purpose/"
+],
+[
+"福岡市水道事業統計年報",
+"https://www.city.fukuoka.lg.jp/mizu/eigyo/machi/documents/2022sannnenndo.pdf"
+]
+]
+},
+{
+"no": 9,
+"q": "トイレに下水処理水を使うのはなぜか",
+"ch": "1 地形と水",
+"lv": "発展",
+"point": "1980年に天神の官公庁ビルで供給を始めた",
+"src": [
+[
+"再生水事業",
+"https://www.city.fukuoka.lg.jp/doro-gesuido/kanri/hp/water-recycle.html"
+],
+[
+"ふくおかの環境（令和6年度版）",
+"https://www.city.fukuoka.lg.jp/kankyo/k-seisaku/fukuokanokankyo/documents/126656/00_honpen_all.pdf"
+]
+]
+},
+{
+"no": 10,
+"q": "稲作は福岡にどう伝わり、どう広がったのか",
+"ch": "2 古代・中世",
+"lv": "基本",
+"point": "板付遺跡は稲作をいち早く取り入れた遺跡",
+"src": [
+[
+"福岡市のあゆみ（年表）",
+"https://www.city.fukuoka.lg.jp/shisei/profile/04.html"
+]
+]
+},
+{
+"no": 11,
+"q": "金印は何を証明するのか",
+"ch": "2 古代・中世",
+"lv": "入口",
+"point": "57年に奴国王が授かったとされる。出土理由に論点が残る",
+"src": [
+[
+"今昔マップ（福岡・北九州）",
+"https://ktgis.net/kjmapw/kjmapw.html?lat=33.59&lng=130.40&zoom=13&dataset=fukuoka&age=0&map2type=roadmap&dual=true"
+],
+[
+"金印",
+"https://bunkazai.city.fukuoka.lg.jp/sp/cultural_properties/detail/313"
+]
+]
+},
+{
+"no": 12,
+"q": "鴻臚館は何をする場所だったのか",
+"ch": "2 古代・中世",
+"lv": "入口",
+"point": "外交使節を迎え、のちに交易の場となった",
+"src": [
+[
+"主なプロジェクト（屋台施策・鴻臚館・一人一花など）",
+"https://www.city.fukuoka.lg.jp/shisei/jigyou-torikumi/index.html"
+],
+[
+"鴻臚館跡",
+"https://bunkazai.city.fukuoka.lg.jp/cultural_properties/detail/61"
+]
+]
+},
+{
+"no": 13,
+"q": "貿易の中心はなぜ博多へ移ったのか",
+"ch": "2 古代・中世",
+"lv": "基本",
+"point": "11世紀後半の港の跡が見つかり、2023年に国史跡とする答申",
+"src": [
+[
+"国史跡「博多遺跡」の指定について",
+"https://bunkazai.city.fukuoka.lg.jp/files/NewsBlocks/197d60bb-154b-4aa4-b7be-95bceaf64f64/value01/NewsParagraph989fileja.pdf"
+],
+[
+"今昔マップ（福岡・北九州）",
+"https://ktgis.net/kjmapw/kjmapw.html?lat=33.59&lng=130.40&zoom=13&dataset=fukuoka&age=0&map2type=roadmap&dual=true"
+],
+[
+"発掘が語る福岡の歴史",
+"https://museum.city.fukuoka.jp/archives/leaflet/414/index03.html"
+]
+]
+},
+{
+"no": 14,
+"q": "中世の博多にはなぜ宋の商人が住んだのか",
+"ch": "2 古代・中世",
+"lv": "入口",
+"point": "唐房という居住地を拠点に貿易した",
+"src": [
+[
+"国史跡「博多遺跡」の指定について",
+"https://bunkazai.city.fukuoka.lg.jp/files/NewsBlocks/197d60bb-154b-4aa4-b7be-95bceaf64f64/value01/NewsParagraph989fileja.pdf"
+],
+[
+"発掘が語る福岡の歴史",
+"https://museum.city.fukuoka.jp/archives/leaflet/414/index03.html"
+]
+]
+},
+{
+"no": 15,
+"q": "元寇の防塁はどこに築かれたのか",
+"ch": "2 古代・中世",
+"lv": "入口",
+"point": "今津から香椎浜まで約20km",
+"src": [
+[
+"史跡元寇防塁（箱崎地区）整備活用事業",
+"https://www.city.fukuoka.lg.jp/keizai/ds-suishin/life/genkoborui_hakozaki.html"
+],
+[
+"文化財コース 元寇防塁と海岸部の遺跡",
+"https://bunkazai.city.fukuoka.lg.jp/tour-courses/detail/7"
+],
+[
+"元寇防塁（西新地区）",
+"https://bunkazai.city.fukuoka.lg.jp/cultural_properties/detail/item_id:101058"
+]
+]
+},
+{
+"no": 16,
+"q": "防塁は誰がどうやって造ったのか",
+"ch": "2 古代・中世",
+"lv": "発展",
+"point": "九州各国が分担。箱崎でも新たに確認された",
+"src": [
+[
+"史跡元寇防塁（箱崎地区）整備活用事業",
+"https://www.city.fukuoka.lg.jp/keizai/ds-suishin/life/genkoborui_hakozaki.html"
+],
+[
+"文化財コース 元寇防塁と海岸部の遺跡",
+"https://bunkazai.city.fukuoka.lg.jp/tour-courses/detail/7"
+],
+[
+"元寇防塁（西新地区）",
+"https://bunkazai.city.fukuoka.lg.jp/cultural_properties/detail/item_id:101058"
+]
+]
+},
+{
+"no": 17,
+"q": "大きな禅寺はなぜ博多に建ったのか",
+"ch": "2 古代・中世",
+"lv": "基本",
+"point": "聖福寺は1195年、承天寺は1242年。宋商人も支えた",
+"src": [
+[
+"国史跡「博多遺跡」の指定について",
+"https://bunkazai.city.fukuoka.lg.jp/files/NewsBlocks/197d60bb-154b-4aa4-b7be-95bceaf64f64/value01/NewsParagraph989fileja.pdf"
+],
+[
+"文化財コース 中世博多の繁栄",
+"https://bunkazai.city.fukuoka.lg.jp/courses/detail/5"
+]
+]
+},
+{
+"no": 18,
+"q": "秀吉は焼け野原の博多をどう再建したか",
+"ch": "3 近世・近代・戦争",
+"lv": "入口",
+"point": "1587年の太閤町割が今の博多の基礎",
+"src": [
+[
+"今昔マップ（福岡・北九州）",
+"https://ktgis.net/kjmapw/kjmapw.html?lat=33.59&lng=130.40&zoom=13&dataset=fukuoka&age=0&map2type=roadmap&dual=true"
+],
+[
+"博多祇園山笠展13（寺社と町割）",
+"https://museum.city.fukuoka.jp/archives/leaflet/241/index.html"
+]
+]
+},
+{
+"no": 19,
+"q": "黒田長政はなぜ新しい城を築いたか",
+"ch": "3 近世・近代・戦争",
+"lv": "基本",
+"point": "名島城は城下町を広げるのに不便だった",
+"src": [
+[
+"都市計画マスタープラン 中央区",
+"https://www.city.fukuoka.lg.jp/jutaku-toshi/toshikeikaku/machi/documents/03_fukuoka_city_toshikeikaku_mp_kubetsu_chuo.pdf"
+],
+[
+"今昔マップ（福岡・北九州）",
+"https://ktgis.net/kjmapw/kjmapw.html?lat=33.59&lng=130.40&zoom=13&dataset=fukuoka&age=0&map2type=roadmap&dual=true"
+],
+[
+"福岡城跡",
+"https://bunkazai.city.fukuoka.lg.jp/cultural_properties/detail/62"
+]
+]
+},
+{
+"no": 20,
+"q": "福岡と博多はなぜ別の町だったのか",
+"ch": "3 近世・近代・戦争",
+"lv": "入口",
+"point": "武士の福岡と商人の博多を那珂川が分けた",
+"src": [
+[
+"今昔マップ（福岡・北九州）",
+"https://ktgis.net/kjmapw/kjmapw.html?lat=33.59&lng=130.40&zoom=13&dataset=fukuoka&age=0&map2type=roadmap&dual=true"
+],
+[
+"福岡歴史コラム（新修 福岡市史）",
+"https://www.city.fukuoka.lg.jp/shishi/column_b01.html"
+]
+]
+},
+{
+"no": 21,
+"q": "市の名前はなぜ博多市ではないのか",
+"ch": "3 近世・近代・戦争",
+"lv": "入口",
+"point": "市会で争い、一票差で福岡に決まったと伝わる",
+"src": [
+[
+"福岡歴史コラム（新修 福岡市史）",
+"https://www.city.fukuoka.lg.jp/shishi/column_b01.html"
+]
+]
+},
+{
+"no": 22,
+"q": "福岡城の跡地はその後どう使われたか",
+"ch": "3 近世・近代・戦争",
+"lv": "基本",
+"point": "県庁、陸軍、球場、公園と変わった",
+"src": [
+[
+"都市計画マスタープラン 中央区",
+"https://www.city.fukuoka.lg.jp/jutaku-toshi/toshikeikaku/machi/documents/03_fukuoka_city_toshikeikaku_mp_kubetsu_chuo.pdf"
+],
+[
+"今昔マップ（福岡・北九州）",
+"https://ktgis.net/kjmapw/kjmapw.html?lat=33.59&lng=130.40&zoom=13&dataset=fukuoka&age=0&map2type=roadmap&dual=true"
+],
+[
+"発掘された戦争の痕跡",
+"https://museum.city.fukuoka.jp/sp/exhibition/559/"
+]
+]
+},
+{
+"no": 23,
+"q": "小さな城下町はどう近代都市になったか",
+"ch": "3 近世・近代・戦争",
+"lv": "基本",
+"point": "1889年は5.09平方kmで約5万人。駅、港、大学ができた",
+"src": [
+[
+"今昔マップ（福岡・北九州）",
+"https://ktgis.net/kjmapw/kjmapw.html?lat=33.59&lng=130.40&zoom=13&dataset=fukuoka&age=0&map2type=roadmap&dual=true"
+],
+[
+"市制130周年 福岡市これまでとこれから",
+"https://museum.city.fukuoka.jp/sp/exhibition/532/"
+]
+]
+},
+{
+"no": 24,
+"q": "福岡大空襲で街はどう失われたか",
+"ch": "3 近世・近代・戦争",
+"lv": "基本",
+"point": "1945年6月19日深夜、B29が221機来襲した",
+"src": [
+[
+"戦争とわたしたちのくらし15",
+"https://museum.city.fukuoka.jp/archives/leaflet/279/index02.html"
+]
+]
+},
+{
+"no": 25,
+"q": "博多港はなぜ引き揚げの玄関口になったか",
+"ch": "3 近世・近代・戦争",
+"lv": "基本",
+"point": "大陸に近く、約139万人を迎えた",
+"src": [
+[
+"ウォーターフロントネクスト これまでの取組み",
+"https://www.city.fukuoka.lg.jp/jutaku-toshi/waterfront/shisei/wfn_koremade_2.html"
+],
+[
+"戦争とわたしたちのくらし34",
+"https://museum.city.fukuoka.jp/sp/exhibition/622/"
+]
+]
+},
+{
+"no": 26,
+"q": "福岡市は合併でどう大きくなったか",
+"ch": "4 市と7区",
+"lv": "入口",
+"point": "5.09平方kmから343.47平方kmへ",
+"src": [
+[
+"国土数値情報",
+"https://nlftp.mlit.go.jp/ksj/"
+],
+[
+"福岡市の統計情報（統計書・月報など）",
+"https://www.city.fukuoka.lg.jp/shisei/toukei/index.html"
+],
+[
+"市域の変遷",
+"https://www.city.fukuoka.lg.jp/shisei/profile/05.html"
+]
+]
+},
+{
+"no": 27,
+"q": "政令指定都市になって何が変わったか",
+"ch": "4 市と7区",
+"lv": "基本",
+"point": "1972年に指定され区が生まれた",
+"src": [
+[
+"政令指定都市へのあゆみ",
+"https://toshokan.city.fukuoka.lg.jp/files/LibraryPublications/8927ad45-e1b2-4153-8c57-e558d8d25fb1/Publication_287_file.pdf"
+]
+]
+},
+{
+"no": 28,
+"q": "7区は人口でどう違うか",
+"ch": "4 市と7区",
+"lv": "入口",
+"point": "最多は東区20.5%、最少は城南区8.1%",
+"src": [
+[
+"第10次福岡市基本計画",
+"https://www.city.fukuoka.lg.jp/soki/kikaku/shisei/fukuokashikihonkosokihonkeikaku/documents/dai10jikihonkeikaku.pdf"
+],
+[
+"国土数値情報",
+"https://nlftp.mlit.go.jp/ksj/"
+],
+[
+"福岡市推計人口（区別）",
+"http://www.city.fukuoka.lg.jp/soki/tokeichosa/shisei/toukei/jinkou/documents/20260801suikeijinko.pdf"
+],
+[
+"福岡市のあゆみ（年表）",
+"https://www.city.fukuoka.lg.jp/shisei/profile/04.html"
+]
+]
+},
+{
+"no": 29,
+"q": "東区はなぜ人口最多の区になったのか",
+"ch": "4 市と7区",
+"lv": "基本",
+"point": "香椎、箱崎、アイランドシティの開発を追う",
+"src": [
+[
+"アイランドシティ",
+"https://www.city.fukuoka.lg.jp/kowan/jigyokanri/islandcity/top.html"
+],
+[
+"3D都市モデル PLATEAU 福岡市",
+"https://www.geospatial.jp/ckan/dataset/plateau-40130-fukuoka-shi-2024"
+],
+[
+"福岡市推計人口（区別）",
+"http://www.city.fukuoka.lg.jp/soki/tokeichosa/shisei/toukei/jinkou/documents/20260801suikeijinko.pdf"
+],
+[
+"アイランドシティ まちびらき20周年",
+"https://www.city.fukuoka.lg.jp/shicho/koho/fsdweb/reiwa7_dayori/1015/0201.html"
+]
+]
+},
+{
+"no": 30,
+"q": "都心はなぜ天神と博多駅の2つあるのか",
+"ch": "4 市と7区",
+"lv": "入口",
+"point": "福岡と博多の双子都市、駅と私鉄の立地が重なる",
+"src": [
+[
+"都市計画マスタープラン 中央区",
+"https://www.city.fukuoka.lg.jp/jutaku-toshi/toshikeikaku/machi/documents/03_fukuoka_city_toshikeikaku_mp_kubetsu_chuo.pdf"
+],
+[
+"3D都市モデル PLATEAU 福岡市",
+"https://www.geospatial.jp/ckan/dataset/plateau-40130-fukuoka-shi-2024"
+],
+[
+"福岡市経済の概況",
+"https://www.city.fukuoka.lg.jp/keizai/policy_mng/shisei/documents/keizainogaikyouR8.3.pdf"
+],
+[
+"福岡歴史コラム（新修 福岡市史）",
+"https://www.city.fukuoka.lg.jp/shishi/column_b01.html"
+]
+]
+},
+{
+"no": 31,
+"q": "南区と城南区はどう違う住宅地なのか",
+"ch": "4 市と7区",
+"lv": "基本",
+"point": "人口は全市の16.3%と8.1%。鉄道の通り方も違う",
+"src": [
+[
+"第10次福岡市基本計画",
+"https://www.city.fukuoka.lg.jp/soki/kikaku/shisei/fukuokashikihonkosokihonkeikaku/documents/dai10jikihonkeikaku.pdf"
+],
+[
+"国土数値情報",
+"https://nlftp.mlit.go.jp/ksj/"
+],
+[
+"福岡市推計人口（区別）",
+"http://www.city.fukuoka.lg.jp/soki/tokeichosa/shisei/toukei/jinkou/documents/20260801suikeijinko.pdf"
+],
+[
+"市域の変遷",
+"https://www.city.fukuoka.lg.jp/shisei/profile/05.html"
+]
+]
+},
+{
+"no": 32,
+"q": "早良区はなぜ北と南で別の顔を持つのか",
+"ch": "4 市と7区",
+"lv": "基本",
+"point": "百道の海辺から脊振の山まで続く",
+"src": [
+[
+"第10次福岡市基本計画",
+"https://www.city.fukuoka.lg.jp/soki/kikaku/shisei/fukuokashikihonkosokihonkeikaku/documents/dai10jikihonkeikaku.pdf"
+],
+[
+"国土数値情報",
+"https://nlftp.mlit.go.jp/ksj/"
+],
+[
+"福岡市推計人口（区別）",
+"http://www.city.fukuoka.lg.jp/soki/tokeichosa/shisei/toukei/jinkou/documents/20260801suikeijinko.pdf"
+],
+[
+"市域の変遷",
+"https://www.city.fukuoka.lg.jp/shisei/profile/05.html"
+]
+]
+},
+{
+"no": 33,
+"q": "西区では海・農地・大学がどう共存しているか",
+"ch": "4 市と7区",
+"lv": "基本",
+"point": "島と農漁村に、九大の移転が重なった",
+"src": [
+[
+"第10次福岡市基本計画",
+"https://www.city.fukuoka.lg.jp/soki/kikaku/shisei/fukuokashikihonkosokihonkeikaku/documents/dai10jikihonkeikaku.pdf"
+],
+[
+"3D都市モデル PLATEAU 福岡市",
+"https://www.geospatial.jp/ckan/dataset/plateau-40130-fukuoka-shi-2024"
+],
+[
+"福岡市統計書 第5章 農林水産業",
+"https://www.city.fukuoka.lg.jp/soki/tokeichosa/shisei/toukei/toukeisyo/2024/toukeisyo2024-5.html"
+],
+[
+"市域の変遷",
+"https://www.city.fukuoka.lg.jp/shisei/profile/05.html"
+]
+]
+},
+{
+"no": 34,
+"q": "なぜ天神のビルは高くできなかったのか",
+"ch": "5 都市開発",
+"lv": "入口",
+"point": "空港に近く、航空法の高さ制限があった",
+"src": [
+[
+"天神ビッグバン",
+"https://www.city.fukuoka.lg.jp/jutaku-toshi/kaihatsu/shisei/20150226.html"
+],
+[
+"3D都市モデル PLATEAU 福岡市",
+"https://www.geospatial.jp/ckan/dataset/plateau-40130-fukuoka-shi-2024"
+],
+[
+"福岡空港の変遷",
+"https://www.pa.qsr.mlit.go.jp/hakata/port/airport/history/"
+]
+]
+},
+{
+"no": 35,
+"q": "天神ビッグバンは何を変える政策か",
+"ch": "5 都市開発",
+"lv": "入口",
+"point": "古いビルの建替えを促す。竣工85棟（2026年3月末）",
+"src": [
+[
+"天神ビッグバン",
+"https://www.city.fukuoka.lg.jp/jutaku-toshi/kaihatsu/shisei/20150226.html"
+],
+[
+"3D都市モデル PLATEAU 福岡市",
+"https://www.geospatial.jp/ckan/dataset/plateau-40130-fukuoka-shi-2024"
+],
+[
+"福岡市のあゆみ（年表）",
+"https://www.city.fukuoka.lg.jp/shisei/profile/04.html"
+]
+]
+},
+{
+"no": 36,
+"q": "容積率の緩和とは何か",
+"ch": "5 都市開発",
+"lv": "基本",
+"point": "条件を満たすビルに床面積を上乗せする",
+"src": [
+[
+"天神ビッグバンボーナスとは",
+"https://www.city.fukuoka.lg.jp/jutaku-toshi/kaihatsu/shisei/tbbb.html"
+],
+[
+"福岡市Webまっぷ（都市計画情報など）",
+"http://webmap.city.fukuoka.lg.jp/fukuoka-sp/"
+]
+]
+},
+{
+"no": 37,
+"q": "博多コネクティッドは天神と何が違うか",
+"ch": "5 都市開発",
+"lv": "基本",
+"point": "駅から半径約500m。竣工30棟（2026年3月末）",
+"src": [
+[
+"博多コネクティッド",
+"https://www.city.fukuoka.lg.jp/jutaku-toshi/kaihatsu/toshi/HAKATA_CONNECTED.html"
+],
+[
+"3D都市モデル PLATEAU 福岡市",
+"https://www.geospatial.jp/ckan/dataset/plateau-40130-fukuoka-shi-2024"
+],
+[
+"福岡市のあゆみ（年表）",
+"https://www.city.fukuoka.lg.jp/shisei/profile/04.html"
+]
+]
+},
+{
+"no": 38,
+"q": "天神はいつ、なぜ商業の中心になったのか",
+"ch": "5 都市開発",
+"lv": "基本",
+"point": "1975〜76年に百貨店や地下街が相次いで開いた",
+"src": [
+[
+"都市計画マスタープラン 中央区",
+"https://www.city.fukuoka.lg.jp/jutaku-toshi/toshikeikaku/machi/documents/03_fukuoka_city_toshikeikaku_mp_kubetsu_chuo.pdf"
+],
+[
+"今昔マップ（福岡・北九州）",
+"https://ktgis.net/kjmapw/kjmapw.html?lat=33.59&lng=130.40&zoom=13&dataset=fukuoka&age=0&map2type=roadmap&dual=true"
+],
+[
+"市制130年 これまでとこれから（市政だより）",
+"https://dayori.city.fukuoka.lg.jp/75606/"
+]
+]
+},
+{
+"no": 39,
+"q": "シーサイドももちはどう生まれたか",
+"ch": "5 都市開発",
+"lv": "入口",
+"point": "1982年に埋め立てが始まり、1989年に博覧会を開いた",
+"src": [
+[
+"市史ブックレット シーサイドももち",
+"https://www.city.fukuoka.lg.jp/shishi/kankou_bl02.html"
+],
+[
+"今昔マップ（福岡・北九州）",
+"https://ktgis.net/kjmapw/kjmapw.html?lat=33.59&lng=130.40&zoom=13&dataset=fukuoka&age=0&map2type=roadmap&dual=true"
+],
+[
+"百道浜ものがたり",
+"https://museum.city.fukuoka.jp/archives/leaflet/254/index.html"
+]
+]
+},
+{
+"no": 40,
+"q": "アイランドシティはなぜ造られたのか",
+"ch": "5 都市開発",
+"lv": "入口",
+"point": "港を深く掘った土砂を活用。1994年に着工した",
+"src": [
+[
+"アイランドシティ",
+"https://www.city.fukuoka.lg.jp/kowan/jigyokanri/islandcity/top.html"
+],
+[
+"今昔マップ（福岡・北九州）",
+"https://ktgis.net/kjmapw/kjmapw.html?lat=33.59&lng=130.40&zoom=13&dataset=fukuoka&age=0&map2type=roadmap&dual=true"
+],
+[
+"アイランドシティ まちびらき20周年",
+"https://www.city.fukuoka.lg.jp/shicho/koho/fsdweb/reiwa7_dayori/1015/0201.html"
+]
+]
+},
+{
+"no": 41,
+"q": "九大はなぜ移転し、箱崎に何ができるのか",
+"ch": "5 都市開発",
+"lv": "基本",
+"point": "1991年に移転決定。約50haの跡地を開発中",
+"src": [
+[
+"都市計画審議会 議案参考資料（箱崎地区）",
+"https://www.city.fukuoka.lg.jp/jutaku-toshi/toshikeikaku/machi/documents/04_sankou187.pdf"
+],
+[
+"3D都市モデル PLATEAU 福岡市",
+"https://www.geospatial.jp/ckan/dataset/plateau-40130-fukuoka-shi-2024"
+],
+[
+"九大箱崎キャンパス跡地グランドデザイン（案）",
+"https://www.city.fukuoka.lg.jp/jutaku-toshi/gakkenntoshi/machi/documents/02_granddesign1light.pdf"
+]
+]
+},
+{
+"no": 42,
+"q": "ウォーターフロントはなぜ計画が長引くのか",
+"ch": "5 都市開発",
+"lv": "発展",
+"point": "2014年の方向性以降、港とMICEの見直しを検討中",
+"src": [
+[
+"ウォーターフロントネクスト これまでの取組み",
+"https://www.city.fukuoka.lg.jp/jutaku-toshi/waterfront/shisei/wfn_koremade_2.html"
+],
+[
+"今昔マップ（福岡・北九州）",
+"https://ktgis.net/kjmapw/kjmapw.html?lat=33.59&lng=130.40&zoom=13&dataset=fukuoka&age=0&map2type=roadmap&dual=true"
+],
+[
+"福岡市経済の概況",
+"https://www.city.fukuoka.lg.jp/keizai/policy_mng/shisei/documents/keizainogaikyouR8.3.pdf"
+]
+]
+},
+{
+"no": 43,
+"q": "街を広げすぎないルールとは何か",
+"ch": "5 都市開発",
+"lv": "発展",
+"point": "市街化区域の拡大を抑え、拠点に機能を集める",
+"src": [
+[
+"都市計画マスタープラン改定の報告資料",
+"https://www.city.fukuoka.lg.jp/jutaku-toshi/toshikeikaku/machi/documents/05_houkoku.pdf"
+],
+[
+"福岡市Webまっぷ（都市計画情報など）",
+"http://webmap.city.fukuoka.lg.jp/fukuoka-sp/"
+]
+]
+},
+{
+"no": 44,
+"q": "福岡空港はなぜ街の真ん中にあるのか",
+"ch": "6 交通",
+"lv": "入口",
+"point": "1944年の陸軍飛行場が板付基地を経て空港になった",
+"src": [
+[
+"福岡空港の概要",
+"https://www.pa.qsr.mlit.go.jp/hakata/port/airport/"
+],
+[
+"今昔マップ（福岡・北九州）",
+"https://ktgis.net/kjmapw/kjmapw.html?lat=33.59&lng=130.40&zoom=13&dataset=fukuoka&age=0&map2type=roadmap&dual=true"
+],
+[
+"福岡空港の変遷",
+"https://www.pa.qsr.mlit.go.jp/hakata/port/airport/history/"
+]
+]
+},
+{
+"no": 45,
+"q": "第2滑走路ができても便数に限りがあるのはなぜか",
+"ch": "6 交通",
+"lv": "基本",
+"point": "年17.6万回から18.8万回へ。利用は7〜22時",
+"src": [
+[
+"第2滑走路の供用開始",
+"https://www.pa.qsr.mlit.go.jp/hakata/news/file/R6d/20250324fukuokakuukoukyouyou.pdf"
+],
+[
+"福岡空港の変遷",
+"https://www.pa.qsr.mlit.go.jp/hakata/port/airport/history/"
+]
+]
+},
+{
+"no": 46,
+"q": "路面電車はなぜ消えたのか",
+"ch": "6 交通",
+"lv": "基本",
+"point": "1979年に姿を消し、1981年に地下鉄が開業した",
+"src": [
+[
+"今昔マップ（福岡・北九州）",
+"https://ktgis.net/kjmapw/kjmapw.html?lat=33.59&lng=130.40&zoom=13&dataset=fukuoka&age=0&map2type=roadmap&dual=true"
+],
+[
+"市制130年 これまでとこれから（市政だより）",
+"https://dayori.city.fukuoka.lg.jp/75606/"
+]
+]
+},
+{
+"no": 47,
+"q": "地下鉄3路線はどうつながっているのか",
+"ch": "6 交通",
+"lv": "入口",
+"point": "1981年の天神〜室見間から始まった",
+"src": [
+[
+"福岡市都市交通基本計画（案）",
+"https://www.city.fukuoka.lg.jp/gikaizimukyoku/giji/shisei/documents/20250124_kihonkeikaku_1.pdf"
+],
+[
+"国土数値情報",
+"https://nlftp.mlit.go.jp/ksj/"
+],
+[
+"福岡市IR資料",
+"https://www.city.fukuoka.lg.jp/zaisei/somushikin/shisei/documents/2026_10_ir.pdf"
+],
+[
+"市制130年 これまでとこれから（市政だより）",
+"https://dayori.city.fukuoka.lg.jp/75606/"
+]
+]
+},
+{
+"no": 48,
+"q": "七隈線の延伸で何が変わったか",
+"ch": "6 交通",
+"lv": "入口",
+"point": "2023年に博多へ直結。2024年度は乗客数と黒字が過去最高",
+"src": [
+[
+"七隈線延伸に関する情報",
+"https://subway.city.fukuoka.lg.jp/nanakumaline_extension/"
+],
+[
+"国土数値情報",
+"https://nlftp.mlit.go.jp/ksj/"
+],
+[
+"福岡市IR資料",
+"https://www.city.fukuoka.lg.jp/zaisei/somushikin/shisei/documents/2026_10_ir.pdf"
+]
+]
+},
+{
+"no": 49,
+"q": "博多駅前の陥没はなぜ起き、なぜ7日で直せたのか",
+"ch": "6 交通",
+"lv": "入口",
+"point": "トンネル上部が崩れ、地下水と土砂が流れ込んだ",
+"src": [
+[
+"道路陥没事故報告",
+"https://subway.city.fukuoka.lg.jp/subway_webapp/files/uploads/4houkoku.pdf"
+],
+[
+"道路開放までの7日間",
+"https://subway.city.fukuoka.lg.jp/subway_webapp/files/uploads/0.dourokaihoumade__2.pdf"
+]
+]
+},
+{
+"no": 50,
+"q": "福岡のバス網は今後も維持できるのか",
+"ch": "6 交通",
+"lv": "基本",
+"point": "鉄道・バスは1日118万人（2023年）。担い手不足が課題",
+"src": [
+[
+"福岡市地域公共交通計画の素案",
+"https://www.city.fukuoka.lg.jp/jutaku-toshi/kotsukeikaku/opinion/documents/2chikoukei_03_shiryou3.pdf"
+],
+[
+"国土数値情報",
+"https://nlftp.mlit.go.jp/ksj/"
+],
+[
+"都市交通基本計画（案）参考資料",
+"https://www.city.fukuoka.lg.jp/gikaizimukyoku/giji/shisei/documents/20241217-jyutakutoshi-houkoku3.pdf"
+]
+]
+},
+{
+"no": 51,
+"q": "都心への車は減ったのに、なぜまだ混むのか",
+"ch": "6 交通",
+"lv": "基本",
+"point": "流入は1990年比で約24%減。局所的な混雑は残る",
+"src": [
+[
+"都心部の交通混雑対策",
+"https://www.city.fukuoka.lg.jp/gikaizimukyoku/giji/shisei/documents/20241119_dourooutuunoenkasuka_.pdf"
+],
+[
+"国土数値情報",
+"https://nlftp.mlit.go.jp/ksj/"
+],
+[
+"都市交通基本計画（案）参考資料",
+"https://www.city.fukuoka.lg.jp/gikaizimukyoku/giji/shisei/documents/20241217-jyutakutoshi-houkoku3.pdf"
+]
+]
+},
+{
+"no": 52,
+"q": "都市高速の環状線はどうできたか",
+"ch": "6 交通",
+"lv": "発展",
+"point": "2012年に全線開通した",
+"src": [
+[
+"国土数値情報",
+"https://nlftp.mlit.go.jp/ksj/"
+],
+[
+"福岡市のあゆみ（年表）",
+"https://www.city.fukuoka.lg.jp/shisei/profile/04.html"
+]
+]
+},
+{
+"no": 53,
+"q": "駅から遠い地域はどこか",
+"ch": "6 交通",
+"lv": "基本",
+"point": "駅と人口の分布を重ねて探す",
+"src": [
+[
+"福岡市都市交通基本計画（案）",
+"https://www.city.fukuoka.lg.jp/gikaizimukyoku/giji/shisei/documents/20250124_kihonkeikaku_1.pdf"
+],
+[
+"国土数値情報",
+"https://nlftp.mlit.go.jp/ksj/"
+],
+[
+"都市交通基本計画（案）参考資料",
+"https://www.city.fukuoka.lg.jp/gikaizimukyoku/giji/shisei/documents/20241217-jyutakutoshi-houkoku3.pdf"
+]
+]
+},
+{
+"no": 54,
+"q": "福岡市の人口はなぜ増えているのか",
+"ch": "7 人口・住まい",
+"lv": "入口",
+"point": "主に九州内からの若者の転入による",
+"src": [
+[
+"第10次福岡市基本計画",
+"https://www.city.fukuoka.lg.jp/soki/kikaku/shisei/fukuokashikihonkosokihonkeikaku/documents/dai10jikihonkeikaku.pdf"
+],
+[
+"福岡市人口ビジョン その後の推移",
+"https://www.city.fukuoka.lg.jp/soki/kikaku/shisei/jinkobijyon-sogosenryaku/documents/R7.3_jinkou_vision.pdf"
+],
+[
+"市制130周年 福岡市これまでとこれから",
+"https://museum.city.fukuoka.jp/sp/exhibition/532/"
+]
+]
+},
+{
+"no": 55,
+"q": "福岡市の人口はいつ減り始めるのか",
+"ch": "7 人口・住まい",
+"lv": "入口",
+"point": "2040年ごろ約170万人で頂点と市は推計",
+"src": [
+[
+"第10次福岡市基本計画",
+"https://www.city.fukuoka.lg.jp/soki/kikaku/shisei/fukuokashikihonkosokihonkeikaku/documents/dai10jikihonkeikaku.pdf"
+],
+[
+"福岡市の将来人口推計",
+"https://www.city.fukuoka.lg.jp/soki/kikaku/shisei/fukuokashikihonkosokihonkeikaku/jinkousuikeiH23/documents/shouraijinkousuikei.pdf"
+]
+]
+},
+{
+"no": 56,
+"q": "なぜ福岡市は若者の割合が政令市で最も高いのか",
+"ch": "7 人口・住まい",
+"lv": "基本",
+"point": "15〜29歳は17.6%（2020年）",
+"src": [
+[
+"第6次福岡市子ども総合計画",
+"https://kodomo.city.fukuoka.lg.jp/info/9301/"
+],
+[
+"Fukuoka Facts 人口増加数・増加率",
+"https://facts.city.fukuoka.lg.jp/data/population/"
+],
+[
+"福岡市の歴史文化の特徴（社会環境）",
+"https://bunkazai.city.fukuoka.lg.jp/files/NewsBlocks/7f136e7a-c020-42cc-b1af-14a1edf3100d/value01/NewsParagraph549fileja.pdf"
+]
+]
+},
+{
+"no": 57,
+"q": "一人暮らしの街で何が起きるのか",
+"ch": "7 人口・住まい",
+"lv": "基本",
+"point": "単独世帯は2020年に52.0%、2040年ごろ6割超へ",
+"src": [
+[
+"福岡市保健福祉総合計画（概要版）",
+"https://www.city.fukuoka.lg.jp/fukushi/keikaku/shisei/documents/9gaiyouban.pdf"
+],
+[
+"福岡市の将来人口推計",
+"https://www.city.fukuoka.lg.jp/soki/kikaku/shisei/fukuokashikihonkosokihonkeikaku/jinkousuikeiH23/documents/shouraijinkousuikei.pdf"
+]
+]
+},
+{
+"no": 58,
+"q": "福岡市はいつ高齢化するのか",
+"ch": "7 人口・住まい",
+"lv": "基本",
+"point": "働く世代は2030年ごろが頂点と推計",
+"src": [
+[
+"福岡市保健福祉総合計画（概要版）",
+"https://www.city.fukuoka.lg.jp/fukushi/keikaku/shisei/documents/9gaiyouban.pdf"
+],
+[
+"福岡市の将来人口推計",
+"https://www.city.fukuoka.lg.jp/soki/kikaku/shisei/fukuokashikihonkosokihonkeikaku/jinkousuikeiH23/documents/shouraijinkousuikei.pdf"
+]
+]
+},
+{
+"no": 59,
+"q": "福岡市の地価はどれだけ上がったか",
+"ch": "7 人口・住まい",
+"lv": "入口",
+"point": "住宅地は平均で前年比7.0%上昇（2026年）",
+"src": [
+[
+"国土数値情報",
+"https://nlftp.mlit.go.jp/ksj/"
+],
+[
+"令和8年地価公示（福岡市分）",
+"https://www.city.fukuoka.lg.jp/zaisei/zaisan/machi/chikakouji_r8.html"
+]
+]
+},
+{
+"no": 60,
+"q": "地価の上昇は中心から外へ広がっているか",
+"ch": "7 人口・住まい",
+"lv": "入口",
+"point": "地点別の変動率を年ごとに比べる",
+"src": [
+[
+"国土数値情報",
+"https://nlftp.mlit.go.jp/ksj/"
+],
+[
+"令和8年地価公示（福岡市分）",
+"https://www.city.fukuoka.lg.jp/zaisei/zaisan/machi/chikakouji_r8.html"
+]
+]
+},
+{
+"no": 61,
+"q": "なぜ福岡市は賃貸マンションの街なのか",
+"ch": "7 人口・住まい",
+"lv": "入口",
+"point": "共同住宅79.0%、民営借家49.5%で政令市最高（2023年）",
+"src": [
+[
+"福岡市住生活基本計画（案）",
+"https://www.city.fukuoka.lg.jp/jutaku-toshi/jigyochosei/shisei/fukuokasijyuutakusinngikai/documents/r7-2_js_gennan.pdf"
+],
+[
+"3D都市モデル PLATEAU 福岡市",
+"https://www.geospatial.jp/ckan/dataset/plateau-40130-fukuoka-shi-2024"
+],
+[
+"令和2年国勢調査 結果概要（福岡市）",
+"https://www.city.fukuoka.lg.jp/soki/tokeichosa/shisei/toukei/kokusei/R2kokuchou_kouhyou/documents/r2_fukuokacity_gaiyou.pdf"
+]
+]
+},
+{
+"no": 62,
+"q": "福岡市の家賃は本当に安いのか",
+"ch": "7 人口・住まい",
+"lv": "基本",
+"point": "民営借家は5〜7万円が32.4%（2023年）。面積もそろえて比べる",
+"src": [
+[
+"福岡市住生活基本計画（案）",
+"https://www.city.fukuoka.lg.jp/jutaku-toshi/jigyochosei/shisei/fukuokasijyuutakusinngikai/documents/r7-2_js_gennan.pdf"
+],
+[
+"e-Stat 政府統計の総合窓口",
+"https://www.e-stat.go.jp/"
+]
+]
+},
+{
+"no": 63,
+"q": "待機児童ゼロはどう実現したか",
+"ch": "7 人口・住まい",
+"lv": "基本",
+"point": "保育所整備などで2024年4月に達成と市が公表",
+"src": [
+[
+"第6次福岡市子ども総合計画",
+"https://kodomo.city.fukuoka.lg.jp/info/9301/"
+],
+[
+"福岡市Webまっぷ オープンデータ",
+"https://webmap.city.fukuoka.lg.jp/fukuoka/OpenData"
+],
+[
+"福岡市の統計情報（統計書・月報など）",
+"https://www.city.fukuoka.lg.jp/shisei/toukei/index.html"
+]
+]
+},
+{
+"no": 64,
+"q": "福岡市は何で稼いでいるのか",
+"ch": "8 経済・仕事",
+"lv": "入口",
+"point": "第3次産業が90.4%。市内総生産は8.2兆円（2022年度）",
+"src": [
+[
+"福岡市経済の概況",
+"https://www.city.fukuoka.lg.jp/keizai/policy_mng/shisei/documents/keizainogaikyouR8.3.pdf"
+]
+]
+},
+{
+"no": 65,
+"q": "福岡市と北九州市の人口はなぜ逆転したのか",
+"ch": "8 経済・仕事",
+"lv": "入口",
+"point": "要点は未確認。産業の違いを統計で比べる",
+"src": [
+[
+"e-Stat 政府統計の総合窓口",
+"https://www.e-stat.go.jp/"
+],
+[
+"市制130周年 福岡市これまでとこれから",
+"https://museum.city.fukuoka.jp/sp/exhibition/532/"
+]
+]
+},
+{
+"no": 66,
+"q": "福岡市にはどんな企業が集まるのか",
+"ch": "8 経済・仕事",
+"lv": "基本",
+"point": "要点は未確認。本社と支店の割合を経済センサスで見る",
+"src": [
+[
+"e-Stat 政府統計の総合窓口",
+"https://www.e-stat.go.jp/"
+]
+]
+},
+{
+"no": 67,
+"q": "福岡市で働く人の収入は増えているか",
+"ch": "8 経済・仕事",
+"lv": "基本",
+"point": "市民雇用者の数と1人当たり報酬の推移を比べる",
+"src": [
+[
+"福岡市経済の概況",
+"https://www.city.fukuoka.lg.jp/keizai/policy_mng/shisei/documents/keizainogaikyouR8.3.pdf"
+]
+]
+},
+{
+"no": 68,
+"q": "スタートアップ都市は成果を出しているか",
+"ch": "8 経済・仕事",
+"lv": "基本",
+"point": "開業率4.9%で21大都市1位（2024年度）",
+"src": [
+[
+"福岡市IR資料",
+"https://www.city.fukuoka.lg.jp/zaisei/somushikin/shisei/documents/2026_10_ir.pdf"
+],
+[
+"福岡市経済の概況",
+"https://www.city.fukuoka.lg.jp/keizai/policy_mng/shisei/documents/keizainogaikyouR8.3.pdf"
+],
+[
+"福岡市のあゆみ（年表）",
+"https://www.city.fukuoka.lg.jp/shisei/profile/04.html"
+]
+]
+},
+{
+"no": 69,
+"q": "観光客は福岡市でいくら使うのか",
+"ch": "8 経済・仕事",
+"lv": "基本",
+"point": "観光消費額は推計6,192億円（2023年）",
+"src": [
+[
+"福岡市IR資料",
+"https://www.city.fukuoka.lg.jp/zaisei/somushikin/shisei/documents/2026_10_ir.pdf"
+],
+[
+"福岡市経済の概況",
+"https://www.city.fukuoka.lg.jp/keizai/policy_mng/shisei/documents/keizainogaikyouR8.3.pdf"
+]
+]
+},
+{
+"no": 70,
+"q": "クルーズ船と国際会議はなぜ重視されるのか",
+"ch": "8 経済・仕事",
+"lv": "発展",
+"point": "港とMICEを成長の柱に置く",
+"src": [
+[
+"ウォーターフロントネクスト これまでの取組み",
+"https://www.city.fukuoka.lg.jp/jutaku-toshi/waterfront/shisei/wfn_koremade_2.html"
+],
+[
+"福岡市経済の概況",
+"https://www.city.fukuoka.lg.jp/keizai/policy_mng/shisei/documents/keizainogaikyouR8.3.pdf"
+]
+]
+},
+{
+"no": 71,
+"q": "博多港は何を運んでいるのか",
+"ch": "8 経済・仕事",
+"lv": "基本",
+"point": "国際海上コンテナの約7割をアイランドシティで扱う",
+"src": [
+[
+"アイランドシティ",
+"https://www.city.fukuoka.lg.jp/kowan/jigyokanri/islandcity/top.html"
+],
+[
+"福岡市経済の概況",
+"https://www.city.fukuoka.lg.jp/keizai/policy_mng/shisei/documents/keizainogaikyouR8.3.pdf"
+],
+[
+"文化財の保存活用に関する基本方針",
+"https://www.city.fukuoka.lg.jp/keizai/bunsei/shisei/documents/rekibunkousou_honpen.pdf"
+]
+]
+},
+{
+"no": 72,
+"q": "大都市の中で農業と漁業はどう続いているか",
+"ch": "8 経済・仕事",
+"lv": "基本",
+"point": "農地は減少。漁業は島や沿岸で続く",
+"src": [
+[
+"国土数値情報",
+"https://nlftp.mlit.go.jp/ksj/"
+],
+[
+"福岡市の農林水産業の概況",
+"https://www.city.fukuoka.lg.jp/gikaizimukyoku/giji/shisei/documents/20240930-kessan-nousui-sannkou.pdf"
+]
+]
+},
+{
+"no": 73,
+"q": "市の予算1兆円は何に使われるのか",
+"ch": "9 行財政・民主主義",
+"lv": "入口",
+"point": "2025年度の一般会計は1兆1,128億円",
+"src": [
+[
+"令和7年度予算のポイント",
+"https://www.city.fukuoka.lg.jp/zaisei/zaisei/shisei/documents/01_R7_pointo.pdf"
+],
+[
+"福岡市IR資料",
+"https://www.city.fukuoka.lg.jp/zaisei/somushikin/shisei/documents/2026_10_ir.pdf"
+]
+]
+},
+{
+"no": 74,
+"q": "市の収入はどこから来るのか",
+"ch": "9 行財政・民主主義",
+"lv": "基本",
+"point": "市税は2025年度予算で4,035億円",
+"src": [
+[
+"財政のあらまし（令和6年度決算）",
+"https://www.city.fukuoka.lg.jp/shisei/kouhou-hodo/hodo-happyo/2025/documents/zaiseinoaramashinohaihunituite.pdf"
+],
+[
+"福岡市IR資料",
+"https://www.city.fukuoka.lg.jp/zaisei/somushikin/shisei/documents/2026_10_ir.pdf"
+]
+]
+},
+{
+"no": 75,
+"q": "福岡市の借金は多いのか減っているのか",
+"ch": "9 行財政・民主主義",
+"lv": "入口",
+"point": "2004年度をピークに20年連続で減少（2024年度まで）",
+"src": [
+[
+"財政のあらまし（令和6年度決算）",
+"https://www.city.fukuoka.lg.jp/shisei/kouhou-hodo/hodo-happyo/2025/documents/zaiseinoaramashinohaihunituite.pdf"
+],
+[
+"福岡市IR資料",
+"https://www.city.fukuoka.lg.jp/zaisei/somushikin/shisei/documents/2026_10_ir.pdf"
+]
+]
+},
+{
+"no": 76,
+"q": "市の政策は誰がどう決めているのか",
+"ch": "9 行財政・民主主義",
+"lv": "基本",
+"point": "市長が提案し、市議会が審議・議決する",
+"src": [
+[
+"福岡市議会",
+"https://gikai.city.fukuoka.lg.jp/"
+],
+[
+"政令指定都市へのあゆみ",
+"https://toshokan.city.fukuoka.lg.jp/files/LibraryPublications/8927ad45-e1b2-4153-8c57-e558d8d25fb1/Publication_287_file.pdf"
+]
+]
+},
+{
+"no": 77,
+"q": "なぜ市長選の投票率は低いのか",
+"ch": "9 行財政・民主主義",
+"lv": "入口",
+"point": "2018年は31.42%、2014年は38.73%",
+"src": [
+[
+"各種選挙の投票率一覧",
+"https://www.city.fukuoka.lg.jp/senkan/senkyo/shisei/tohyorituichiran.html"
+],
+[
+"2018年福岡市長選挙 投開票結果",
+"http://www.city.fukuoka.lg.jp/senkan/senkyo/shisei/H30shicho_result.html"
+]
+]
+},
+{
+"no": 78,
+"q": "校区はなぜ地域活動の単位なのか",
+"ch": "9 行財政・民主主義",
+"lv": "発展",
+"point": "小学校の通学区域が暮らしの単位になる",
+"src": [
+[
+"第10次福岡市基本計画",
+"https://www.city.fukuoka.lg.jp/soki/kikaku/shisei/fukuokashikihonkosokihonkeikaku/documents/dai10jikihonkeikaku.pdf"
+],
+[
+"福岡市Webまっぷ オープンデータ",
+"https://webmap.city.fukuoka.lg.jp/fukuoka/OpenData"
+],
+[
+"福岡市の人口（転出入・校区別年齢）",
+"https://www.city.fukuoka.lg.jp/soki/tokeichosa/shisei/toukei/jinkou/tourokujinkou/fukuokasinojinkou.html"
+]
+]
+},
+{
+"no": 79,
+"q": "アイランドシティはなぜ島の形になったのか",
+"ch": "10 環境",
+"lv": "基本",
+"point": "干潟を埋める当初計画を変え、和白干潟を残した",
+"src": [
+[
+"アイランドシティ",
+"https://www.city.fukuoka.lg.jp/kowan/jigyokanri/islandcity/top.html"
+],
+[
+"今昔マップ（福岡・北九州）",
+"https://ktgis.net/kjmapw/kjmapw.html?lat=33.59&lng=130.40&zoom=13&dataset=fukuoka&age=0&map2type=roadmap&dual=true"
+],
+[
+"アイランドシティ まちびらき20周年",
+"https://www.city.fukuoka.lg.jp/shicho/koho/fsdweb/reiwa7_dayori/1015/0201.html"
+]
+]
+},
+{
+"no": 80,
+"q": "博多湾の海は豊かになっているのか",
+"ch": "10 環境",
+"lv": "基本",
+"point": "水質だけでなく、リン不足も課題",
+"src": [
+[
+"博多湾環境保全計画（第三次）原案",
+"https://www.city.fukuoka.lg.jp/kankyo/k-chosei/hp/hakatawann/documents/03_R7-2-siryou2.pdf"
+],
+[
+"ふくおかの環境（令和6年度版）",
+"https://www.city.fukuoka.lg.jp/kankyo/k-seisaku/fukuokanokankyo/documents/126656/00_honpen_all.pdf"
+]
+]
+},
+{
+"no": 81,
+"q": "海面は本当に上がっているのか",
+"ch": "10 環境",
+"lv": "基本",
+"point": "博多湾では1985〜2020年に約15cm上昇",
+"src": [
+[
+"福岡市脱炭素戦略2040 原案",
+"https://www.city.fukuoka.lg.jp/kankyo/keiei/shisei/documents/260507_genan.pdf"
+],
+[
+"高潮ハザードマップ",
+"https://www.city.fukuoka.lg.jp/shimin/b_suishin/bousai/takashiohazardmap.html"
+]
+]
+},
+{
+"no": 82,
+"q": "福岡市は2040年に脱炭素できるのか",
+"ch": "10 環境",
+"lv": "発展",
+"point": "2023年度は2013年度比で30%削減",
+"src": [
+[
+"福岡市脱炭素戦略2040 原案",
+"https://www.city.fukuoka.lg.jp/kankyo/keiei/shisei/documents/260507_genan.pdf"
+],
+[
+"ふくおかの環境（令和6年度版）",
+"https://www.city.fukuoka.lg.jp/kankyo/k-seisaku/fukuokanokankyo/documents/126656/00_honpen_all.pdf"
+]
+]
+},
+{
+"no": 83,
+"q": "福岡市のごみは捨てた後どうなるのか",
+"ch": "10 環境",
+"lv": "基本",
+"point": "収集から処理、埋め立てまで",
+"src": [
+[
+"循環のまち・ふくおか推進プラン",
+"https://www.city.fukuoka.lg.jp/kankyo/keikaku/hp/documents/04_05kihonkeikaku.pdf"
+],
+[
+"ふくおかの環境（令和6年度版）",
+"https://www.city.fukuoka.lg.jp/kankyo/k-seisaku/fukuokanokankyo/documents/126656/00_honpen_all.pdf"
+]
+]
+},
+{
+"no": 84,
+"q": "都心に1万本の木を植えるのはなぜか",
+"ch": "10 環境",
+"lv": "発展",
+"point": "建替えに合わせて緑を増やし、憩いをつくる",
+"src": [
+[
+"都心の森1万本プロジェクト",
+"https://www.city.fukuoka.lg.jp/jutaku-toshi/kaihatsu/toshi/documents/release_toshinnomori.pdf"
+],
+[
+"福岡市Webまっぷ（都市計画情報など）",
+"http://webmap.city.fukuoka.lg.jp/fukuoka-sp/"
+]
+]
+},
+{
+"no": 85,
+"q": "2005年の西方沖地震で何が起きたか",
+"ch": "11 防災",
+"lv": "入口",
+"point": "M7.0。玄界島は214棟が被害を受け、全島避難した",
+"src": [
+[
+"福岡県西方沖地震20年特設サイト 地震の概要",
+"https://www.city.fukuoka.lg.jp/bousai/seihouoki20/zishingaiyou.html"
+],
+[
+"揺れやすさマップ（区別）",
+"https://www.city.fukuoka.lg.jp/jutaku-toshi/bid_safe/life/map_2.html"
+],
+[
+"福岡県西方沖地震20年特設サイト 写真で見る地震",
+"https://www.city.fukuoka.lg.jp/bousai/seihouoki20/photoarchive.html"
+]
+]
+},
+{
+"no": 86,
+"q": "警固断層はもう動き終わったのか",
+"ch": "11 防災",
+"lv": "入口",
+"point": "2005年は北西部が動いた。市街地を通る南東部は別に想定",
+"src": [
+[
+"福岡県西方沖の地震 ふりかえり資料",
+"https://www.data.jma.go.jp/fukuoka/gyomu/file/20241220_seiho-oki_furikaeri.pdf"
+],
+[
+"揺れやすさマップ（区別）",
+"https://www.city.fukuoka.lg.jp/jutaku-toshi/bid_safe/life/map_2.html"
+],
+[
+"福岡県西方沖地震20年特設サイト 写真で見る地震",
+"https://www.city.fukuoka.lg.jp/bousai/seihouoki20/photoarchive.html"
+]
+]
+},
+{
+"no": 87,
+"q": "自分の街はどれくらい揺れるのか",
+"ch": "11 防災",
+"lv": "基本",
+"point": "地盤の柔らかさで震度が変わる。百道浜では液状化も起きた",
+"src": [
+[
+"福岡県西方沖の地震 ふりかえり資料",
+"https://www.data.jma.go.jp/fukuoka/gyomu/file/20241220_seiho-oki_furikaeri.pdf"
+],
+[
+"揺れやすさマップ（区別）",
+"https://www.city.fukuoka.lg.jp/jutaku-toshi/bid_safe/life/map_2.html"
+]
+]
+},
+{
+"no": 88,
+"q": "博多駅の地下街はなぜ2度も浸水したのか",
+"ch": "11 防災",
+"lv": "入口",
+"point": "1999年と2003年。対策で雨水を一時ためる施設を整備",
+"src": [
+[
+"雨水整備レインボープラン博多",
+"https://www.city.fukuoka.lg.jp/doro-gesuido/keikaku/hp/usuiseibirainbowplanhakata_2.html"
+],
+[
+"内水ハザードマップ",
+"https://www.city.fukuoka.lg.jp/shimin/b_suishin/bousai/naisuihazardmap.html"
+]
+]
+},
+{
+"no": 89,
+"q": "川があふれたらどこが浸かるのか",
+"ch": "11 防災",
+"lv": "基本",
+"point": "想定される最大規模の雨での浸水範囲",
+"src": [
+[
+"洪水ハザードマップ",
+"https://www.city.fukuoka.lg.jp/shimin/b_suishin/bousai/kouzuihaza-domap.html"
+]
+]
+},
+{
+"no": 90,
+"q": "土砂災害が起きやすいのはどこか",
+"ch": "11 防災",
+"lv": "基本",
+"point": "要点は未確認。警戒区域の地図で山際の住宅地を見る",
+"src": [
+[
+"福岡市地域強靱化計画",
+"https://www.city.fukuoka.lg.jp/shimin/bousai/shisei/documents/fukuokasitiikikyoujinnkakeikaku.pdf"
+],
+[
+"国土数値情報",
+"https://nlftp.mlit.go.jp/ksj/"
+]
+]
+},
+{
+"no": 91,
+"q": "高潮と津波はどう違い、どこが危ないか",
+"ch": "11 防災",
+"lv": "基本",
+"point": "原因と浸水範囲が異なる",
+"src": [
+[
+"津波ハザードマップ",
+"https://www.city.fukuoka.lg.jp/shimin/b_suishin/bousai/tsunamihazardmap.html"
+],
+[
+"高潮ハザードマップ",
+"https://www.city.fukuoka.lg.jp/shimin/b_suishin/bousai/takashiohazardmap.html"
+]
+]
+},
+{
+"no": 92,
+"q": "都市機能が止まると市民の暮らしはどうなるか",
+"ch": "11 防災",
+"lv": "発展",
+"point": "電気・水道・交通が止まる事態を市が想定",
+"src": [
+[
+"福岡市地域強靱化計画",
+"https://www.city.fukuoka.lg.jp/shimin/bousai/shisei/documents/fukuokasitiikikyoujinnkakeikaku.pdf"
+]
+]
+},
+{
+"no": 93,
+"q": "山笠の「流」とは何か",
+"ch": "12 文化・食・学び",
+"lv": "入口",
+"point": "太閤町割に始まる町のまとまり",
+"src": [
+[
+"今昔マップ（福岡・北九州）",
+"https://ktgis.net/kjmapw/kjmapw.html?lat=33.59&lng=130.40&zoom=13&dataset=fukuoka&age=0&map2type=roadmap&dual=true"
+],
+[
+"博多祇園山笠展14",
+"https://museum.city.fukuoka.jp/archives/leaflet/300/index.html"
+]
+]
+},
+{
+"no": 94,
+"q": "山笠はなぜ飾り山と舁き山に分かれたのか",
+"ch": "12 文化・食・学び",
+"lv": "入口",
+"point": "電線と路面電車の架線で高い山が通れなくなった",
+"src": [
+[
+"博多祇園山笠展14（電線と山笠）",
+"https://museum.city.fukuoka.jp/archives/leaflet/300/index02.html"
+]
+]
+},
+{
+"no": 95,
+"q": "どんたくはどこから始まったのか",
+"ch": "12 文化・食・学び",
+"lv": "基本",
+"point": "博多松囃子という正月行事が源流とされる",
+"src": [
+[
+"福岡歴史コラム（新修 福岡市史）",
+"https://www.city.fukuoka.lg.jp/shishi/column_b01.html"
+]
+]
+},
+{
+"no": 96,
+"q": "屋台はなぜ福岡に残ったのか",
+"ch": "12 文化・食・学び",
+"lv": "入口",
+"point": "条例と公募で存続。2024年は101軒で全国の約9割",
+"src": [
+[
+"福岡市屋台基本条例",
+"http://www.city.fukuoka.lg.jp/d1w_reiki/reiki_honbun/q003RG00001250.html"
+],
+[
+"福岡市Webまっぷ（都市計画情報など）",
+"http://webmap.city.fukuoka.lg.jp/fukuoka-sp/"
+],
+[
+"公募屋台の概要と屋台軒数",
+"https://www.city.fukuoka.lg.jp/shisei/kouhou-hodo/hodo-happyo/2024/documents/newyataiopen.pdf"
+],
+[
+"屋台文化を未来へ（市政だより）",
+"https://www.city.fukuoka.lg.jp/shicho/koho/fsdweb/2024/0615/0201.html"
+]
+]
+},
+{
+"no": 97,
+"q": "長浜ラーメンはなぜ長浜で生まれたのか",
+"ch": "12 文化・食・学び",
+"lv": "基本",
+"point": "市は長浜を発祥の地と紹介。経緯は未確認",
+"src": [
+[
+"今昔マップ（福岡・北九州）",
+"https://ktgis.net/kjmapw/kjmapw.html?lat=33.59&lng=130.40&zoom=13&dataset=fukuoka&age=0&map2type=roadmap&dual=true"
+],
+[
+"屋台文化を未来へ（市政だより）",
+"https://www.city.fukuoka.lg.jp/shicho/koho/fsdweb/2024/0615/0201.html"
+]
+]
+},
+{
+"no": 98,
+"q": "福岡市の博物館は何を伝えているのか",
+"ch": "12 文化・食・学び",
+"lv": "発展",
+"point": "博覧会のテーマ館が1990年に博物館として開館した",
+"src": [
+[
+"福岡市博物館（市政だより）",
+"https://dayori.city.fukuoka.lg.jp/159650/"
+],
+[
+"百道浜ものがたり",
+"https://museum.city.fukuoka.jp/archives/leaflet/254/index.html"
+]
+]
+},
+{
+"no": 99,
+"q": "大学は福岡市をどう変えたか",
+"ch": "12 文化・食・学び",
+"lv": "基本",
+"point": "大学と短大が20校。九大は箱崎の市街地化を促した",
+"src": [
+[
+"九大箱崎キャンパス跡地グランドデザイン（案）",
+"https://www.city.fukuoka.lg.jp/jutaku-toshi/gakkenntoshi/machi/documents/02_granddesign1light.pdf"
+],
+[
+"今昔マップ（福岡・北九州）",
+"https://ktgis.net/kjmapw/kjmapw.html?lat=33.59&lng=130.40&zoom=13&dataset=fukuoka&age=0&map2type=roadmap&dual=true"
+],
+[
+"Fukuoka Facts 人口増加数・増加率",
+"https://facts.city.fukuoka.lg.jp/data/population/"
+],
+[
+"福岡市の歴史文化の特徴（社会環境）",
+"https://bunkazai.city.fukuoka.lg.jp/files/NewsBlocks/7f136e7a-c020-42cc-b1af-14a1edf3100d/value01/NewsParagraph549fileja.pdf"
+]
+]
+},
+{
+"no": 100,
+"q": "志賀島・能古島・玄界島はどう違うのか",
+"ch": "12 文化・食・学び",
+"lv": "発展",
+"point": "金印、漁業、地震からの復興など歴史が異なる",
+"src": [
+[
+"福岡県西方沖地震20年特設サイト 地震の概要",
+"https://www.city.fukuoka.lg.jp/bousai/seihouoki20/zishingaiyou.html"
+],
+[
+"今昔マップ（福岡・北九州）",
+"https://ktgis.net/kjmapw/kjmapw.html?lat=33.59&lng=130.40&zoom=13&dataset=fukuoka&age=0&map2type=roadmap&dual=true"
+],
+[
+"福岡市統計書 第5章 農林水産業",
+"https://www.city.fukuoka.lg.jp/soki/tokeichosa/shisei/toukei/toukeisyo/2024/toukeisyo2024-5.html"
+],
+[
+"文化財の保存活用に関する基本方針",
+"https://www.city.fukuoka.lg.jp/keizai/bunsei/shisei/documents/rekibunkousou_honpen.pdf"
+]
+]
+}
+]

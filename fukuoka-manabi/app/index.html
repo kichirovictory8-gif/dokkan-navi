@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>福岡まなび</title>
+<meta name="claude:search" content="福岡市を短い解説動画で学ぶアプリ。動画を再生し、場面ごとの頭出しや出典の確認ができる。関連するテーマを地下鉄の路線図のように並べた学ぶ順番と、検索できる知識カタログ100件がある。福岡市の教材、動画ライブラリ。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0f0e);--ink:light-dark(#231414,#fbeeea);--soft:light-dark(#6d5553,#cdb3ae);--red:light-dark(#d92b22,#b3211a);--mark:light-dark(#d92b22,#ff7d70);--sky:light-dark(#d5ebf5,#173340);--line:light-dark(#e9dcd9,#40302e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.65 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+.in{max-width:1240px;margin:0 auto;padding:0 20px}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}li{list-style:none}
+h2{font-weight:900;font-size:clamp(26px,4vw,38px);line-height:1.2}
+a{color:inherit;text-underline-offset:3px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}:focus-visible{outline:3px solid #2a9fd6;outline-offset:2px}
+.top{background:var(--red);color:#fff;padding:18px 0 40px}
+.bar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.bar b{font-size:24px;font-weight:900}.bar span{font-size:15px}
+.watch{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:28px;align-items:start}
+video{display:block;width:100%;aspect-ratio:16/9;background:#0e1f2f;border-radius:10px}
+h1{font-weight:900;font-size:clamp(24px,2.7vw,34px);line-height:1.3;text-wrap:balance;word-break:auto-phrase}
+.meta{margin:6px 0 12px;font-size:15px}
+.chap button{width:100%;min-height:44px;display:flex;gap:14px;align-items:center;text-align:left;background:none;border:0;border-top:1px solid #ffffff59;padding:6px 4px;color:#fff;font-weight:700}
+.chap button:hover,.chap [aria-current=true]{background:#ffffff24}.chap time{font-variant-numeric:tabular-nums;width:3em}
+.next{margin-top:14px;width:100%;min-height:48px;border:0;border-radius:8px;background:#fff;color:#b3211a;font-weight:900}
+.about{background:var(--sky);padding:32px 0}
+.about .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.about h2{font-size:22px;margin-bottom:8px}.about li{padding:3px 0 3px 1.1em;position:relative}.about li::before{content:"";position:absolute;left:0;top:.85em;width:.45em;height:.45em;border-radius:50%;background:var(--mark)}
+.src{font-size:15px}.src p{margin-top:10px;color:var(--soft);font-size:14px}
+.route,.all{padding:48px 0 0}.lead{color:var(--soft);margin:8px 0 22px;max-width:60ch}
+.ln{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line);align-items:start}
+.ln h3{font-size:18px;font-weight:900;line-height:1.35;padding-top:2px}
+.st{display:flex;overflow-x:auto;padding:4px 0 10px;scroll-snap-type:x proximity}
+.st li{flex:0 0 156px;position:relative;padding:38px 14px 0 2px;scroll-snap-align:start;font-size:14px;line-height:1.45}
+.st li::before{content:"";position:absolute;top:13px;left:0;right:0;height:8px;background:var(--red)}.st li:last-child::before{right:auto;width:20px}
+.st li::after{content:"";position:absolute;top:4px;left:2px;width:26px;height:26px;border-radius:50%;background:var(--bg);border:6px solid var(--red);box-sizing:border-box}
+.st li.done::after{background:var(--red)}
+.st button{background:none;border:0;padding:0 0 8px;text-align:left;font-weight:900;color:var(--mark);text-decoration:underline;text-underline-offset:3px;min-height:44px}
+.st small{display:block;font-size:13px;color:var(--soft)}.done small{color:var(--mark);font-weight:700}
+.tool{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.tool input{flex:1 1 220px}.tool input,.tool select{font-size:16px;min-height:46px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);padding:6px 12px;max-width:100%}
+.list{columns:2;column-gap:36px;padding-bottom:20px}
+.list li{break-inside:avoid;border-top:1px solid var(--line)}
+summary{display:flex;gap:12px;padding:11px 0;cursor:pointer;font-weight:700;list-style:none}summary::-webkit-details-marker{display:none}
+summary i{font-style:normal;flex:0 0 2.2em;color:var(--mark);font-weight:900;font-variant-numeric:tabular-nums}
+.d{padding:0 0 14px 3.2em;font-size:15px}.d p+p{margin-top:4px;font-size:14px;color:var(--soft)}
+.play{margin-top:8px;min-height:44px;padding:0 18px;border:0;border-radius:8px;background:var(--red);color:#fff;font-weight:900}
+footer{background:var(--red);color:#fff;padding:22px 0;margin-top:36px;font-size:14px}
+@media(max-width:860px){.watch,.about .in{grid-template-columns:minmax(0,1fr);gap:18px}.list{columns:1}.ln{grid-template-columns:minmax(0,1fr);gap:6px}.top{padding-bottom:26px}}
+</style></head><body>
+<header class="top"><div class="in">
+ <div class="bar"><b>福岡まなび</b><span id="count"></span></div>
+ <div class="watch"><div><video id="v" controls playsinline preload="metadata"></video></div>
+ <div><h1 id="t"></h1><p class="meta" id="m"></p><ol class="chap" id="ch"></ol><button class="next" id="nx"></button></div></div>
+</div></header>
+<section class="about"><div class="in"><div><h2>この動画でわかること</h2><ul id="pt"></ul></div><div class="src"><h2>出典と素材</h2><ul id="sr"></ul><p id="vo"></p></div></div></section>
+<main class="in">
+ <section class="route"><h2>学ぶ路線</h2><p class="lead">つながりのあるテーマを、順に並べました。塗りつぶした駅は動画を見られます。</p><div id="rt"></div></section>
+ <section class="all"><h2>知識カタログ100</h2><div class="tool"><input id="q" type="search" placeholder="言葉でさがす（例：地下鉄）" aria-label="言葉でさがす"><select id="c" aria-label="章でしぼる"><option value="">すべての章</option></select></div><p class="lead" id="n" aria-live="polite"></p><ul class="list" id="ls"></ul></section>
+</main>
+<footer><div class="in">ナレーション：VOICEVOX:玄野武宏　／　各テーマの要点は、動画を作るときに最新の資料で確かめ直します。</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),mm=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const link=([a,u])=>`<li><a href="${E(u)}" target="_blank" rel="noopener">${E(a)}</a></li>`;
+let seen={};try{seen=JSON.parse(localStorage.getItem('seen')||'{}')}catch{}
+const v=$('v');let D,cur,retry=false;
+const load=(no,play)=>{
+  cur=D.videos.find(x=>x.no===no)||D.videos[0];retry=false;
+  v.poster=cur.poster;v.src=cur.file;
+  $('t').textContent=cur.title;$('m').textContent=`${mm(cur.sec)}　${cur.asof}調べ`;
+  $('ch').innerHTML=cur.chapters.map(([n,s],i)=>`<li><button data-s="${+s}" aria-current="${i===0}"><time>${mm(s)}</time>${E(n)}</button></li>`).join('');
+  $('pt').innerHTML=cur.points.map(p=>`<li>${E(p)}</li>`).join('');$('sr').innerHTML=cur.src.concat(cur.credits).map(link).join('');
+  const i=D.videos.indexOf(cur),nx=D.videos[(i+1)%D.videos.length];
+  $('nx').hidden=D.videos.length<2;$('nx').textContent=(i+1<D.videos.length?'次の動画：':'最初の動画へ：')+nx.title;$('nx').onclick=()=>{location.hash='no'+nx.no;go(true)};
+  if(play)v.play().catch(()=>{});
+};
+const go=p=>{const no=+location.hash.replace('#no','');if(!cur||(no&&no!==cur.no))load(no||D.videos[0].no,p);if(p)scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const has=no=>D.videos.some(x=>x.no===no);
+const route=()=>{$('rt').innerHTML=D.route.map(r=>`<div class="ln"><h3>${E(r.name)}</h3><ol class="st">${r.nos.map(no=>{const c=D.catalog.find(x=>x.no===no),h=has(no);return `<li class="${h?'done':''}">${h?`<button data-no="${no}">${E(c.q)}</button>`:E(c.q)}<small>${h?(seen[no]?'見た':'動画あり'):'準備中'}</small></li>`}).join('')}</ol></div>`).join('')};
+const list=()=>{const q=$('q').value.trim(),ch=$('c').value,a=D.catalog.filter(c=>(!ch||c.ch===ch)&&(!q||(c.q+c.point+c.ch).includes(q)));
+  $('n').textContent=a.length?`${a.length}件`:'見つかりません。別の言葉でさがしてください。';
+  $('ls').innerHTML=a.map(c=>`<li><details><summary><i>${+c.no}</i><span>${E(c.q)}</span></summary><div class="d"><p>${E(c.point)}</p><p>${E(c.ch)}・${E(c.lv)}</p>${c.src.length?`<ul>${c.src.map(link).join('')}</ul>`:''}${has(c.no)?`<button class="play" data-no="${+c.no}">動画を見る</button>`:''}</div></details></li>`).join('')};
+document.addEventListener('click',e=>{const s=e.target.closest('[data-s]'),n=e.target.closest('[data-no]');
+  if(s){v.currentTime=+s.dataset.s;v.play().catch(()=>{})}
+  if(n){location.hash='no'+n.dataset.no;go(true)}});
+v.addEventListener('timeupdate',()=>{let k=0;cur.chapters.forEach(([,s],i)=>{if(v.currentTime>=s-.05)k=i});[...$('ch').querySelectorAll('button')].forEach((b,i)=>b.setAttribute('aria-current',i===k))});
+v.addEventListener('ended',()=>{seen[cur.no]=1;try{localStorage.setItem('seen',JSON.stringify(seen))}catch{}route()});
+v.addEventListener('error',async()=>{if(retry){$('m').textContent='動画を読み込めませんでした。ページを開き直してください。';return}retry=true;const c=cur;$('m').textContent='動画を読み込んでいます…';
+  try{const r=await fetch(c.file);if(!r.ok)throw 0;const b=await r.blob();if(c!==cur)return;v.src=URL.createObjectURL(new Blob([b],{type:'video/mp4'}));$('m').textContent=`${mm(c.sec)}　${c.asof}調べ`}catch{$('m').textContent='動画を読み込めませんでした。ページを開き直してください。'}});
+addEventListener('hashchange',()=>go(false));$('q').oninput=list;$('c').onchange=list;
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;$('count').textContent=`動画 ${D.videos.length}本／テーマ ${D.catalog.length}件`;
+  $('c').insertAdjacentHTML('beforeend',[...new Set(D.catalog.map(c=>c.ch))].map(c=>`<option>${E(c)}</option>`).join(''));go(false);route();list()}).catch(()=>{$('t').textContent='読み込めませんでした。ページを開き直してください。'});
+}
+</script></body></html>

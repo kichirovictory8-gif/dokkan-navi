@@ -1,0 +1,75 @@
+{
+ "no": 34,
+ "title": "なぜ天神のビルは、高くできなかったのか？",
+ "file": "videos/no34.mp4",
+ "poster": "videos/no34.jpg",
+ "sec": 116,
+ "asof": "2027年1月",
+ "chapters": [
+  [
+   "問い",
+   0
+  ],
+  [
+   "空のすり鉢",
+   12.6
+  ],
+  [
+   "天神の限度",
+   37.5
+  ],
+  [
+   "決め手は避雷針",
+   44.5
+  ],
+  [
+   "変わる街",
+   75.4
+  ],
+  [
+   "まとめ",
+   99.4
+  ]
+ ],
+ "points": [
+  "空港の近くは、飛行機の安全のため高さが制限される",
+  "緩和の目安は、市役所（約76m）とNTTのビル（約115m）の避雷針",
+  "2015年2月から2026年3月末までに85棟が完成"
+ ],
+ "src": [
+  [
+   "福岡市 航空法の高さ制限の緩和",
+   "https://www.city.fukuoka.lg.jp/jutaku-toshi/kaihatsu/shisei/tbb_kiseikanwa.html"
+  ],
+  [
+   "福岡市 2017年の緩和（PDF）",
+   "https://www.city.fukuoka.lg.jp/soki/kikaku/documents/239.pdf"
+  ],
+  [
+   "内閣府・国土交通省 2017年の回答（PDF）",
+   "https://www.chisou.go.jp/tiiki/kokusentoc/pdf/h290926n.pdf"
+  ],
+  [
+   "福岡市提出資料 2014年（PDF）",
+   "https://www.chisou.go.jp/tiiki/kokusentoc_wg/hearing_s/140827siryou01_2.pdf"
+  ],
+  [
+   "福岡市 認定ビル",
+   "https://www.city.fukuoka.lg.jp/jutaku-toshi/kaihatsu/shisei/tbbb_bldg.html"
+  ],
+  [
+   "福岡市 天神ビッグバンの進捗",
+   "https://www.city.fukuoka.lg.jp/jutaku-toshi/kaihatsu/shisei/tbb_shintyoku.html"
+  ]
+ ],
+ "credits": [
+  [
+   "国土地理院 地理院タイル（加工）",
+   "https://maps.gsi.go.jp/development/ichiran.html"
+  ],
+  [
+   "写真 JKT-c（CC BY 3.0・加工）",
+   "https://commons.wikimedia.org/wiki/File:Fukuoka_City_-_Watanabe-dori_Avenue_-_01.JPG"
+  ]
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "no": 44,
+ "title": "なぜ福岡空港は、都心のすぐ近くにあるのか？",
+ "file": "videos/no44.mp4",
+ "poster": "videos/no44.jpg",
+ "sec": 102,
+ "asof": "2027年1月",
+ "chapters": [
+  [
+   "問い",
+   0
+  ],
+  [
+   "どれくらい近い？",
+   10.8
+  ],
+  [
+   "はじまりは戦時中",
+   24.0
+  ],
+  [
+   "街が空港を囲む",
+   44.5
+  ],
+  [
+   "強みと課題",
+   56.0
+  ],
+  [
+   "まとめ",
+   86.3
+  ]
+ ],
+ "points": [
+  "空港は1944年に旧陸軍が着工した飛行場が始まり",
+  "戦後は米軍の板付基地。1972年に返還された",
+  "博多駅まで直線で約3km。戦後、街が空港を囲むように広がった"
+ ],
+ "src": [
+  [
+   "国土交通省 空港の沿革",
+   "https://www.pa.qsr.mlit.go.jp/fap/rencho/info1/pdf/step01/pirepo01-2-2.pdf"
+  ],
+  [
+   "大阪航空局 福岡空港事務所",
+   "https://www.pa.qsr.mlit.go.jp/fap/rencho/pi/pdf/1f.pdf"
+  ],
+  [
+   "内閣府 国家戦略特区 資料4",
+   "https://www.chisou.go.jp/tiiki/kokusentoc/fukuokashi/accessbus/dai1/shiryou4.pdf"
+  ],
+  [
+   "福岡市 福岡空港",
+   "https://www.city.fukuoka.lg.jp/shisei/kotsu-toshiseibi/kukouchosa.html"
+  ],
+  [
+   "福岡市 高さ制限の緩和",
+   "https://www.city.fukuoka.lg.jp/jutaku-toshi/kaihatsu/shisei/tbb_kiseikanwa.html"
+  ]
+ ],
+ "credits": [
+  [
+   "国土地理院 地理院タイル（加工）",
+   "https://maps.gsi.go.jp/development/ichiran.html"
+  ],
+  [
+   "写真 Chihaya Sta（CC BY-SA 3.0・加工）",
+   "https://commons.wikimedia.org/wiki/File:Runway_of_Fukuoka_Airport_and_City_Area.jpg"
+  ],
+  [
+   "写真 そらみみ（CC BY-SA 4.0・加工）",
+   "https://commons.wikimedia.org/wiki/File:Hakata_Station_20170918.jpg"
+  ],
+  [
+   "写真 JKT-c（CC BY 3.0・加工）",
+   "https://commons.wikimedia.org/wiki/File:Fukuoka_City_-_Watanabe-dori_Avenue_-_01.JPG"
+  ]
+ ]
+}
