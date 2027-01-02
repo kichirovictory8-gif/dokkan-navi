@@ -42,13 +42,13 @@ export const Big: React.FC<{top?: number; l1: string; l2: React.ReactNode; k1: n
     <div style={{fontSize: 84, opacity: k1}}>{l1}</div><div style={{fontSize: size, lineHeight: 1.3, opacity: k2, transform: `translateY(${(1 - k2) * 26}px)`}}>{l2}</div></div>
 );
 export const Foot: React.FC<{children: React.ReactNode}> = ({children}) => <div style={{position: 'absolute', right: 32, bottom: 10, fontSize: 24, color: '#fff', textShadow: '0 0 6px #0e1f2f, 0 0 6px #0e1f2f, 0 1px 3px #0e1f2f', whiteSpace: 'nowrap'}}>{children}</div>;
-export const CreditsCard: React.FC<{at: number; src: string; map?: boolean; photo?: string; next: string}> = ({at, src, map = true, photo, next}) => {
+export const CreditsCard: React.FC<{at: number; src: string; map?: boolean; photo?: string; next: string; fig?: string}> = ({at, src, map = true, photo, next, fig = '自作（建物の形はイメージ）'}) => {
   const t = useT();
   return <AbsoluteFill style={{background: C.bg, opacity: ease(t, at, 0.4), color: '#fff', padding: '96px 110px', boxSizing: 'border-box'}}>
     <div style={{fontWeight: 800, fontSize: 50, color: C.tenjin, marginBottom: 26}}>出典・クレジット</div>
     <div style={{fontSize: 36, lineHeight: 1.95}}><b>資料</b>　{src}<br />
       {map && <><b>空中写真</b>　国土地理院タイルを加工<br /></>}{photo && <><b>写真</b>　{photo}<br /></>}
-      <b>ナレーション</b>　VOICEVOX:青山龍星<br /><b>図解</b>　自作（建物の形はイメージ）<br /><b>調査時点</b>　2027年1月</div>
+      <b>ナレーション</b>　VOICEVOX:青山龍星<br /><b>図解</b>　{fig}<br /><b>調査時点</b>　2027年1月</div>
     <div style={{marginTop: 40, fontSize: 44, fontWeight: 800}}><span style={{background: C.tenjin, color: C.bg, borderRadius: 8, padding: '4px 20px 10px', marginRight: 24}}>次のテーマ</span>{next}</div>
   </AbsoluteFill>;
 };

@@ -21,5 +21,5 @@
 - [B] 国土地理院 日本の島の数 よくあるご質問 https://www.gsi.go.jp/kihonjohochousa/islands_FAQ.html
 - [C] 国土地理院 我が国の島を数えました（2023年2月28日） https://www.gsi.go.jp/kihonjohochousa/pressrelease20230228.html
 
-## 素材（予定）
+## 素材
 - ナレーション VOICEVOX:青山龍星、フォント Noto Sans JP（SIL OFL 1.1）、BGMと図解は自作

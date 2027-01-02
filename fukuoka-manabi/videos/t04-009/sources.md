@@ -22,5 +22,5 @@
 - [B] GS1 Japan チェックデジットの計算方法 https://www.gs1jp.org/code/jan/check_digit.html
 - [C] GS1 Japan バーコード50年 https://www.gs1jp.org/standalone/barcode50.html
 
-## 素材（予定）
+## 素材
 - ナレーション VOICEVOX:青山龍星、フォント Noto Sans JP（SIL OFL 1.1）、BGMと図解は自作

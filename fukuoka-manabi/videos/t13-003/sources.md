@@ -21,5 +21,5 @@
 - [B] 農林水産省 容器の違いによるカレーの冷却速度の違い https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/f_encyclopedia/attach/pdf/clostridium.perfringens-1.pdf
 - [C] 食品安全委員会 ウエルシュ菌食中毒 https://www.fsc.go.jp/sonota/factsheets/03clostridium.pdf
 
-## 素材（予定）
+## 素材
 - ナレーション VOICEVOX:青山龍星、フォント Noto Sans JP（SIL OFL 1.1）、BGMと図解は自作
