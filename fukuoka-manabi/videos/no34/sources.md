@@ -36,7 +36,7 @@
 |---|---|
 | 天神・渡辺通り（2008年）JKT-c https://commons.wikimedia.org/wiki/File:Fukuoka_City_-_Watanabe-dori_Avenue_-_01.JPG | CC BY 3.0（作者名・ライセンス・加工の明記） |
 | 地図・空中写真 国土地理院タイル https://maps.gsi.go.jp/development/ichiran.html | 出典明示。広域はLandsat 8画像（GSI, TSIC, GEO Grid/AIST）、Landsat 8画像（courtesy of the U.S. Geological Survey） |
-| ナレーション VOICEVOX:玄野武宏 | クレジット表記で商用・非商用可（音声モデル同梱の利用規約） |
+| ナレーション VOICEVOX:青山龍星 | クレジット表記で商用・非商用可（音声モデル同梱の利用規約） |
 | フォント Noto Sans JP（SIL OFL 1.1）、BGM（`scripts/bgm.py`で自作）、図解（自作） | — |
 
 この動画にはCC BY-SA（同じ条件での公開を求める）素材を使っていません。

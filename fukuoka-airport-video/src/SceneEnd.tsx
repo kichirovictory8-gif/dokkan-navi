@@ -30,7 +30,7 @@ export const SceneEnd: React.FC = () => {
         　　Landsat 8画像（GSI, TSIC, GEO Grid/AIST）, Landsat 8画像（courtesy of the U.S. Geological Survey）<br />
         <b>行政区域</b>　国土数値情報（国土交通省）を加工<br />
         <b>写真</b>　Chihaya Sta（CC BY-SA 3.0）／そらみみ（CC BY-SA 4.0）／JKT-c（CC BY 3.0）／米空軍（PD）<br />
-        <b>ナレーション</b>　VOICEVOX:玄野武宏<br />
+        <b>ナレーション</b>　VOICEVOX:青山龍星<br />
         <b>調査時点</b>　2027年1月　　URL一覧は概要欄・sources.md
       </div>
     </AbsoluteFill>

@@ -48,7 +48,7 @@ export const CreditsCard: React.FC<{at: number; src: string; map?: boolean; phot
     <div style={{fontWeight: 800, fontSize: 50, color: C.tenjin, marginBottom: 26}}>出典・クレジット</div>
     <div style={{fontSize: 36, lineHeight: 1.95}}><b>資料</b>　{src}<br />
       {map && <><b>空中写真</b>　国土地理院タイルを加工<br /></>}{photo && <><b>写真</b>　{photo}<br /></>}
-      <b>ナレーション</b>　VOICEVOX:玄野武宏<br /><b>図解</b>　自作（建物の形はイメージ）<br /><b>調査時点</b>　2027年1月</div>
+      <b>ナレーション</b>　VOICEVOX:青山龍星<br /><b>図解</b>　自作（建物の形はイメージ）<br /><b>調査時点</b>　2027年1月</div>
     <div style={{marginTop: 40, fontSize: 44, fontWeight: 800}}><span style={{background: C.tenjin, color: C.bg, borderRadius: 8, padding: '4px 20px 10px', marginRight: 24}}>次のテーマ</span>{next}</div>
   </AbsoluteFill>;
 };

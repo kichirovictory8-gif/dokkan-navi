@@ -219,7 +219,7 @@ const End: React.FC = () => {
         <b>資料</b>　福岡市（航空法の高さ制限の緩和／天神ビッグバン）／内閣府 国家戦略特区／国土交通省<br />
         <b>地図・空中写真</b>　国土地理院タイルを加工<br /><span style={{fontSize: 28}}>　　Landsat 8画像（GSI, TSIC, GEO Grid/AIST）, Landsat 8画像（courtesy of the U.S. Geological Survey）</span><br />
         <b>写真</b>　JKT-c（CC BY 3.0、加工して使用）<br />
-        <b>ナレーション</b>　VOICEVOX:玄野武宏<br />
+        <b>ナレーション</b>　VOICEVOX:青山龍星<br />
         <b>調査時点</b>　2027年1月
       </div>
       <div style={{marginTop: 34, fontSize: 44, fontWeight: 800}}><span style={{background: C.tenjin, color: C.bg, borderRadius: 8, padding: '4px 20px 10px', marginRight: 24}}>次のテーマ</span>天神ビッグバンは何を変える政策か</div>

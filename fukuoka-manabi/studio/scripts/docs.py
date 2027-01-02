@@ -16,7 +16,7 @@ for n in sys.argv[1:]:
     o+=[f"| {a} | {b} | {' '.join(f'[{c}]' for c in r)} |" for a,b,r in i['facts']]+["","## 注意"]+[f"- {x}" for x in i['notes']]
     o+=["","## 資料URL"]+[f"- [{keys[j]}] {a} {u}" for j,(a,u) in enumerate(i['src'])]
     o+=["","## 素材","| 素材 | 条件 |","|---|---|"]+[f"| {a} {u} | 出典・作者・ライセンス・加工の明記 |" for a,u in i['credits']]
-    o+=["| ナレーション VOICEVOX:玄野武宏 | クレジット表記で商用・非商用可（音声モデル同梱の利用規約） |","| フォント Noto Sans JP（SIL OFL 1.1）、BGM（`scripts/bgm.py`で自作）、図解（自作） | — |","","CC BY-SA（同じ条件での公開を求める）素材は使っていません。",""]
+    o+=["| ナレーション VOICEVOX:青山龍星 | 個人はクレジット表記で商用・非商用可。企業が関わる場合は「ななはぴ」へ事前確認が必要（音声モデル同梱の利用規約） |","| フォント Noto Sans JP（SIL OFL 1.1）、BGM（`scripts/bgm.py`で自作）、図解（自作） | — |","","CC BY-SA（同じ条件での公開を求める）素材は使っていません。",""]
     (D/'sources.md').write_text('\n'.join(o))
     json.dump({'no':i['no'],'title':i['title'],'file':f'videos/{n}.mp4','poster':f'videos/{n}.jpg','sec':round(sec),'asof':i['asof'],'chapters':[[a,0 if j==0 else round(T[k],1)] for j,(a,k) in enumerate(i['chapters'])],'points':i['points'],'src':i['src'],'credits':i['credits']},open(D/'video.json','w'),ensure_ascii=False,indent=1)
     print(n,round(sec,1),'秒')
