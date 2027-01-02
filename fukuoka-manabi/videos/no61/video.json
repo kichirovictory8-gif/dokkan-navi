@@ -1,0 +1,50 @@
+{
+ "no": 61,
+ "title": "なぜ福岡市は賃貸マンションの街なのか",
+ "file": "videos/no61.mp4",
+ "poster": "videos/no61.jpg",
+ "sec": 91,
+ "asof": "2027年1月",
+ "chapters": [
+  [
+   "問い",
+   0
+  ],
+  [
+   "数字で見る",
+   10.7
+  ],
+  [
+   "増え方",
+   31.9
+  ],
+  [
+   "住む人を見る",
+   43.1
+  ],
+  [
+   "まとめ",
+   75.1
+  ]
+ ],
+ "points": [
+  "住宅の79.0%が共同住宅、49.3%が民間の賃貸。どちらも政令指定都市で最も高い（2023年）",
+  "1人で暮らす世帯が54.5%で、15〜29歳の割合も政令指定都市で1位",
+  "進学や就職で移り住む人の多さが、賃貸の多さにつながっていると考えられる"
+ ],
+ "src": [
+  [
+   "福岡市住生活基本計画 第2章（2026年改定）",
+   "https://www.city.fukuoka.lg.jp/jutaku-toshi/jigyochosei/shisei/documents/juseikatsukeikaku_2shou_R8.pdf"
+  ],
+  [
+   "福岡市 住生活基本計画のページ",
+   "https://www.city.fukuoka.lg.jp/jutaku-toshi/jigyochosei/life/soudan/juseikatsukihonkeikaku.html"
+  ],
+  [
+   "2025年国勢調査 福岡市の確定人口など（集計結果の概要）",
+   "https://www.city.fukuoka.lg.jp/soki/tokeichosa/shisei/toukei/kokusei/R7kokusei/documents/R7kokuseicyousajinkoutoukihonshuukeikekkagaiyou.pdf"
+  ]
+ ],
+ "credits": []
+}

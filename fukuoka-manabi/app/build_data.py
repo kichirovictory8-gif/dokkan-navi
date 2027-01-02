@@ -8,7 +8,7 @@ ROUTE=[("空港と天神",[44,34,35,36,38,37]),("街を動かす交通",[47,48,4
 ids=[n for _,a in ROUTE for n in a];assert len(ids)==len(set(ids)) and set(ids)<=set(c['no'] for c in cat)
 vids=sorted((json.load(open(p)) for p in (R/'videos').glob('*/video.json')),key=lambda v:ids.index(v['no']))
 PART2={26,54,55,59,60,61}
-APPS=[('app','福岡まなび','https://claude.ai/artifact/1U45N83TpXgyz4swexUNxd'),('app2','福岡まなび 2','')]
+APPS=[('app','福岡まなび','https://claude.ai/artifact/1U45N83TpXgyz4swexUNxd'),('app2','福岡まなび 2','https://claude.ai/artifact/J5fkJYNUnj25udnBwZX2bJ')]
 html=open(R/'app/index.html').read()
 for i,(d,name,url) in enumerate(APPS):
     mine=[v for v in vids if (v['no'] in PART2)==(i==1)];o=APPS[1-i]

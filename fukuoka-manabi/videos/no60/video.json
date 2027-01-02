@@ -1,0 +1,55 @@
+{
+ "no": 60,
+ "title": "地価の上昇は中心から外へ広がっているか",
+ "file": "videos/no60.mp4",
+ "poster": "videos/no60.jpg",
+ "sec": 92,
+ "asof": "2027年1月",
+ "chapters": [
+  [
+   "問い",
+   0
+  ],
+  [
+   "2007年",
+   9.4
+  ],
+  [
+   "2020年",
+   27.5
+  ],
+  [
+   "2026年",
+   41.1
+  ],
+  [
+   "中心は？",
+   65.9
+  ]
+ ],
+ "points": [
+  "2007年は中央区だけが9.7%と大きく上がり、4つの区は下がっていた",
+  "2026年は7区すべてが5.9〜7.9%の上昇で、最も高いのは西区",
+  "ただし上昇率1位は中央区の大濠。値段そのものの差も大きい"
+ ],
+ "src": [
+  [
+   "福岡市 令和8年地価公示",
+   "https://www.city.fukuoka.lg.jp/zaisei/zaisan/machi/chikakouji_r8.html"
+  ],
+  [
+   "同 区別の変動率（PDF）",
+   "https://www.city.fukuoka.lg.jp/zaisei/zaisan/machi/documents/07_kugotohendouritu_r8kouji.pdf"
+  ],
+  [
+   "同 変動率の高い地点（PDF）",
+   "https://www.city.fukuoka.lg.jp/zaisei/zaisan/machi/documents/03_hendouritujoui_r8kouji.pdf"
+  ]
+ ],
+ "credits": [
+  [
+   "区や市の形：国土地理院ベクトルタイル提供実験を加工",
+   "https://maps.gsi.go.jp/development/ichiran.html"
+  ]
+ ]
+}

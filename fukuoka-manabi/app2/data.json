@@ -1980,7 +1980,332 @@
 ]
 }
 ],
-"videos": [],
+"videos": [
+{
+"no": 26,
+"title": "福岡市は合併でどう大きくなったか",
+"file": "videos/no26.mp4",
+"poster": "videos/no26.jpg",
+"sec": 99,
+"asof": "2027年1月",
+"chapters": [
+[
+"問い",
+0
+],
+[
+"はじまり",
+14.0
+],
+[
+"まわりの町や村と",
+32.6
+],
+[
+"東へ、西へ",
+51.1
+],
+[
+"いちばん大きな編入",
+69.5
+]
+],
+"points": [
+"1889年の福岡市は5.09km²。今の343km²の、およそ67分の1だった",
+"まわりの町や村を少しずつ編入し、1930年の国勢調査で人口が九州最多になった",
+"1975年に早良町（約77km²）を編入し、今の市の形に近づいた"
+],
+"src": [
+[
+"福岡市 市域の変遷",
+"https://www.city.fukuoka.lg.jp/shisei/profile/05.html"
+],
+[
+"福岡市博物館 市制施行130周年記念",
+"https://museum.city.fukuoka.jp/sp/exhibition/532/"
+],
+[
+"2025年国勢調査 福岡市の確定人口など（集計結果の概要）",
+"https://www.city.fukuoka.lg.jp/soki/tokeichosa/shisei/toukei/kokusei/R7kokusei/documents/R7kokuseicyousajinkoutoukihonshuukeikekkagaiyou.pdf"
+]
+],
+"credits": [
+[
+"区や市の形：国土地理院ベクトルタイル提供実験を加工",
+"https://maps.gsi.go.jp/development/ichiran.html"
+]
+]
+},
+{
+"no": 54,
+"title": "福岡市の人口はなぜ増えているのか",
+"file": "videos/no54.mp4",
+"poster": "videos/no54.jpg",
+"sec": 91,
+"asof": "2027年1月",
+"chapters": [
+[
+"問い",
+0
+],
+[
+"人口が変わるしくみ",
+16.5
+],
+[
+"どこから？",
+39.3
+],
+[
+"どんな人？",
+55.5
+],
+[
+"これから",
+77.1
+]
+],
+"points": [
+"2025年国勢調査で約166万3千人。5年間の増加率3.13%は政令指定都市で1位",
+"亡くなる人のほうが多く、増えているのは移ってくる人が多いため",
+"入ってくるのは10代後半から20代前半が中心。5年間の増加のうち約1万9千人は外国人"
+],
+"src": [
+[
+"2025年国勢調査 福岡市の確定人口など（集計結果の概要）",
+"https://www.city.fukuoka.lg.jp/soki/tokeichosa/shisei/toukei/kokusei/R7kokusei/documents/R7kokuseicyousajinkoutoukihonshuukeikekkagaiyou.pdf"
+],
+[
+"福岡市 人口ビジョン その後の推移（2026年3月）",
+"https://www.city.fukuoka.lg.jp/soki/kikaku/shisei/jinkobijyon-sogosenryaku/documents/R8.3_jinkou_vision.pdf"
+],
+[
+"福岡市 人口ビジョン・総合戦略",
+"https://www.city.fukuoka.lg.jp/soki/kikaku/shisei/jinkobijyon-sogosenryaku/jinkouvision-sougousenryaku.html"
+]
+],
+"credits": [
+[
+"区や市の形：国土地理院ベクトルタイル提供実験を加工",
+"https://maps.gsi.go.jp/development/ichiran.html"
+]
+]
+},
+{
+"no": 55,
+"title": "福岡市の人口はいつ減り始めるのか",
+"file": "videos/no55.mp4",
+"poster": "videos/no55.jpg",
+"sec": 94,
+"asof": "2027年1月",
+"chapters": [
+[
+"問い",
+0
+],
+[
+"頂点は、いつ？",
+11.0
+],
+[
+"もう始まっている変化",
+29.2
+],
+[
+"年齢の割合",
+46.5
+],
+[
+"推計と実際",
+60.6
+]
+],
+"points": [
+"市の2024年の推計では、2040年ごろ約170万人で頂点を迎える",
+"2021年から亡くなる人のほうが多く、移ってくる人の多さが増加を支えている",
+"前の推計は実際の人口に追い越された。頂点の時期は見直される可能性がある"
+],
+"src": [
+[
+"福岡市の将来人口推計（2024年）",
+"https://www.city.fukuoka.lg.jp/soki/kikaku/shisei/fukuokashikihonkosokihonkeikaku/jinkousuikeiH23/documents/shouraijinkousuikei.pdf"
+],
+[
+"福岡市 人口ビジョン その後の推移（2026年3月）",
+"https://www.city.fukuoka.lg.jp/soki/kikaku/shisei/jinkobijyon-sogosenryaku/documents/R8.3_jinkou_vision.pdf"
+],
+[
+"2025年国勢調査 福岡市の確定人口など（集計結果の概要）",
+"https://www.city.fukuoka.lg.jp/soki/tokeichosa/shisei/toukei/kokusei/R7kokusei/documents/R7kokuseicyousajinkoutoukihonshuukeikekkagaiyou.pdf"
+]
+],
+"credits": []
+},
+{
+"no": 59,
+"title": "福岡市の地価はどれだけ上がったか",
+"file": "videos/no59.mp4",
+"poster": "videos/no59.jpg",
+"sec": 97,
+"asof": "2027年1月",
+"chapters": [
+[
+"問い",
+0
+],
+[
+"値段の調べ方",
+11.1
+],
+[
+"約50年の動き",
+34.7
+],
+[
+"再び上がる",
+56.5
+],
+[
+"場所による差",
+80.0
+]
+],
+"points": [
+"2026年の住宅地の平均は1m²あたり25万8100円。前の年より平均7.0%上がった",
+"1992年の21万600円から2012年に11万2600円まで下がり、2024年に1992年を超えた",
+"上昇率は9.6%、9.0%、7.0%と、少しゆるやかになっている"
+],
+"src": [
+[
+"福岡市 令和8年地価公示",
+"https://www.city.fukuoka.lg.jp/zaisei/zaisan/machi/chikakouji_r8.html"
+],
+[
+"同 平均価格などの推移（PDF）",
+"https://www.city.fukuoka.lg.jp/zaisei/zaisan/machi/documents/05_henndouritugurahu_r8kouji.pdf"
+],
+[
+"同 用途別の変動率（PDF）",
+"https://www.city.fukuoka.lg.jp/zaisei/zaisan/machi/documents/06_taizennennhenndouritu_r8kouji.pdf"
+],
+[
+"同 価格の高い地点（PDF）",
+"https://www.city.fukuoka.lg.jp/zaisei/zaisan/machi/documents/04_kakakujoui_r8kouji.pdf"
+]
+],
+"credits": [
+[
+"区や市の形：国土地理院ベクトルタイル提供実験を加工",
+"https://maps.gsi.go.jp/development/ichiran.html"
+]
+]
+},
+{
+"no": 60,
+"title": "地価の上昇は中心から外へ広がっているか",
+"file": "videos/no60.mp4",
+"poster": "videos/no60.jpg",
+"sec": 92,
+"asof": "2027年1月",
+"chapters": [
+[
+"問い",
+0
+],
+[
+"2007年",
+9.4
+],
+[
+"2020年",
+27.5
+],
+[
+"2026年",
+41.1
+],
+[
+"中心は？",
+65.9
+]
+],
+"points": [
+"2007年は中央区だけが9.7%と大きく上がり、4つの区は下がっていた",
+"2026年は7区すべてが5.9〜7.9%の上昇で、最も高いのは西区",
+"ただし上昇率1位は中央区の大濠。値段そのものの差も大きい"
+],
+"src": [
+[
+"福岡市 令和8年地価公示",
+"https://www.city.fukuoka.lg.jp/zaisei/zaisan/machi/chikakouji_r8.html"
+],
+[
+"同 区別の変動率（PDF）",
+"https://www.city.fukuoka.lg.jp/zaisei/zaisan/machi/documents/07_kugotohendouritu_r8kouji.pdf"
+],
+[
+"同 変動率の高い地点（PDF）",
+"https://www.city.fukuoka.lg.jp/zaisei/zaisan/machi/documents/03_hendouritujoui_r8kouji.pdf"
+]
+],
+"credits": [
+[
+"区や市の形：国土地理院ベクトルタイル提供実験を加工",
+"https://maps.gsi.go.jp/development/ichiran.html"
+]
+]
+},
+{
+"no": 61,
+"title": "なぜ福岡市は賃貸マンションの街なのか",
+"file": "videos/no61.mp4",
+"poster": "videos/no61.jpg",
+"sec": 91,
+"asof": "2027年1月",
+"chapters": [
+[
+"問い",
+0
+],
+[
+"数字で見る",
+10.7
+],
+[
+"増え方",
+31.9
+],
+[
+"住む人を見る",
+43.1
+],
+[
+"まとめ",
+75.1
+]
+],
+"points": [
+"住宅の79.0%が共同住宅、49.3%が民間の賃貸。どちらも政令指定都市で最も高い（2023年）",
+"1人で暮らす世帯が54.5%で、15〜29歳の割合も政令指定都市で1位",
+"進学や就職で移り住む人の多さが、賃貸の多さにつながっていると考えられる"
+],
+"src": [
+[
+"福岡市住生活基本計画 第2章（2026年改定）",
+"https://www.city.fukuoka.lg.jp/jutaku-toshi/jigyochosei/shisei/documents/juseikatsukeikaku_2shou_R8.pdf"
+],
+[
+"福岡市 住生活基本計画のページ",
+"https://www.city.fukuoka.lg.jp/jutaku-toshi/jigyochosei/life/soudan/juseikatsukihonkeikaku.html"
+],
+[
+"2025年国勢調査 福岡市の確定人口など（集計結果の概要）",
+"https://www.city.fukuoka.lg.jp/soki/tokeichosa/shisei/toukei/kokusei/R7kokusei/documents/R7kokuseicyousajinkoutoukihonshuukeikekkagaiyou.pdf"
+]
+],
+"credits": []
+}
+],
 "other": {
 "name": "福岡まなび",
 "url": "https://claude.ai/artifact/1U45N83TpXgyz4swexUNxd",

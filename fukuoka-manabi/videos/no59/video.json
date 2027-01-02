@@ -1,0 +1,59 @@
+{
+ "no": 59,
+ "title": "福岡市の地価はどれだけ上がったか",
+ "file": "videos/no59.mp4",
+ "poster": "videos/no59.jpg",
+ "sec": 97,
+ "asof": "2027年1月",
+ "chapters": [
+  [
+   "問い",
+   0
+  ],
+  [
+   "値段の調べ方",
+   11.1
+  ],
+  [
+   "約50年の動き",
+   34.7
+  ],
+  [
+   "再び上がる",
+   56.5
+  ],
+  [
+   "場所による差",
+   80.0
+  ]
+ ],
+ "points": [
+  "2026年の住宅地の平均は1m²あたり25万8100円。前の年より平均7.0%上がった",
+  "1992年の21万600円から2012年に11万2600円まで下がり、2024年に1992年を超えた",
+  "上昇率は9.6%、9.0%、7.0%と、少しゆるやかになっている"
+ ],
+ "src": [
+  [
+   "福岡市 令和8年地価公示",
+   "https://www.city.fukuoka.lg.jp/zaisei/zaisan/machi/chikakouji_r8.html"
+  ],
+  [
+   "同 平均価格などの推移（PDF）",
+   "https://www.city.fukuoka.lg.jp/zaisei/zaisan/machi/documents/05_henndouritugurahu_r8kouji.pdf"
+  ],
+  [
+   "同 用途別の変動率（PDF）",
+   "https://www.city.fukuoka.lg.jp/zaisei/zaisan/machi/documents/06_taizennennhenndouritu_r8kouji.pdf"
+  ],
+  [
+   "同 価格の高い地点（PDF）",
+   "https://www.city.fukuoka.lg.jp/zaisei/zaisan/machi/documents/04_kakakujoui_r8kouji.pdf"
+  ]
+ ],
+ "credits": [
+  [
+   "区や市の形：国土地理院ベクトルタイル提供実験を加工",
+   "https://maps.gsi.go.jp/development/ichiran.html"
+  ]
+ ]
+}

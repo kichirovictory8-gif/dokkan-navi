@@ -1,0 +1,55 @@
+{
+ "no": 54,
+ "title": "福岡市の人口はなぜ増えているのか",
+ "file": "videos/no54.mp4",
+ "poster": "videos/no54.jpg",
+ "sec": 91,
+ "asof": "2027年1月",
+ "chapters": [
+  [
+   "問い",
+   0
+  ],
+  [
+   "人口が変わるしくみ",
+   16.5
+  ],
+  [
+   "どこから？",
+   39.3
+  ],
+  [
+   "どんな人？",
+   55.5
+  ],
+  [
+   "これから",
+   77.1
+  ]
+ ],
+ "points": [
+  "2025年国勢調査で約166万3千人。5年間の増加率3.13%は政令指定都市で1位",
+  "亡くなる人のほうが多く、増えているのは移ってくる人が多いため",
+  "入ってくるのは10代後半から20代前半が中心。5年間の増加のうち約1万9千人は外国人"
+ ],
+ "src": [
+  [
+   "2025年国勢調査 福岡市の確定人口など（集計結果の概要）",
+   "https://www.city.fukuoka.lg.jp/soki/tokeichosa/shisei/toukei/kokusei/R7kokusei/documents/R7kokuseicyousajinkoutoukihonshuukeikekkagaiyou.pdf"
+  ],
+  [
+   "福岡市 人口ビジョン その後の推移（2026年3月）",
+   "https://www.city.fukuoka.lg.jp/soki/kikaku/shisei/jinkobijyon-sogosenryaku/documents/R8.3_jinkou_vision.pdf"
+  ],
+  [
+   "福岡市 人口ビジョン・総合戦略",
+   "https://www.city.fukuoka.lg.jp/soki/kikaku/shisei/jinkobijyon-sogosenryaku/jinkouvision-sougousenryaku.html"
+  ]
+ ],
+ "credits": [
+  [
+   "区や市の形：国土地理院ベクトルタイル提供実験を加工",
+   "https://maps.gsi.go.jp/development/ichiran.html"
+  ]
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "no": 55,
+ "title": "福岡市の人口はいつ減り始めるのか",
+ "file": "videos/no55.mp4",
+ "poster": "videos/no55.jpg",
+ "sec": 94,
+ "asof": "2027年1月",
+ "chapters": [
+  [
+   "問い",
+   0
+  ],
+  [
+   "頂点は、いつ？",
+   11.0
+  ],
+  [
+   "もう始まっている変化",
+   29.2
+  ],
+  [
+   "年齢の割合",
+   46.5
+  ],
+  [
+   "推計と実際",
+   60.6
+  ]
+ ],
+ "points": [
+  "市の2024年の推計では、2040年ごろ約170万人で頂点を迎える",
+  "2021年から亡くなる人のほうが多く、移ってくる人の多さが増加を支えている",
+  "前の推計は実際の人口に追い越された。頂点の時期は見直される可能性がある"
+ ],
+ "src": [
+  [
+   "福岡市の将来人口推計（2024年）",
+   "https://www.city.fukuoka.lg.jp/soki/kikaku/shisei/fukuokashikihonkosokihonkeikaku/jinkousuikeiH23/documents/shouraijinkousuikei.pdf"
+  ],
+  [
+   "福岡市 人口ビジョン その後の推移（2026年3月）",
+   "https://www.city.fukuoka.lg.jp/soki/kikaku/shisei/jinkobijyon-sogosenryaku/documents/R8.3_jinkou_vision.pdf"
+  ],
+  [
+   "2025年国勢調査 福岡市の確定人口など（集計結果の概要）",
+   "https://www.city.fukuoka.lg.jp/soki/tokeichosa/shisei/toukei/kokusei/R7kokusei/documents/R7kokuseicyousajinkoutoukihonshuukeikekkagaiyou.pdf"
+  ]
+ ],
+ "credits": []
+}

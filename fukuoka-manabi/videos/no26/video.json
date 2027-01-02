@@ -1,0 +1,55 @@
+{
+ "no": 26,
+ "title": "福岡市は合併でどう大きくなったか",
+ "file": "videos/no26.mp4",
+ "poster": "videos/no26.jpg",
+ "sec": 99,
+ "asof": "2027年1月",
+ "chapters": [
+  [
+   "問い",
+   0
+  ],
+  [
+   "はじまり",
+   14.0
+  ],
+  [
+   "まわりの町や村と",
+   32.6
+  ],
+  [
+   "東へ、西へ",
+   51.1
+  ],
+  [
+   "いちばん大きな編入",
+   69.5
+  ]
+ ],
+ "points": [
+  "1889年の福岡市は5.09km²。今の343km²の、およそ67分の1だった",
+  "まわりの町や村を少しずつ編入し、1930年の国勢調査で人口が九州最多になった",
+  "1975年に早良町（約77km²）を編入し、今の市の形に近づいた"
+ ],
+ "src": [
+  [
+   "福岡市 市域の変遷",
+   "https://www.city.fukuoka.lg.jp/shisei/profile/05.html"
+  ],
+  [
+   "福岡市博物館 市制施行130周年記念",
+   "https://museum.city.fukuoka.jp/sp/exhibition/532/"
+  ],
+  [
+   "2025年国勢調査 福岡市の確定人口など（集計結果の概要）",
+   "https://www.city.fukuoka.lg.jp/soki/tokeichosa/shisei/toukei/kokusei/R7kokusei/documents/R7kokuseicyousajinkoutoukihonshuukeikekkagaiyou.pdf"
+  ]
+ ],
+ "credits": [
+  [
+   "区や市の形：国土地理院ベクトルタイル提供実験を加工",
+   "https://maps.gsi.go.jp/development/ichiran.html"
+  ]
+ ]
+}
