@@ -2,7 +2,7 @@
 import {execFileSync} from 'node:child_process';import fs from 'node:fs';import path from 'node:path';
 import {bundle} from '@remotion/bundler';import {openBrowser, renderStill, selectComposition} from '@remotion/renderer';
 const [out, ...jobs] = process.argv.slice(2);const exe = process.env.CHROME;
-const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts')});
+const serveUrl = await bundle({entryPoint: path.resolve(process.env.ENTRY ?? 'src/index.ts')});
 const q = [];
 for (const j of jobs) { const [id, ts] = j.split('='); const d = path.join(out, id); fs.rmSync(d, {recursive: true, force: true}); fs.mkdirSync(d, {recursive: true});
   const composition = await selectComposition({serveUrl, id, browserExecutable: exe}); ts.split(',').forEach((s) => q.push({composition, f: Math.round(+s * 30), d})); }

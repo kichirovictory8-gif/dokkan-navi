@@ -9,6 +9,7 @@ MODEL,STYLE,SPEED,LEAD='15.vvm',13,0.93,0.5   # 青山龍星(ノーマル)
 GMIN,GMAX,GOAL=1.3,2.0,86.5   # 文の間の倍率(最小・最大)と、話し終わりの目標(秒)
 A,J,T=R/f'public/{NO}/audio',R.parent/f'videos/{NO}/narration.json',R/f'src/{NO}/timing.json'
 if NO=='no44': P=R.parent.parent/'fukuoka-airport-video';A,J,T,GMIN,GMAX,GOAL=P/'public/audio',P/'narration.json',P/'src/timing.json',1,3,95   # 空港だけ別フォルダ・全長102秒で固定
+if NO[0]=='v': GMIN=GMAX=1   # 縦型(短い動画)は間を広げない
 A.mkdir(parents=True,exist_ok=True)
 ort=Onnxruntime.load_once(filename=glob.glob(str(V/'**/libvoicevox_onnxruntime.so*'),recursive=True)[0])
 ud=UserDict()

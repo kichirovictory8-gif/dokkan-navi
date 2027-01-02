@@ -24,3 +24,8 @@
 - 読み方は `studio/scripts/yomi.py` が決める。地名などのアクセントは WORDS、数字や言い回しは FIX、読み違える字は TEXT に足す。`narration.json` には `text` と `gap` だけを書く。
 - 話し終わりが86.5秒より早い動画は、文の間を自動で広げる（全体を90秒以上にするため）。
 - アプリは1つにつき合計256MiBまで。動画は `bash app/pack.sh` で軽くしてから入れる。
+
+## 縦型(インスタのリール・YouTubeショート用)
+- 番号は `v34` のように v を付ける。画面の共通部品は `studio/src/vertical.tsx`、入口は `studio/src/vertical-entry.tsx`。
+- 下400pxと右下130pxは、アプリのボタンに隠れるので文字を置かない。長さは60秒まで。
+- 書き出し：`bash scripts/render.sh v34`。静止画：`ENTRY=src/vertical-entry.tsx node scripts/stills.mjs ...`
