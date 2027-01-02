@@ -1,0 +1,59 @@
+{
+ "no": 6,
+ "title": "287日と295日、2度の大渇水で何が起きたか",
+ "file": "videos/no6.mp4",
+ "poster": "videos/no6.jpg",
+ "sec": 97,
+ "asof": "2027年1月",
+ "chapters": [
+  [
+   "問い",
+   0
+  ],
+  [
+   "1978年の渇水",
+   16.2
+  ],
+  [
+   "備えを進める",
+   43.5
+  ],
+  [
+   "1994年の渇水",
+   53.6
+  ],
+  [
+   "まとめ",
+   74.8
+  ]
+ ],
+ "points": [
+  "1978年は給水制限287日、長い日は19時間の断水",
+  "筑後川からの導水と、水圧を24時間見守るしくみを整えた",
+  "1994年は雨がさらに少なかったが、給水車の出動は0台だった"
+ ],
+ "src": [
+  [
+   "福岡市水道局「渇水の記録」",
+   "https://www.city.fukuoka.lg.jp/mizu/somu/0053.html"
+  ],
+  [
+   "福岡市「水道のあゆみ」（PDF）",
+   "https://www.city.fukuoka.lg.jp/mizu/somu/shisei/documents/6ayumi2-1.pdf"
+  ],
+  [
+   "福岡地区水道企業団「渇水の記録」",
+   "https://www.f-suiki.or.jp/waterquality-info/kassui-record/"
+  ],
+  [
+   "福岡市水道局「市民の節水意識」",
+   "https://www.city.fukuoka.lg.jp/mizu/somu/0050.html"
+  ]
+ ],
+ "credits": [
+  [
+   "空中写真：国土地理院 地理院タイル（加工）",
+   "https://maps.gsi.go.jp/development/ichiran.html"
+  ]
+ ]
+}

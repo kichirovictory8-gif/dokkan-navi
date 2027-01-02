@@ -1,0 +1,63 @@
+{
+ "no": 5,
+ "title": "なぜ福岡市は水不足の街だったのか",
+ "file": "videos/no5.mp4",
+ "poster": "videos/no5.jpg",
+ "sec": 91,
+ "asof": "2027年1月",
+ "chapters": [
+  [
+   "問い",
+   0
+  ],
+  [
+   "理由① 川",
+   12.3
+  ],
+  [
+   "理由② 街の成長",
+   31.3
+  ],
+  [
+   "2度の大渇水",
+   53.1
+  ],
+  [
+   "まとめ",
+   78.1
+  ]
+ ],
+ "points": [
+  "福岡市には一級河川がなく、市内の川は短くて急",
+  "水道ができた1923年に、人口はもう計画の12万人を超えていた",
+  "筑後川の水と海水を加え、1人あたりの使用量は大都市で最少になった"
+ ],
+ "src": [
+  [
+   "福岡市水道局「水資源開発」",
+   "https://www.city.fukuoka.lg.jp/mizu/keikaku/machi/0060_2.html"
+  ],
+  [
+   "福岡市水道長期ビジョン2028（PDF）",
+   "https://www.city.fukuoka.lg.jp/mizu/k-kikaku/machi/documents/vision2028all.pdf"
+  ],
+  [
+   "福岡市博物館 企画展示 No.589",
+   "https://museum.city.fukuoka.jp/archives/leaflet/589/index02.html"
+  ],
+  [
+   "福岡市水道局「渇水の記録」",
+   "https://www.city.fukuoka.lg.jp/mizu/somu/0053.html"
+  ],
+  [
+   "福岡地区水道企業団「共同施設・関連施設の概要」",
+   "https://www.f-suiki.or.jp/facility/joint-relation/"
+  ]
+ ],
+ "credits": [
+  [
+   "空中写真：国土地理院 地理院タイル（加工）",
+   "https://maps.gsi.go.jp/development/ichiran.html"
+  ]
+ ]
+}

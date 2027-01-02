@@ -1,0 +1,59 @@
+{
+ "no": 85,
+ "title": "2005年の西方沖地震で何が起きたか",
+ "file": "videos/no85.mp4",
+ "poster": "videos/no85.jpg",
+ "sec": 91,
+ "asof": "2027年1月",
+ "chapters": [
+  [
+   "問い",
+   0
+  ],
+  [
+   "地震の大きさ",
+   14.2
+  ],
+  [
+   "玄界島の被害",
+   35.9
+  ],
+  [
+   "街の中心の被害",
+   54.6
+  ],
+  [
+   "まとめ",
+   71.9
+  ]
+ ],
+ "points": [
+  "玄界灘を震源とするM7.0の地震で、東区・中央区などが震度6弱",
+  "玄界島は225棟の約8割が全半壊し、全島避難のくらしが約3年続いた",
+  "地震のあと、街の中心の高い建物をより強くする決まりができた"
+ ],
+ "src": [
+  [
+   "福岡市「西方沖地震20年 地震の概要」",
+   "https://www.city.fukuoka.lg.jp/bousai/seihouoki20/zishingaiyou.html"
+  ],
+  [
+   "福岡市「西方沖地震20年 写真で見る地震」",
+   "https://www.city.fukuoka.lg.jp/bousai/seihouoki20/photoarchive.html"
+  ],
+  [
+   "福岡市「玄界島震災復興記録誌」",
+   "https://www.city.fukuoka.lg.jp/jutaku-toshi/chiikikeikaku/bousai/genkai.html"
+  ],
+  [
+   "福岡市「警固断層に着目した建築物の耐震対策」（PDF）",
+   "https://www.city.fukuoka.lg.jp/jutaku-toshi/bid_safe/life/documents/kego-danso-taisaku.pdf"
+  ]
+ ],
+ "credits": [
+  [
+   "空中写真：国土地理院 地理院タイル（加工）",
+   "https://maps.gsi.go.jp/development/ichiran.html"
+  ]
+ ]
+}

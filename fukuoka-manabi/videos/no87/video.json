@@ -1,0 +1,55 @@
+{
+ "no": 87,
+ "title": "自分の街はどれくらい揺れるのか",
+ "file": "videos/no87.mp4",
+ "poster": "videos/no87.jpg",
+ "sec": 91,
+ "asof": "2027年1月",
+ "chapters": [
+  [
+   "問い",
+   0
+  ],
+  [
+   "予想の地図",
+   8.7
+  ],
+  [
+   "揺れが変わる理由",
+   28.6
+  ],
+  [
+   "建物の強さ",
+   46.5
+  ],
+  [
+   "まとめ",
+   69.0
+  ]
+ ],
+ "points": [
+  "警固断層帯南東部の地震では、中心部などで震度6強、市街地の広い範囲で6弱の予想",
+  "揺れの違いは、断層からの近さと地面のかたさで生まれる",
+  "地図の色・建てられた年・耐震診断の3つを確認する"
+ ],
+ "src": [
+  [
+   "福岡市「揺れやすさマップ」解説（PDF）",
+   "https://www.city.fukuoka.lg.jp/jutaku-toshi/bid_safe/life/documents/00_yutreyasusamap.pdf"
+  ],
+  [
+   "福岡市「揺れやすさマップ」全市図（PDF）",
+   "https://www.city.fukuoka.lg.jp/jutaku-toshi/bid_safe/life/documents/zenshiyuremap.pdf"
+  ],
+  [
+   "福岡市「警固断層に着目した建築物の耐震対策」（PDF）",
+   "https://www.city.fukuoka.lg.jp/jutaku-toshi/bid_safe/life/documents/kego-danso-taisaku.pdf"
+  ]
+ ],
+ "credits": [
+  [
+   "空中写真：国土地理院 地理院タイル（加工）",
+   "https://maps.gsi.go.jp/development/ichiran.html"
+  ]
+ ]
+}

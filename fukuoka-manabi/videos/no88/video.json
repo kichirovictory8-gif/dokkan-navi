@@ -1,0 +1,59 @@
+{
+ "no": 88,
+ "title": "博多駅の地下街はなぜ2度も浸水したのか",
+ "file": "videos/no88.mp4",
+ "poster": "videos/no88.jpg",
+ "sec": 95,
+ "asof": "2027年1月",
+ "chapters": [
+  [
+   "問い",
+   0
+  ],
+  [
+   "1度目 1999年",
+   16.3
+  ],
+  [
+   "2度目 2003年",
+   27.1
+  ],
+  [
+   "三度目を防ぐ",
+   50.6
+  ],
+  [
+   "まとめ",
+   81.5
+  ]
+ ],
+ "points": [
+  "1999年は、街に1時間79.5ミリの雨が降った",
+  "2003年は、上流の太宰府市の大雨で御笠川があふれた",
+  "流すだけでなく、ためる施設をつくり、2009年は大きな被害を防いだ"
+ ],
+ "src": [
+  [
+   "福岡市「レインボープラン博多」パンフレット（2015年4月・PDF）",
+   "https://www.city.fukuoka.lg.jp/doro-gesuido/keikaku/hp/documents/h2704_hakata_pamphlet.pdf"
+  ],
+  [
+   "福岡市「雨水整備レインボープラン博多」",
+   "https://www.city.fukuoka.lg.jp/doro-gesuido/keikaku/hp/usuiseibirainbowplanhakata_1.html"
+  ],
+  [
+   "福岡市「山王雨水調整池」",
+   "https://www.city.fukuoka.lg.jp/doro-gesuido/keikaku/hp/usuiseibirainbowplanhakata_5.html"
+  ],
+  [
+   "国土交通省「水害対策を考える 3-3-7」",
+   "https://www.mlit.go.jp/river/pamphlet_jirei/bousai/saigai/kiroku/suigai/suigai_3-3-7.html"
+  ]
+ ],
+ "credits": [
+  [
+   "空中写真：国土地理院 地理院タイル（加工）",
+   "https://maps.gsi.go.jp/development/ichiran.html"
+  ]
+ ]
+}

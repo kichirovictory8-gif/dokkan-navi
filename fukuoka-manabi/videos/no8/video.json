@@ -1,0 +1,67 @@
+{
+ "no": 8,
+ "title": "なぜ海水を飲み水に変えるのか",
+ "file": "videos/no8.mp4",
+ "poster": "videos/no8.jpg",
+ "sec": 91,
+ "asof": "2027年1月",
+ "chapters": [
+  [
+   "問い",
+   0
+  ],
+  [
+   "水をどこから取るか",
+   11.0
+  ],
+  [
+   "海水を真水にする",
+   32.6
+  ],
+  [
+   "残った海水も使う",
+   62.0
+  ],
+  [
+   "まとめ",
+   78.4
+  ]
+ ],
+ "points": [
+  "大きな川やダムの適地が少なく、筑後川だけに頼れなかった",
+  "砂の下の管で海水を取り、膜に強く押しつけて真水にする",
+  "濃い海水は薄めて海へ。2025年からは発電にも使う"
+ ],
+ "src": [
+  [
+   "福岡地区水道企業団「海水淡水化センター 目的」",
+   "https://www.f-suiki.or.jp/facility/kaitan-center/tansui-purpose/"
+  ],
+  [
+   "福岡地区水道企業団「海水淡水化センター 仕組み」",
+   "https://www.f-suiki.or.jp/facility/kaitan-center/tansui-shikumi/"
+  ],
+  [
+   "福岡地区水道企業団「海水淡水化センター Q&A」",
+   "https://www.f-suiki.or.jp/facility/kaitan-center/kaitan-qa/"
+  ],
+  [
+   "福岡地区水道企業団「海水淡水化センター 施設紹介」",
+   "https://www.f-suiki.or.jp/facility/kaitan-center/kaitan-facility/"
+  ],
+  [
+   "福岡地区水道企業団「海水淡水化センター 経緯」",
+   "https://www.f-suiki.or.jp/facility/kaitan-center/tansui-keii/"
+  ],
+  [
+   "福岡市 報道資料「日本初 浸透圧発電施設」（2025年8月・PDF）",
+   "https://www.city.fukuoka.lg.jp/shisei/kouhou-hodo/hodo-happyo/2025/documents/nihonhatsushintouatsuhatsudenshisetsuuntenkaishinooshirase.pdf"
+  ]
+ ],
+ "credits": [
+  [
+   "空中写真：国土地理院 地理院タイル（加工）",
+   "https://maps.gsi.go.jp/development/ichiran.html"
+  ]
+ ]
+}

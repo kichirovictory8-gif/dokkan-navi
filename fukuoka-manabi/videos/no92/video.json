@@ -1,0 +1,55 @@
+{
+ "no": 92,
+ "title": "都市機能が止まると市民の暮らしはどうなるか",
+ "file": "videos/no92.mp4",
+ "poster": "videos/no92.jpg",
+ "sec": 92,
+ "asof": "2027年1月",
+ "chapters": [
+  [
+   "問い",
+   0
+  ],
+  [
+   "市の想定",
+   10.8
+  ],
+  [
+   "広がる影響",
+   39.3
+  ],
+  [
+   "止めないための備え",
+   54.6
+  ],
+  [
+   "まとめ",
+   70.2
+  ]
+ ],
+ "points": [
+  "市の想定では、水道1,024か所・下水道569か所が被害、避難者は約2万5千人",
+  "停電や断水の影響は、電話・エレベーター・トイレ・帰宅へと広がる",
+  "家では最低3日分の水と食べ物、簡易トイレなどを備える"
+ ],
+ "src": [
+  [
+   "福岡市地域強靱化計画（PDF）",
+   "https://www.city.fukuoka.lg.jp/shimin/bousai/shisei/documents/fukuokasitiikikyoujinnkakeikaku.pdf"
+  ],
+  [
+   "福岡市「西方沖地震20年 地震に備える」",
+   "https://www.city.fukuoka.lg.jp/bousai/seihouoki20/saigaisonae.html"
+  ],
+  [
+   "福岡市「揺れやすさマップ」解説（PDF）",
+   "https://www.city.fukuoka.lg.jp/jutaku-toshi/bid_safe/life/documents/00_yutreyasusamap.pdf"
+  ]
+ ],
+ "credits": [
+  [
+   "空中写真：国土地理院 地理院タイル（加工）",
+   "https://maps.gsi.go.jp/development/ichiran.html"
+  ]
+ ]
+}

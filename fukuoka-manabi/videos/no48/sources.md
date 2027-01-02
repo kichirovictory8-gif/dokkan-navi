@@ -24,7 +24,7 @@
 |---|---|
 | 国土地理院 地理院タイル（加工） https://maps.gsi.go.jp/development/ichiran.html | 出典・作者・ライセンス・加工の明記 |
 | 国土地理院 ベクトルタイル「鉄道中心線」（加工） https://maps.gsi.go.jp/development/ichiran.html | 出典・作者・ライセンス・加工の明記 |
-| ナレーション VOICEVOX:青山龍星 | クレジット表記で商用・非商用可（音声モデル同梱の利用規約） |
+| ナレーション VOICEVOX:青山龍星 | 個人はクレジット表記で商用・非商用可。企業が関わる場合は「ななはぴ」へ事前確認が必要（音声モデル同梱の利用規約） |
 | フォント Noto Sans JP（SIL OFL 1.1）、BGM（`scripts/bgm.py`で自作）、図解（自作） | — |
 
 CC BY-SA（同じ条件での公開を求める）素材は使っていません。

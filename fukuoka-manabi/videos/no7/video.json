@@ -1,0 +1,63 @@
+{
+ "no": 7,
+ "title": "今の水道水はどこから来るのか",
+ "file": "videos/no7.mp4",
+ "poster": "videos/no7.jpg",
+ "sec": 91,
+ "asof": "2027年1月",
+ "chapters": [
+  [
+   "問い",
+   0
+  ],
+  [
+   "ダムと川",
+   18.8
+  ],
+  [
+   "遠くから来る水",
+   36.1
+  ],
+  [
+   "街の中へ",
+   65.2
+  ],
+  [
+   "まとめ",
+   76.9
+  ]
+ ],
+ "points": [
+  "水源はダム・近くの川・福岡地区水道企業団の3つで、だいたい3分の1ずつ",
+  "筑後川の水は久留米市でくみ上げ、約25kmを運ぶ",
+  "市内の水道管は約4千km。水の流れを24時間見守る"
+ ],
+ "src": [
+  [
+   "福岡市水道長期ビジョン2028（PDF）",
+   "https://www.city.fukuoka.lg.jp/mizu/k-kikaku/machi/documents/vision2028all.pdf"
+  ],
+  [
+   "福岡市 水道の統計年報 令和3年度（PDF）",
+   "https://www.city.fukuoka.lg.jp/mizu/eigyo/machi/documents/2022sannnenndo.pdf"
+  ],
+  [
+   "福岡地区水道企業団「企業団の事業」",
+   "https://www.f-suiki.or.jp/overview/water-business/"
+  ],
+  [
+   "福岡地区水道企業団「共同施設・関連施設の概要」",
+   "https://www.f-suiki.or.jp/facility/joint-relation/"
+  ],
+  [
+   "福岡地区水道企業団「海水淡水化センター 施設紹介」",
+   "https://www.f-suiki.or.jp/facility/kaitan-center/kaitan-facility/"
+  ]
+ ],
+ "credits": [
+  [
+   "空中写真：国土地理院 地理院タイル（加工）",
+   "https://maps.gsi.go.jp/development/ichiran.html"
+  ]
+ ]
+}
