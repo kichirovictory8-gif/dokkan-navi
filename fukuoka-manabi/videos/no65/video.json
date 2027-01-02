@@ -1,0 +1,70 @@
+{
+ "no": 65,
+ "title": "福岡市と北九州市の人口はなぜ逆転したのか",
+ "file": "videos/no65.mp4",
+ "poster": "videos/no65.jpg",
+ "sec": 102,
+ "asof": "2027年1月",
+ "chapters": [
+  [
+   "問い",
+   0
+  ],
+  [
+   "いつ逆転したか",
+   13.6
+  ],
+  [
+   "北九州市の歩み",
+   37.3
+  ],
+  [
+   "福岡市の歩み",
+   62.0
+  ],
+  [
+   "まとめ",
+   86.4
+  ]
+ ],
+ "points": [
+  "1960年は北九州市の地域が約98万6千人、福岡市が約68万2千人。1980年の国勢調査で逆転した",
+  "北九州市は鉄鋼や化学の工業で発展したが、1965年からは出る人が入る人を上回った",
+  "福岡市は1966年の計画で、九州の中枢となる都市を目指す方向へ。産業の違いと人の動きが、背景の1つと考えられる"
+ ],
+ "src": [
+  [
+   "令和2年国勢調査 福岡市の集計結果概要（人口の推移）",
+   "https://www.city.fukuoka.lg.jp/soki/tokeichosa/shisei/toukei/kokusei/R2kokuchou_kouhyou/documents/r2_fukuokacity_gaiyou.pdf"
+  ],
+  [
+   "北九州市 国勢調査の人口の推移",
+   "https://www.city.kitakyushu.lg.jp/files/001001066.pdf"
+  ],
+  [
+   "北九州市 推計人口（2025年10月の国勢調査の値をふくむ）",
+   "https://www.city.kitakyushu.lg.jp/contents/924_01118.html"
+  ],
+  [
+   "2025年国勢調査 福岡市の確定人口など（集計結果の概要）",
+   "https://www.city.fukuoka.lg.jp/soki/tokeichosa/shisei/toukei/kokusei/R7kokusei/documents/R7kokuseicyousajinkoutoukihonshuukeikekkagaiyou.pdf"
+  ],
+  [
+   "北九州市 産業の隆興と公害の発生",
+   "https://www.city.kitakyushu.lg.jp/contents/924_10811.html"
+  ],
+  [
+   "北九州市 人口の状況",
+   "https://www.city.kitakyushu.lg.jp/files/001043386.pdf"
+  ],
+  [
+   "福岡市博物館 福岡市これまでとこれから",
+   "https://museum.city.fukuoka.jp/exhibition/532/index02.html"
+  ],
+  [
+   "北九州市産業振興未来戦略 関連データ集",
+   "https://www.city.kitakyushu.lg.jp/files/001080739.pdf"
+  ]
+ ],
+ "credits": []
+}

@@ -1253,7 +1253,7 @@
 "q": "福岡市と北九州市の人口はなぜ逆転したのか",
 "ch": "8 経済・仕事",
 "lv": "入口",
-"point": "要点は未確認。産業の違いを統計で比べる",
+"point": "1980年の国勢調査で逆転。産業の違いと人の動きが背景の1つ",
 "src": [
 [
 "e-Stat 政府統計の総合窓口",
@@ -1389,7 +1389,7 @@
 "q": "市の予算1兆円は何に使われるのか",
 "ch": "9 行財政・民主主義",
 "lv": "入口",
-"point": "2025年度の一般会計は1兆1,128億円",
+"point": "2026年度の一般会計は1兆1,318億円。1人あたり約70万円",
 "src": [
 [
 "令和7年度予算のポイント",
@@ -1423,7 +1423,7 @@
 "q": "福岡市の借金は多いのか減っているのか",
 "ch": "9 行財政・民主主義",
 "lv": "入口",
-"point": "2004年度をピークに20年連続で減少（2024年度まで）",
+"point": "2004年度の約2兆5,900億円が頂点。2025年度は約1兆7,100億円",
 "src": [
 [
 "財政のあらまし（令和6年度決算）",
@@ -1780,7 +1780,7 @@
 "q": "屋台はなぜ福岡に残ったのか",
 "ch": "12 文化・食・学び",
 "lv": "入口",
-"point": "条例と公募で存続。2024年は101軒で全国の約9割",
+"point": "条例と公募で存続。2026年は100軒。全国の約9割（2024年の市の広報）",
 "src": [
 [
 "福岡市屋台基本条例",
@@ -2301,6 +2301,276 @@
 [
 "2025年国勢調査 福岡市の確定人口など（集計結果の概要）",
 "https://www.city.fukuoka.lg.jp/soki/tokeichosa/shisei/toukei/kokusei/R7kokusei/documents/R7kokuseicyousajinkoutoukihonshuukeikekkagaiyou.pdf"
+]
+],
+"credits": []
+},
+{
+"no": 64,
+"title": "福岡市は何で稼いでいるのか",
+"file": "videos/no64.mp4",
+"poster": "videos/no64.jpg",
+"sec": 91,
+"asof": "2027年1月",
+"chapters": [
+[
+"問い",
+0
+],
+[
+"大きさを見る",
+13.5
+],
+[
+"中身を見る",
+35.8
+],
+[
+"変化と、街の特徴",
+53.4
+],
+[
+"まとめ",
+76.0
+]
+],
+"points": [
+"2022年度の市内総生産は8兆2,351億円。公表している16の政令指定都市で4番目",
+"90.4%が第3次産業。いちばん大きいのは卸売・小売で約1兆6,500億円",
+"国の出先機関や大きな会社の支店が集まり、昼の人口は夜の108.8%（2020年）"
+],
+"src": [
+[
+"福岡市経済の概況（2026年9月）",
+"https://www.city.fukuoka.lg.jp/keizai/policy_mng/shisei/documents/keizainogaikyouR8.9.pdf"
+],
+[
+"福岡市IR資料（2026年10月）",
+"https://www.city.fukuoka.lg.jp/zaisei/somushikin/shisei/documents/2026_10_ir.pdf"
+]
+],
+"credits": []
+},
+{
+"no": 65,
+"title": "福岡市と北九州市の人口はなぜ逆転したのか",
+"file": "videos/no65.mp4",
+"poster": "videos/no65.jpg",
+"sec": 102,
+"asof": "2027年1月",
+"chapters": [
+[
+"問い",
+0
+],
+[
+"いつ逆転したか",
+13.6
+],
+[
+"北九州市の歩み",
+37.3
+],
+[
+"福岡市の歩み",
+62.0
+],
+[
+"まとめ",
+86.4
+]
+],
+"points": [
+"1960年は北九州市の地域が約98万6千人、福岡市が約68万2千人。1980年の国勢調査で逆転した",
+"北九州市は鉄鋼や化学の工業で発展したが、1965年からは出る人が入る人を上回った",
+"福岡市は1966年の計画で、九州の中枢となる都市を目指す方向へ。産業の違いと人の動きが、背景の1つと考えられる"
+],
+"src": [
+[
+"令和2年国勢調査 福岡市の集計結果概要（人口の推移）",
+"https://www.city.fukuoka.lg.jp/soki/tokeichosa/shisei/toukei/kokusei/R2kokuchou_kouhyou/documents/r2_fukuokacity_gaiyou.pdf"
+],
+[
+"北九州市 国勢調査の人口の推移",
+"https://www.city.kitakyushu.lg.jp/files/001001066.pdf"
+],
+[
+"北九州市 推計人口（2025年10月の国勢調査の値をふくむ）",
+"https://www.city.kitakyushu.lg.jp/contents/924_01118.html"
+],
+[
+"2025年国勢調査 福岡市の確定人口など（集計結果の概要）",
+"https://www.city.fukuoka.lg.jp/soki/tokeichosa/shisei/toukei/kokusei/R7kokusei/documents/R7kokuseicyousajinkoutoukihonshuukeikekkagaiyou.pdf"
+],
+[
+"北九州市 産業の隆興と公害の発生",
+"https://www.city.kitakyushu.lg.jp/contents/924_10811.html"
+],
+[
+"北九州市 人口の状況",
+"https://www.city.kitakyushu.lg.jp/files/001043386.pdf"
+],
+[
+"福岡市博物館 福岡市これまでとこれから",
+"https://museum.city.fukuoka.jp/exhibition/532/index02.html"
+],
+[
+"北九州市産業振興未来戦略 関連データ集",
+"https://www.city.kitakyushu.lg.jp/files/001080739.pdf"
+]
+],
+"credits": []
+},
+{
+"no": 73,
+"title": "市の予算1兆円は何に使われるのか",
+"file": "videos/no73.mp4",
+"poster": "videos/no73.jpg",
+"sec": 91,
+"asof": "2027年1月",
+"chapters": [
+[
+"問い",
+0
+],
+[
+"予算の大きさ",
+11.6
+],
+[
+"1人あたりの使い道",
+34.8
+],
+[
+"10年の変化",
+65.7
+],
+[
+"まとめ",
+77.2
+]
+],
+"points": [
+"2026年度の一般会計の予算は1兆1,318億円。収入の4割近くが市税",
+"市民1人あたりでは約70万円。こども・教育と保健・医療・福祉で半分をこえる",
+"社会保障にかかるお金は、2016年度2,590億円から2026年度3,727億円に増えた"
+],
+"src": [
+[
+"令和8年度 ふくおかしの家計簿（2026年5月）",
+"https://www.city.fukuoka.lg.jp/shisei/kouhou-hodo/hodo-happyo/2026/documents/260501kakeiboR8.pdf"
+]
+],
+"credits": []
+},
+{
+"no": 75,
+"title": "福岡市の借金は多いのか減っているのか",
+"file": "videos/no75.mp4",
+"poster": "videos/no75.jpg",
+"sec": 91,
+"asof": "2027年1月",
+"chapters": [
+[
+"問い",
+0
+],
+[
+"市債とは",
+14.1
+],
+[
+"減っているのか",
+23.5
+],
+[
+"多いのか",
+49.8
+],
+[
+"まとめ",
+71.6
+]
+],
+"points": [
+"市債の残高は2004年度の約2兆5,900億円が頂点。2025年度の決算では約1兆7,100億円",
+"2023年度の1人あたりは約69万円。ほかの政令指定都市の平均は約64万円",
+"平均より少し多いが、20の市の中には福岡市より多い市も7つある"
+],
+"src": [
+[
+"福岡市IR資料（2026年10月）",
+"https://www.city.fukuoka.lg.jp/zaisei/somushikin/shisei/documents/2026_10_ir.pdf"
+],
+[
+"令和8年度 ふくおかしの家計簿（2026年5月）",
+"https://www.city.fukuoka.lg.jp/shisei/kouhou-hodo/hodo-happyo/2026/documents/260501kakeiboR8.pdf"
+],
+[
+"財政のあらまし（令和6年度決算）",
+"https://www.city.fukuoka.lg.jp/shisei/kouhou-hodo/hodo-happyo/2025/documents/zaiseinoaramashinohaihunituite.pdf"
+]
+],
+"credits": []
+},
+{
+"no": 96,
+"title": "屋台はなぜ福岡に残ったのか",
+"file": "videos/no96.mp4",
+"poster": "videos/no96.jpg",
+"sec": 91,
+"asof": "2027年1月",
+"chapters": [
+[
+"問い",
+0
+],
+[
+"屋台の歩み",
+15.5
+],
+[
+"残すための決まり",
+33.6
+],
+[
+"新しい店主を迎える",
+51.3
+],
+[
+"まとめ",
+77.1
+]
+],
+"points": [
+"昭和40年代には400軒以上。その後「原則一代限り」とされ、減っていった",
+"2013年、全国で初めて屋台基本条例をつくり、2016年に新しい店主の公募を始めた",
+"2013年の143軒から2023年に95軒まで減り、2026年は100軒"
+],
+"src": [
+[
+"福岡市政だより 2024年6月15日号",
+"https://www.city.fukuoka.lg.jp/shicho/koho/shisei/shisei/documents/123682/1-3_0615_web.pdf"
+],
+[
+"福岡市政だより 2026年5月15日号",
+"https://www.city.fukuoka.lg.jp/shicho/koho/fsdweb/reiwa8_dayori/0515/0501.html"
+],
+[
+"屋台との共生のあり方研究会 提言書（2012年）",
+"https://www.city.fukuoka.lg.jp/keizai/kankou/shisei/documents/05teigennsho.pdf"
+],
+[
+"福岡市屋台基本条例",
+"http://www.city.fukuoka.lg.jp/d1w_reiki/reiki_honbun/q003RG00001250.html"
+],
+[
+"屋台選定委員会資料 屋台施策の状況（2024年5月）",
+"https://www.city.fukuoka.lg.jp/keizai/kankou/shisei/documents/04sesakuzyoukyou.pdf"
+],
+[
+"屋台選定委員会資料 第6回公募（2026年4月）",
+"https://www.city.fukuoka.lg.jp/keizai/yatai/shisei/documents/260423_siryo2.pdf"
 ]
 ],
 "credits": []
