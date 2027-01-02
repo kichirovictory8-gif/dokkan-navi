@@ -1,0 +1,59 @@
+{
+ "no": 3,
+ "title": "海岸線は明治からどれだけ動いたか",
+ "file": "videos/no3.mp4",
+ "poster": "videos/no3.jpg",
+ "sec": 109,
+ "asof": "2027年1月",
+ "chapters": [
+  [
+   "福岡タワーの足もと",
+   0
+  ],
+  [
+   "港の始まり",
+   12.8
+  ],
+  [
+   "1960年代の海",
+   37.7
+  ],
+  [
+   "海の上の街",
+   72.5
+  ],
+  [
+   "まとめ",
+   85.9
+  ]
+ ],
+ "points": [
+  "1899年に開港したころの港は、今のふ頭よりずっと内側だった",
+  "箱崎では、海岸線が約1.6km沖へ動いた",
+  "箱崎ふ頭・シーサイドももち・アイランドシティだけで約8平方キロが陸になった"
+ ],
+ "src": [
+  [
+   "福岡市「PORT OF HAKATA」（2025年12月・PDF）",
+   "https://www.city.fukuoka.lg.jp/kowan/somu/hakata-port/documents/00_r7port-of-hakata.pdf"
+  ],
+  [
+   "国土交通省 九州地方整備局「博多港の歴史」",
+   "https://www.pa.qsr.mlit.go.jp/hakata/port/hakata/history/"
+  ],
+  [
+   "福岡市史編さん室「市史だより Fukuoka」22号（PDF）",
+   "https://www.city.fukuoka.lg.jp/shishi/pdf/kouhou22.pdf"
+  ],
+  [
+   "福岡市「アイランドシティ まちびらき20周年」（市政だより）",
+   "https://www.city.fukuoka.lg.jp/shicho/koho/fsdweb/reiwa7_dayori/1015/0201.html"
+  ]
+ ],
+ "credits": [
+  [
+   "空中写真：国土地理院 地理院タイル（1945〜50年、1961〜69年、1988〜90年、現在。加工）",
+   "https://maps.gsi.go.jp/development/ichiran.html"
+  ]
+ ]
+}

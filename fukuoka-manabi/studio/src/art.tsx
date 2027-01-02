@@ -41,7 +41,7 @@ export const Big: React.FC<{top?: number; l1: string; l2: React.ReactNode; k1: n
   <div style={{position: 'absolute', left: 0, right: 0, top, textAlign: 'center', color: '#fff', fontWeight: 800, textShadow: '0 4px 24px #0009'}}>
     <div style={{fontSize: 84, opacity: k1}}>{l1}</div><div style={{fontSize: size, lineHeight: 1.3, opacity: k2, transform: `translateY(${(1 - k2) * 26}px)`}}>{l2}</div></div>
 );
-export const Foot: React.FC<{children: React.ReactNode}> = ({children}) => <div style={{position: 'absolute', right: 32, bottom: 10, fontSize: 24, color: '#e4eaf0', whiteSpace: 'nowrap'}}>{children}</div>;
+export const Foot: React.FC<{children: React.ReactNode}> = ({children}) => <div style={{position: 'absolute', right: 32, bottom: 10, fontSize: 24, color: '#fff', textShadow: '0 0 6px #0e1f2f, 0 0 6px #0e1f2f, 0 1px 3px #0e1f2f', whiteSpace: 'nowrap'}}>{children}</div>;
 export const CreditsCard: React.FC<{at: number; src: string; map?: boolean; photo?: string; next: string}> = ({at, src, map = true, photo, next}) => {
   const t = useT();
   return <AbsoluteFill style={{background: C.bg, opacity: ease(t, at, 0.4), color: '#fff', padding: '96px 110px', boxSizing: 'border-box'}}>

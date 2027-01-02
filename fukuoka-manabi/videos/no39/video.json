@@ -1,0 +1,55 @@
+{
+ "no": 39,
+ "title": "シーサイドももちはどう生まれたか",
+ "file": "videos/no39.mp4",
+ "poster": "videos/no39.jpg",
+ "sec": 116,
+ "asof": "2027年1月",
+ "chapters": [
+  [
+   "今と昔",
+   0
+  ],
+  [
+   "海水浴場の時代",
+   12.5
+  ],
+  [
+   "埋立ての計画",
+   32.0
+  ],
+  [
+   "工事と博覧会",
+   65.6
+  ],
+  [
+   "街になる",
+   87.1
+  ]
+ ],
+ "points": [
+  "大正時代に開かれた百道海水浴場は、1975年に閉鎖された",
+  "1982年に工事が始まり、1986年に約140ヘクタールの土地が完成",
+  "1989年の博覧会のあと、住む・働く・学ぶ・楽しむ街になった"
+ ],
+ "src": [
+  [
+   "福岡市史編さん室「市史だより Fukuoka」22号（PDF）",
+   "https://www.city.fukuoka.lg.jp/shishi/pdf/kouhou22.pdf"
+  ],
+  [
+   "福岡市博物館 企画展示 No.254",
+   "https://museum.city.fukuoka.jp/archives/leaflet/254/index.html"
+  ],
+  [
+   "福岡市「シーサイドももち」（市史ブックレット）",
+   "https://www.city.fukuoka.lg.jp/shishi/kankou_bl02.html"
+  ]
+ ],
+ "credits": [
+  [
+   "空中写真：国土地理院 地理院タイル（1945〜50年、1961〜69年、1988〜90年、現在。加工）",
+   "https://maps.gsi.go.jp/development/ichiran.html"
+  ]
+ ]
+}

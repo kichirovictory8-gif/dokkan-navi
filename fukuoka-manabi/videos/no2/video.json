@@ -1,0 +1,63 @@
+{
+ "no": 2,
+ "title": "博多湾は本当に「良い港」だったのか",
+ "file": "videos/no2.mp4",
+ "poster": "videos/no2.jpg",
+ "sec": 94,
+ "asof": "2027年1月",
+ "chapters": [
+  [
+   "問い",
+   0
+  ],
+  [
+   "湾のかたち",
+   10.8
+  ],
+  [
+   "浅い海",
+   34.6
+  ],
+  [
+   "今の港",
+   54.7
+  ],
+  [
+   "まとめ",
+   71.9
+  ]
+ ],
+ "points": [
+  "博多湾は陸に抱かれ、波が静かで、昔の船に向いていた",
+  "一方で水が浅く、大きな船には向かなかった",
+  "海底を掘り続けて、大型コンテナ船が着く港になった"
+ ],
+ "src": [
+  [
+   "福岡市博物館 企画展示 No.235",
+   "https://museum.city.fukuoka.jp/archives/leaflet/235/index.html"
+  ],
+  [
+   "国土交通省 九州地方整備局「博多港の歴史」",
+   "https://www.pa.qsr.mlit.go.jp/hakata/port/hakata/history/"
+  ],
+  [
+   "福岡市「博多港の歴史」",
+   "https://www.city.fukuoka.lg.jp/kowan/somu/hakata-port/port-history.html"
+  ],
+  [
+   "福岡市「PORT OF HAKATA」（2025年12月・PDF）",
+   "https://www.city.fukuoka.lg.jp/kowan/somu/hakata-port/documents/00_r7port-of-hakata.pdf"
+  ],
+  [
+   "福岡市「アイランドシティ まちびらき20周年」（市政だより）",
+   "https://www.city.fukuoka.lg.jp/shicho/koho/fsdweb/reiwa7_dayori/1015/0201.html"
+  ]
+ ],
+ "credits": [
+  [
+   "空中写真：国土地理院 地理院タイル（1945〜50年、1961〜69年、1988〜90年、現在。加工）",
+   "https://maps.gsi.go.jp/development/ichiran.html"
+  ]
+ ]
+}

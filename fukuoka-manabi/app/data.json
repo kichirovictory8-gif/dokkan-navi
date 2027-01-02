@@ -3091,6 +3091,301 @@
 "https://maps.gsi.go.jp/development/ichiran.html"
 ]
 ]
+},
+{
+"no": 3,
+"title": "海岸線は明治からどれだけ動いたか",
+"file": "videos/no3.mp4",
+"poster": "videos/no3.jpg",
+"sec": 109,
+"asof": "2027年1月",
+"chapters": [
+[
+"福岡タワーの足もと",
+0
+],
+[
+"港の始まり",
+12.8
+],
+[
+"1960年代の海",
+37.7
+],
+[
+"海の上の街",
+72.5
+],
+[
+"まとめ",
+85.9
+]
+],
+"points": [
+"1899年に開港したころの港は、今のふ頭よりずっと内側だった",
+"箱崎では、海岸線が約1.6km沖へ動いた",
+"箱崎ふ頭・シーサイドももち・アイランドシティだけで約8平方キロが陸になった"
+],
+"src": [
+[
+"福岡市「PORT OF HAKATA」（2025年12月・PDF）",
+"https://www.city.fukuoka.lg.jp/kowan/somu/hakata-port/documents/00_r7port-of-hakata.pdf"
+],
+[
+"国土交通省 九州地方整備局「博多港の歴史」",
+"https://www.pa.qsr.mlit.go.jp/hakata/port/hakata/history/"
+],
+[
+"福岡市史編さん室「市史だより Fukuoka」22号（PDF）",
+"https://www.city.fukuoka.lg.jp/shishi/pdf/kouhou22.pdf"
+],
+[
+"福岡市「アイランドシティ まちびらき20周年」（市政だより）",
+"https://www.city.fukuoka.lg.jp/shicho/koho/fsdweb/reiwa7_dayori/1015/0201.html"
+]
+],
+"credits": [
+[
+"空中写真：国土地理院 地理院タイル（1945〜50年、1961〜69年、1988〜90年、現在。加工）",
+"https://maps.gsi.go.jp/development/ichiran.html"
+]
+]
+},
+{
+"no": 39,
+"title": "シーサイドももちはどう生まれたか",
+"file": "videos/no39.mp4",
+"poster": "videos/no39.jpg",
+"sec": 116,
+"asof": "2027年1月",
+"chapters": [
+[
+"今と昔",
+0
+],
+[
+"海水浴場の時代",
+12.5
+],
+[
+"埋立ての計画",
+32.0
+],
+[
+"工事と博覧会",
+65.6
+],
+[
+"街になる",
+87.1
+]
+],
+"points": [
+"大正時代に開かれた百道海水浴場は、1975年に閉鎖された",
+"1982年に工事が始まり、1986年に約140ヘクタールの土地が完成",
+"1989年の博覧会のあと、住む・働く・学ぶ・楽しむ街になった"
+],
+"src": [
+[
+"福岡市史編さん室「市史だより Fukuoka」22号（PDF）",
+"https://www.city.fukuoka.lg.jp/shishi/pdf/kouhou22.pdf"
+],
+[
+"福岡市博物館 企画展示 No.254",
+"https://museum.city.fukuoka.jp/archives/leaflet/254/index.html"
+],
+[
+"福岡市「シーサイドももち」（市史ブックレット）",
+"https://www.city.fukuoka.lg.jp/shishi/kankou_bl02.html"
+]
+],
+"credits": [
+[
+"空中写真：国土地理院 地理院タイル（1945〜50年、1961〜69年、1988〜90年、現在。加工）",
+"https://maps.gsi.go.jp/development/ichiran.html"
+]
+]
+},
+{
+"no": 40,
+"title": "アイランドシティはなぜ造られたのか",
+"file": "videos/no40.mp4",
+"poster": "videos/no40.jpg",
+"sec": 100,
+"asof": "2027年1月",
+"chapters": [
+[
+"問い",
+0
+],
+[
+"博多港の悩み",
+14.4
+],
+[
+"島のつくり方",
+30.8
+],
+[
+"島の役割",
+54.2
+],
+[
+"まとめ",
+81.5
+]
+],
+"points": [
+"浅い博多港を深く掘ると、大量の土砂が出た",
+"その土砂を使い、1994年から島をつくった",
+"国際コンテナの約7割を扱う港と、1万6千人超が暮らす街になった"
+],
+"src": [
+[
+"福岡市「アイランドシティ」パンフレット（2026年10月・PDF）",
+"https://www.city.fukuoka.lg.jp/kowan/jigyokanri/islandcity/documents/pamphlet202610.pdf"
+],
+[
+"福岡市「アイランドシティ まちびらき20周年」（市政だより）",
+"https://www.city.fukuoka.lg.jp/shicho/koho/fsdweb/reiwa7_dayori/1015/0201.html"
+],
+[
+"福岡市 埋立ての工法の資料（PDF）",
+"https://www.city.fukuoka.lg.jp/shimin/s-shien/shisei/documents/bessi5umetatekeii0323.pdf"
+],
+[
+"福岡市「PORT OF HAKATA」（2025年12月・PDF）",
+"https://www.city.fukuoka.lg.jp/kowan/somu/hakata-port/documents/00_r7port-of-hakata.pdf"
+]
+],
+"credits": [
+[
+"空中写真：国土地理院 地理院タイル（1945〜50年、1961〜69年、1988〜90年、現在。加工）",
+"https://maps.gsi.go.jp/development/ichiran.html"
+]
+]
+},
+{
+"no": 79,
+"title": "アイランドシティはなぜ島の形になったのか",
+"file": "videos/no79.mp4",
+"poster": "videos/no79.jpg",
+"sec": 106,
+"asof": "2027年1月",
+"chapters": [
+[
+"問い",
+0
+],
+[
+"和白干潟",
+13.4
+],
+[
+"計画の変更",
+27.5
+],
+[
+"残した海の使いみち",
+58.4
+],
+[
+"まとめ",
+83.0
+]
+],
+"points": [
+"はじめは、陸続きで干潟を埋める計画だった",
+"1989年に計画を改め、和白干潟と陸との間の海を残した",
+"残した海はエコパークゾーンとして使われている"
+],
+"src": [
+[
+"福岡市「アイランドシティ整備事業 環境モニタリング」",
+"https://www.city.fukuoka.lg.jp/kowan/kankyotaisaku/hakata-port/IC_monitoring.html"
+],
+[
+"福岡市「アイランドシティ まちびらき20周年」（市政だより）",
+"https://www.city.fukuoka.lg.jp/shicho/koho/fsdweb/reiwa7_dayori/1015/0201.html"
+],
+[
+"福岡市「アイランドシティ」パンフレット（2026年10月・PDF）",
+"https://www.city.fukuoka.lg.jp/kowan/jigyokanri/islandcity/documents/pamphlet202610.pdf"
+],
+[
+"福岡市 和白干潟の資料（PDF）",
+"https://www.city.fukuoka.lg.jp/kowan/kankyotaisaku/shisei/documents/sankoushiryouni.pdf"
+]
+],
+"credits": [
+[
+"空中写真：国土地理院 地理院タイル（1945〜50年、1961〜69年、1988〜90年、現在。加工）",
+"https://maps.gsi.go.jp/development/ichiran.html"
+]
+]
+},
+{
+"no": 2,
+"title": "博多湾は本当に「良い港」だったのか",
+"file": "videos/no2.mp4",
+"poster": "videos/no2.jpg",
+"sec": 94,
+"asof": "2027年1月",
+"chapters": [
+[
+"問い",
+0
+],
+[
+"湾のかたち",
+10.8
+],
+[
+"浅い海",
+34.6
+],
+[
+"今の港",
+54.7
+],
+[
+"まとめ",
+71.9
+]
+],
+"points": [
+"博多湾は陸に抱かれ、波が静かで、昔の船に向いていた",
+"一方で水が浅く、大きな船には向かなかった",
+"海底を掘り続けて、大型コンテナ船が着く港になった"
+],
+"src": [
+[
+"福岡市博物館 企画展示 No.235",
+"https://museum.city.fukuoka.jp/archives/leaflet/235/index.html"
+],
+[
+"国土交通省 九州地方整備局「博多港の歴史」",
+"https://www.pa.qsr.mlit.go.jp/hakata/port/hakata/history/"
+],
+[
+"福岡市「博多港の歴史」",
+"https://www.city.fukuoka.lg.jp/kowan/somu/hakata-port/port-history.html"
+],
+[
+"福岡市「PORT OF HAKATA」（2025年12月・PDF）",
+"https://www.city.fukuoka.lg.jp/kowan/somu/hakata-port/documents/00_r7port-of-hakata.pdf"
+],
+[
+"福岡市「アイランドシティ まちびらき20周年」（市政だより）",
+"https://www.city.fukuoka.lg.jp/shicho/koho/fsdweb/reiwa7_dayori/1015/0201.html"
+]
+],
+"credits": [
+[
+"空中写真：国土地理院 地理院タイル（1945〜50年、1961〜69年、1988〜90年、現在。加工）",
+"https://maps.gsi.go.jp/development/ichiran.html"
+]
+]
 }
 ]
 }

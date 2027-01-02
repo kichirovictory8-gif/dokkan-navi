@@ -1,0 +1,59 @@
+{
+ "no": 79,
+ "title": "アイランドシティはなぜ島の形になったのか",
+ "file": "videos/no79.mp4",
+ "poster": "videos/no79.jpg",
+ "sec": 106,
+ "asof": "2027年1月",
+ "chapters": [
+  [
+   "問い",
+   0
+  ],
+  [
+   "和白干潟",
+   13.4
+  ],
+  [
+   "計画の変更",
+   27.5
+  ],
+  [
+   "残した海の使いみち",
+   58.4
+  ],
+  [
+   "まとめ",
+   83.0
+  ]
+ ],
+ "points": [
+  "はじめは、陸続きで干潟を埋める計画だった",
+  "1989年に計画を改め、和白干潟と陸との間の海を残した",
+  "残した海はエコパークゾーンとして使われている"
+ ],
+ "src": [
+  [
+   "福岡市「アイランドシティ整備事業 環境モニタリング」",
+   "https://www.city.fukuoka.lg.jp/kowan/kankyotaisaku/hakata-port/IC_monitoring.html"
+  ],
+  [
+   "福岡市「アイランドシティ まちびらき20周年」（市政だより）",
+   "https://www.city.fukuoka.lg.jp/shicho/koho/fsdweb/reiwa7_dayori/1015/0201.html"
+  ],
+  [
+   "福岡市「アイランドシティ」パンフレット（2026年10月・PDF）",
+   "https://www.city.fukuoka.lg.jp/kowan/jigyokanri/islandcity/documents/pamphlet202610.pdf"
+  ],
+  [
+   "福岡市 和白干潟の資料（PDF）",
+   "https://www.city.fukuoka.lg.jp/kowan/kankyotaisaku/shisei/documents/sankoushiryouni.pdf"
+  ]
+ ],
+ "credits": [
+  [
+   "空中写真：国土地理院 地理院タイル（1945〜50年、1961〜69年、1988〜90年、現在。加工）",
+   "https://maps.gsi.go.jp/development/ichiran.html"
+  ]
+ ]
+}
