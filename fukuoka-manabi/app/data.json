@@ -1181,7 +1181,7 @@
 "q": "なぜ福岡市は賃貸マンションの街なのか",
 "ch": "7 人口・住まい",
 "lv": "入口",
-"point": "共同住宅79.0%、民営借家49.5%で政令市最高（2023年）",
+"point": "共同住宅79.0%、民営借家49.3%で政令市最高（2023年）",
 "src": [
 [
 "福岡市住生活基本計画（案）",
@@ -3921,6 +3921,297 @@
 "https://maps.gsi.go.jp/development/ichiran.html"
 ]
 ]
-}
+},
+{
+"no": 11,
+"title": "金印は何を証明するのか",
+"file": "videos/no11.mp4",
+"poster": "videos/no11.jpg",
+"sec": 92,
+"asof": "2027年1月",
+"chapters": [
+[
+"問い",
+0
+],
+[
+"小さな金印",
+11.5
+],
+[
+"歴史書の手がかり",
+28.6
+],
+[
+"印の役割",
+50.3
+],
+[
+"残る謎",
+70.4
 ]
+],
+"points": [
+"1784年に志賀島で見つかった、約2.3cm四方・約109gの金の印",
+"『後漢書』の、西暦57年に倭の奴国が印を授かった記録と結びつけられている",
+"なぜ志賀島にあったのかは、今も決着していない"
+],
+"src": [
+[
+"福岡市博物館「金印」",
+"https://museum.city.fukuoka.jp/gold/"
+],
+[
+"福岡市の文化財 金印",
+"https://bunkazai.city.fukuoka.lg.jp/cultural_properties/detail/313"
+],
+[
+"福岡市の文化財 金印公園",
+"https://bunkazai.city.fukuoka.lg.jp/cultural_properties/detail/478"
+],
+[
+"福岡市の文化財 『漢委奴国王』金印（福岡の歴史）",
+"https://bunkazai.city.fukuoka.lg.jp/fukuoka_histories/detail/3"
+]
+],
+"credits": []
+},
+{
+"no": 12,
+"title": "鴻臚館は何をする場所だったのか",
+"file": "videos/no12.mp4",
+"poster": "videos/no12.jpg",
+"sec": 95,
+"asof": "2027年1月",
+"chapters": [
+[
+"問い",
+0
+],
+[
+"迎える・送り出す",
+10.3
+],
+[
+"貿易の場へ",
+27.8
+],
+[
+"場所の謎",
+52.9
+],
+[
+"まとめ",
+78.5
+]
+],
+"points": [
+"7世紀後半に始まった、唐や新羅の使いを迎える施設。はじめの名は筑紫館",
+"遣唐使や留学する僧侶を送り出す場所でもあり、のちに貿易の場になった",
+"1987年の発掘で確認。同じ種類の館で跡が確認されたのは福岡だけ"
+],
+"src": [
+[
+"福岡市の文化財 鴻臚館跡",
+"https://bunkazai.city.fukuoka.lg.jp/cultural_properties/detail/61"
+],
+[
+"福岡市の文化財 鴻臚館外交（福岡の歴史）",
+"https://bunkazai.city.fukuoka.lg.jp/fukuoka_histories/detail/5"
+],
+[
+"福岡市博物館 企画展示 No.414（3）",
+"https://museum.city.fukuoka.jp/archives/leaflet/414/index03.html"
+],
+[
+"福岡市博物館 企画展示 No.287（中山平次郎）",
+"https://museum.city.fukuoka.jp/archives/leaflet/287/index02.html"
+]
+],
+"credits": []
+},
+{
+"no": 13,
+"title": "貿易の中心はなぜ博多へ移ったのか",
+"file": "videos/no13.mp4",
+"poster": "videos/no13.jpg",
+"sec": 92,
+"asof": "2027年1月",
+"chapters": [
+[
+"問い",
+0
+],
+[
+"担い手の変化",
+12.7
+],
+[
+"始まりの港",
+33.3
+],
+[
+"宋との窓口",
+62.5
+],
+[
+"まとめ",
+70.7
+]
+],
+"points": [
+"11世紀の中ごろ、国の施設の鴻臚館が終わり、入り江の東の博多が拠点になった",
+"貿易の担い手が、国の使いから宋の商人へ変わった",
+"始まりとみられる港の石積み（約70m）が、小学校の跡地で見つかっている"
+],
+"src": [
+[
+"国史跡「博多遺跡」の指定について（福岡市）",
+"https://bunkazai.city.fukuoka.lg.jp/files/NewsBlocks/197d60bb-154b-4aa4-b7be-95bceaf64f64/value01/NewsParagraph989fileja.pdf"
+],
+[
+"博物館 展示解説「博多遺跡と日宋貿易」",
+"https://museum.city.fukuoka.jp/archives/event/2024/hakataiseki-nissouboueki/pdf/leaflet.pdf"
+],
+[
+"福岡市博物館 企画展示 No.414（3）",
+"https://museum.city.fukuoka.jp/archives/leaflet/414/index03.html"
+],
+[
+"福岡市博物館 企画展示 No.57",
+"https://museum.city.fukuoka.jp/archives/leaflet/057/index.html"
+],
+[
+"福岡市の文化財 日宋貿易と博多（福岡の歴史）",
+"https://bunkazai.city.fukuoka.lg.jp/fukuoka_histories/detail/6"
+]
+],
+"credits": []
+},
+{
+"no": 14,
+"title": "中世の博多にはなぜ宋の商人が住んだのか",
+"file": "videos/no14.mp4",
+"poster": "videos/no14.jpg",
+"sec": 90,
+"asof": "2027年1月",
+"chapters": [
+[
+"問い",
+0
+],
+[
+"住んだ理由",
+11.2
+],
+[
+"船の荷物と目印",
+30.4
+],
+[
+"町とのつながり",
+48.1
+],
+[
+"まとめ",
+76.3
+]
+],
+"points": [
+"宋の商人の居住地は「唐房」と呼ばれ、1116年の記録に出てくる",
+"貿易の手続きが終わるまでの滞在地で、貿易の拠点でもあった",
+"日本人との結婚や、謝国明による承天寺の建立など、町と深く結びついた"
+],
+"src": [
+[
+"博物館 展示解説「博多遺跡と日宋貿易」",
+"https://museum.city.fukuoka.jp/archives/event/2024/hakataiseki-nissouboueki/pdf/leaflet.pdf"
+],
+[
+"福岡市博物館 企画展示 No.414（3）",
+"https://museum.city.fukuoka.jp/archives/leaflet/414/index03.html"
+],
+[
+"福岡市博物館 企画展示 No.57",
+"https://museum.city.fukuoka.jp/archives/leaflet/057/index.html"
+],
+[
+"福岡市博物館 企画展示 No.57（資料一覧）",
+"https://museum.city.fukuoka.jp/archives/leaflet/057/index02.html"
+],
+[
+"福岡市の文化財 承天寺",
+"https://bunkazai.city.fukuoka.lg.jp/cultural_properties/detail/56"
+]
+],
+"credits": []
+},
+{
+"no": 15,
+"title": "元寇の防塁はどこに築かれたのか",
+"file": "videos/no15.mp4",
+"poster": "videos/no15.jpg",
+"sec": 91,
+"asof": "2027年1月",
+"chapters": [
+[
+"問い",
+0
+],
+[
+"きっかけ",
+11.8
+],
+[
+"場所と造り",
+33.5
+],
+[
+"2度目の襲来",
+59.7
+],
+[
+"今の防塁",
+68.9
+]
+],
+"points": [
+"1276年、次の攻撃に備えて、西の今津から東の香椎浜まで約20kmに築かれた",
+"九州の国ごとに分担し、およそ半年で造ったとされる",
+"1281年の襲来で上陸を防いだ。今も今津・生の松原・西新などで見られる"
+],
+"src": [
+[
+"福岡市 史跡元寇防塁（箱崎地区）整備活用事業",
+"https://www.city.fukuoka.lg.jp/keizai/ds-suishin/life/genkoborui_hakozaki.html"
+],
+[
+"福岡市 元寇防塁 整備基本計画（第2章）",
+"https://www.city.fukuoka.lg.jp/keizai/ds-suishin/life/documents/seibi_kihon_keikaku_2.pdf"
+],
+[
+"福岡市の文化財 元寇防塁（今津地区）",
+"https://bunkazai.city.fukuoka.lg.jp/cultural_properties/detail/38"
+],
+[
+"福岡市の文化財 元寇防塁（西新地区）",
+"https://bunkazai.city.fukuoka.lg.jp/cultural_properties/detail/item_id:101058"
+],
+[
+"福岡市の文化財 元寇防塁（生の松原地区）",
+"https://bunkazai.city.fukuoka.lg.jp/cultural_properties/detail/34"
+],
+[
+"西区の宝 元寇防塁（今津）",
+"https://www.city.fukuoka.lg.jp/nishiku/c-shinko/charm/nisikunotakara/genkoborui_imadu.html"
+]
+],
+"credits": []
+}
+],
+"other": {
+"name": "福岡まなび 2",
+"url": "",
+"nos": []
+}
 }

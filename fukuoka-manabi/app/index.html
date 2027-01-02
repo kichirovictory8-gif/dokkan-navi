@@ -37,25 +37,25 @@ h1{font-weight:900;font-size:clamp(24px,2.7vw,34px);line-height:1.3;text-wrap:ba
 .st li::after{content:"";position:absolute;top:4px;left:2px;width:26px;height:26px;border-radius:50%;background:var(--bg);border:6px solid var(--red);box-sizing:border-box}
 .st li.done::after{background:var(--red)}
 .st button{background:none;border:0;padding:0 0 8px;text-align:left;font-weight:900;color:var(--mark);text-decoration:underline;text-underline-offset:3px;min-height:44px}
-.st small{display:block;font-size:13px;color:var(--soft)}.done small{color:var(--mark);font-weight:700}
+.st a{display:block;min-height:44px;padding-bottom:8px;font-weight:900;color:var(--mark)}.st small{display:block;font-size:13px;color:var(--soft)}.done small{color:var(--mark);font-weight:700}
 .tool{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.tool input{flex:1 1 220px}.tool input,.tool select{font-size:16px;min-height:46px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);padding:6px 12px;max-width:100%}
 .list{columns:2;column-gap:36px;padding-bottom:20px}
 .list li{break-inside:avoid;border-top:1px solid var(--line)}
 summary{display:flex;gap:12px;padding:11px 0;cursor:pointer;font-weight:700;list-style:none}summary::-webkit-details-marker{display:none}
 summary i{font-style:normal;flex:0 0 2.2em;color:var(--mark);font-weight:900;font-variant-numeric:tabular-nums}
 .d{padding:0 0 14px 3.2em;font-size:15px}.d p+p{margin-top:4px;font-size:14px;color:var(--soft)}
-.play{margin-top:8px;min-height:44px;padding:0 18px;border:0;border-radius:8px;background:var(--red);color:#fff;font-weight:900}
+.play{display:inline-flex;align-items:center;margin-top:8px;min-height:44px;padding:0 18px;border:0;border-radius:8px;background:var(--red);color:#fff;font-weight:900}
 footer{background:var(--red);color:#fff;padding:22px 0;margin-top:36px;font-size:14px}
 @media(max-width:860px){.watch,.about .in{grid-template-columns:minmax(0,1fr);gap:18px}.list{columns:1}.ln{grid-template-columns:minmax(0,1fr);gap:6px}.top{padding-bottom:26px}}
 </style></head><body>
 <header class="top"><div class="in">
- <div class="bar"><b>福岡まなび</b><span id="count"></span></div>
+ <div class="bar"><b>福岡まなび</b><span><span id="count"></span><span id="ot"></span></span></div>
  <div class="watch"><div><video id="v" controls playsinline preload="metadata"></video></div>
  <div><h1 id="t"></h1><p class="meta" id="m"></p><ol class="chap" id="ch"></ol><button class="next" id="nx"></button></div></div>
 </div></header>
 <section class="about"><div class="in"><div><h2>この動画でわかること</h2><ul id="pt"></ul></div><div class="src"><h2>出典と素材</h2><ul id="sr"></ul><p id="vo"></p></div></div></section>
 <main class="in">
- <section class="route"><h2>学ぶ路線</h2><p class="lead">つながりのあるテーマを、順に並べました。塗りつぶした駅は動画を見られます。</p><div id="rt"></div></section>
+ <section class="route"><h2>学ぶ路線</h2><p class="lead">つながりのあるテーマを、順に並べました。塗りつぶした駅は動画を見られます。動画は2つのアプリに分かれていて、もう1つのアプリの動画は、駅の名前から開けます。</p><div id="rt"></div></section>
  <section class="all"><h2>知識カタログ100</h2><div class="tool"><input id="q" type="search" placeholder="言葉でさがす（例：地下鉄）" aria-label="言葉でさがす"><select id="c" aria-label="章でしぼる"><option value="">すべての章</option></select></div><p class="lead" id="n" aria-live="polite"></p><ul class="list" id="ls"></ul></section>
 </main>
 <footer><div class="in">ナレーション：VOICEVOX:青山龍星　／　各テーマの要点は、動画を作るときに最新の資料で確かめ直します。</div></footer>
@@ -76,11 +76,11 @@ const load=(no,play)=>{
   if(play)v.play().catch(()=>{});
 };
 const go=p=>{const no=+location.hash.replace('#no','');if(!cur||(no&&no!==cur.no))load(no||D.videos[0].no,p);if(p)scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
-const has=no=>D.videos.some(x=>x.no===no);
-const route=()=>{$('rt').innerHTML=D.route.map(r=>`<div class="ln"><h3>${E(r.name)}</h3><ol class="st">${r.nos.map(no=>{const c=D.catalog.find(x=>x.no===no),h=has(no);return `<li class="${h?'done':''}">${h?`<button data-no="${no}">${E(c.q)}</button>`:E(c.q)}<small>${h?(seen[no]?'見た':'動画あり'):'準備中'}</small></li>`}).join('')}</ol></div>`).join('')};
+const has=no=>D.videos.some(x=>x.no===no),far=no=>!!D.other&&D.other.nos.includes(no),out=(t,c='')=>`<a class="${c}" href="${E(D.other.url)}" target="_blank" rel="noopener">${E(t)}</a>`;
+const route=()=>{$('rt').innerHTML=D.route.map(r=>`<div class="ln"><h3>${E(r.name)}</h3><ol class="st">${r.nos.map(no=>{const c=D.catalog.find(x=>x.no===no),h=has(no),f=far(no);return `<li class="${h||f?'done':''}">${h?`<button data-no="${no}">${E(c.q)}</button>`:f?out(c.q):E(c.q)}<small>${h?(seen[no]?'見た':'動画あり'):f?`「${E(D.other.name)}」で見る`:'準備中'}</small></li>`}).join('')}</ol></div>`).join('')};
 const list=()=>{const q=$('q').value.trim(),ch=$('c').value,a=D.catalog.filter(c=>(!ch||c.ch===ch)&&(!q||(c.q+c.point+c.ch).includes(q)));
   $('n').textContent=a.length?`${a.length}件`:'見つかりません。別の言葉でさがしてください。';
-  $('ls').innerHTML=a.map(c=>`<li><details><summary><i>${+c.no}</i><span>${E(c.q)}</span></summary><div class="d"><p>${E(c.point)}</p><p>${E(c.ch)}・${E(c.lv)}</p>${c.src.length?`<ul>${c.src.map(link).join('')}</ul>`:''}${has(c.no)?`<button class="play" data-no="${+c.no}">動画を見る</button>`:''}</div></details></li>`).join('')};
+  $('ls').innerHTML=a.map(c=>`<li><details><summary><i>${+c.no}</i><span>${E(c.q)}</span></summary><div class="d"><p>${E(c.point)}</p><p>${E(c.ch)}・${E(c.lv)}</p>${c.src.length?`<ul>${c.src.map(link).join('')}</ul>`:''}${has(c.no)?`<button class="play" data-no="${+c.no}">動画を見る</button>`:far(c.no)?out(`「${D.other.name}」で見る`,'play'):''}</div></details></li>`).join('')};
 document.addEventListener('click',e=>{const s=e.target.closest('[data-s]'),n=e.target.closest('[data-no]');
   if(s){v.currentTime=+s.dataset.s;v.play().catch(()=>{})}
   if(n){location.hash='no'+n.dataset.no;go(true)}});
@@ -89,7 +89,7 @@ v.addEventListener('ended',()=>{seen[cur.no]=1;try{localStorage.setItem('seen',J
 v.addEventListener('error',async()=>{if(retry){$('m').textContent='動画を読み込めませんでした。ページを開き直してください。';return}retry=true;const c=cur;$('m').textContent='動画を読み込んでいます…';
   try{const r=await fetch(c.file);if(!r.ok)throw 0;const b=await r.blob();if(c!==cur)return;v.src=URL.createObjectURL(new Blob([b],{type:'video/mp4'}));$('m').textContent=`${mm(c.sec)}　${c.asof}調べ`}catch{$('m').textContent='動画を読み込めませんでした。ページを開き直してください。'}});
 addEventListener('hashchange',()=>go(false));$('q').oninput=list;$('c').onchange=list;
-fetch('data.json').then(r=>r.json()).then(d=>{D=d;$('count').textContent=`動画 ${D.videos.length}本／テーマ ${D.catalog.length}件`;
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;$('count').textContent=`動画 ${D.videos.length}本／テーマ ${D.catalog.length}件`;if(D.other)$('ot').innerHTML='　'+out(`「${D.other.name}」を開く`);
   $('c').insertAdjacentHTML('beforeend',[...new Set(D.catalog.map(c=>c.ch))].map(c=>`<option>${E(c)}</option>`).join(''));go(false);route();list()}).catch(()=>{$('t').textContent='読み込めませんでした。ページを開き直してください。'});
 }
 </script></body></html>
