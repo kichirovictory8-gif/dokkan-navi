@@ -7,7 +7,7 @@ cat=json.load(open(R/'catalog.json'))
 ROUTE=[("空港と天神",[44,34,35,36,38,37]),("街を動かす交通",[47,48,49,46,50,51]),("二つの町・福岡と博多",[20,18,93,94,21,30]),("海を埋めて広がる",[3,39,40,79,2]),("水とのたたかい",[5,6,7,8,88]),("地震と防災",[85,86,87,92]),("大陸への玄関口",[11,12,13,14,15]),("人と住まい",[26,54,55,59,60,61]),("お金・市政・文化",[64,65,73,75,96])]
 ids=[n for _,a in ROUTE for n in a];assert len(ids)==len(set(ids)) and set(ids)<=set(c['no'] for c in cat)
 vids=sorted((json.load(open(p)) for p in (R/'videos').glob('*/video.json')),key=lambda v:ids.index(v['no']))
-PART2={26,54,55,59,60,61}
+PART2={26,54,55,59,60,61,64,65,73,75,96}
 APPS=[('app','福岡まなび','https://claude.ai/artifact/1U45N83TpXgyz4swexUNxd'),('app2','福岡まなび 2','https://claude.ai/artifact/J5fkJYNUnj25udnBwZX2bJ')]
 html=open(R/'app/index.html').read()
 for i,(d,name,url) in enumerate(APPS):

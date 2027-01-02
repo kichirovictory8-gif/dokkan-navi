@@ -1,0 +1,42 @@
+import React from 'react';
+import {AbsoluteFill} from 'remotion';
+import {C, Head, Tag, Tower, ease, lerp, smooth, sync, useT} from '../common';
+import {Big, CreditsCard, Film, Foot, Person} from '../art';
+import {SV} from '../road';
+import {DAY} from '../town';
+import {BOARD, GRAY, GREEN, HBar, NAVY, ORG, Skyline, T, TEAL, YEL} from '../jinko';
+import {Coins, Donut} from '../okane';
+import timing from './timing.json';
+const {at, endOf} = sync(timing);
+const CR = endOf('s5a') + 0.5;
+export const DURATION = Math.ceil(CR + 4.5);
+const GAI = '出典：福岡市経済の概況（2026年9月）', IR = '出典：福岡市IR資料（2026年10月）';
+const Walk: React.FC<{t: number; n: number; y?: number; s?: number}> = ({t, n, y = 900, s = 1.5}) => <>{Array.from({length: n}).map((_, i) => { const d = i % 2 ? -1 : 1; return <Person key={i} x={((d * t * (80 + (i * 13) % 40) + i * 2100 / n) % 2100 + 2100) % 2100 - 90} y={y + (i * 29) % 40} s={s} c={['#fff', YEL, TEAL, ORG, '#31506b'][i % 5]} w={t * 7 + i} />; })}</>;
+const Intro: React.FC = () => { const t = useT(), k = smooth(t, at('s1a', 4) - 0.2, 1.3); return <AbsoluteFill style={{background: DAY}}><SV><Skyline y={840} /><rect y={840} width={1920} height={240} fill="#6f7d88" /><Walk t={t} n={12} /><g opacity={ease(t, at('s1a', 3) - 0.2)}>{[0, 1, 2, 3, 4].map((i) => <Coins key={i} x={640 + i * 160} y={800} n={10 * k} />)}</g></SV><Tag x={960} y={370} size={118} k={ease(t, at('s1a', 4))}>およそ8兆2千億円</Tag><Tag x={960} y={215} size={70} color={NAVY} fg="#fff" k={ease(t, at('s1a', 3) - 0.1)}>市内で1年間に生まれた価値</Tag><Foot>2022年度・名目。図はイメージ　{GAI}</Foot></AbsoluteFill>; };
+const Q: React.FC = () => { const t = useT(); return <AbsoluteFill style={{background: DAY}}><SV><Skyline y={840} /><rect y={840} width={1920} height={240} fill="#6f7d88" /><Walk t={t} n={12} /><rect width={1920} height={1080} fill={C.bg} opacity={0.64} /></SV><Big top={290} l1="福岡市は" l2={<><span style={{color: YEL}}>何で稼いで</span>いる？</>} k1={ease(t, at('s1b'))} k2={ease(t, at('s1b', 1) - 0.1)} size={170} /></AbsoluteFill>; };
+const Rank: React.FC = () => {
+  const t = useT(), D: [string, number, string, string][] = [['大阪市', 21.33, GRAY, '21.3兆円'], ['横浜市', 14.76, GRAY, '14.8兆円'], ['名古屋市', 14.39, GRAY, '14.4兆円'], ['福岡市', 8.24, YEL, '8.2兆円'], ['札幌市', 7.7, GRAY, '7.7兆円']], g = ease(t, at('s2a', 4) - 0.2);
+  return <AbsoluteFill style={{background: BOARD}}>{g < 1 && <div style={{opacity: 1 - g}}><Big top={330} l1="2022年度の市内総生産" l2={<span style={{color: YEL}}>8兆2351億円</span>} k1={ease(t, at('s2a', 1) - 0.1)} k2={ease(t, at('s2a', 3) - 0.1)} size={190} /></div>}<SV><g opacity={g}>{D.map(([n, v, c, s], i) => <HBar key={n} x={500} y={310 + i * 108} w={1030} h={84} v={v} max={21.33} k={smooth(t, at('s2a', 4) + i * 0.15, 0.9)} c={c} n={`${i + 1} ${n}`} t={s} ns={54} />)}</g></SV><Tag x={960} y={215} size={74} color={NAVY} fg="#fff" k={g}>公表している16の政令指定都市で<span style={{color: YEL}}>4番目</span></Tag><Head no="1" k={ease(t, at('s2a') - 0.1)}>大きさを見る</Head><Foot>2022年度・名目　{IR}</Foot></AbsoluteFill>;
+};
+const Third: React.FC = () => {
+  const t = useT(), k = smooth(t, at('s2b') + 0.1, 1.4), I: [string, number][] = [['商売・サービス', 2], ['情報', 3], ['医療 など', 4]];
+  return <AbsoluteFill style={{background: BOARD}}><SV><Donut x={560} y={550} r={240} w={100} k={k} p={[[0.904, TEAL], [0.096, GRAY]]} /><T x={560} y={550} s={106} c={TEAL} o={k}>90.4%</T><T x={560} y={622} s={50} o={k}>第3次産業</T></SV><Tag x={1370} y={330} size={72} color={TEAL} k={ease(t, at('s2b', 1) - 0.1)}>第3次産業の仕事</Tag>{I.map(([n, i], j) => <Tag key={n} x={1370} y={480 + j * 125} size={74} color="#fff" k={ease(t, at('s2b', i) - 0.1)}>{n}</Tag>)}<Head no="1" k={1}>大きさを見る</Head><Foot>2022年度　{GAI}</Foot></AbsoluteFill>;
+};
+const Top: React.FC = () => {
+  const t = useT(), a = smooth(t, at('s3a', 1) - 0.1, 1), x = t > at('s3b') - 0.25, D: [string, number, string, number][] = [['卸売・小売', 16463, YEL, at('s3a', 1)], ['専門・会社を支える', 12855, TEAL, at('s3b', 1)], ['不動産', 10841, GREEN, at('s3b', 3)], ['医療・福祉', 6887, ORG, at('s3b', 4)], ['情報通信', 6070, '#8fc4ff', at('s3b', 5)]];
+  return <AbsoluteFill style={{background: BOARD}}><SV>{D.map(([n, v, c, s], i) => <g key={n} opacity={i ? ease(t, at('s3b') - 0.3) : 1}><HBar x={690} y={295 + i * 112} w={860} h={88} v={v} max={16463} k={i ? smooth(t, s - 0.1, 0.8) : a} c={c} n={n} t={`${(v / 10000).toFixed(2)}兆円`} ns={56} /></g>)}{!x && <g opacity={ease(t, at('s3a', 3) - 0.1)}>{[0, 1, 2, 3, 4].map((i) => <rect key={i} x={560 + i * 165} y={560} width={155} height={130} rx={10} fill={i ? '#3a556c' : YEL} />)}<T x={960} y={800} s={80} c={YEL}>全体の5分の1</T></g>}</SV><Tag x={1000} y={205} size={74} color={NAVY} fg="#fff" k={ease(t, at('s3a') - 0.1)}>仕事の種類ごとに見ると</Tag><Head no="2" k={ease(t, at('s3a') - 0.1)}>中身を見る</Head><Foot>2022年度・名目　{GAI}</Foot></AbsoluteFill>;
+};
+const Change: React.FC = () => {
+  const t = useT(), D: [string, number, number, string, string, number, number][] = [['専門・会社を支える', 0.83, 1.29, TEAL, '約1.5倍', at('s4a', 1), at('s4a', 4)], ['医療・福祉', 0.47, 0.69, ORG, '約1.5倍', at('s4a', 2), at('s4a', 4)], ['卸売・小売', 1.64, 1.65, YEL, 'ほぼ横ばい', at('s4a', 6), at('s4a', 7)]];
+  return <AbsoluteFill style={{background: BOARD}}><SV><path d="M130,790 H1790" stroke="#fff" strokeWidth={5} />{D.map(([n, a, b, c, s, t0, t1], i) => { const x = 400 + i * 560, k = smooth(t, t0 - 0.1, 0.7), m = smooth(t, t0 + 0.4, 0.8), h = 222; return <g key={n}><rect x={x - 130} y={790 - a * h * k} width={110} height={a * h * k} fill={GRAY} /><rect x={x + 20} y={790 - b * h * m} width={110} height={b * h * m} fill={c} /><T x={x - 75} y={775 - a * h} s={42} o={k}>{a.toFixed(2)}兆</T><T x={x + 75} y={775 - b * h} s={42} c={c} o={m}>{b.toFixed(2)}兆</T><T x={x} y={850} s={52} o={k}>{n}</T><g opacity={ease(t, t1 - 0.1)}><rect x={x - 190} y={270} width={380} height={80} rx={12} fill={c} /><T x={x} y={330} s={58} c={C.bg}>{s}</T></g></g>; })}</SV><Tag x={960} y={205} size={72} color={NAVY} fg="#fff" k={ease(t, at('s4a') - 0.1)}>2011年度（<span style={{color: GRAY}}>灰色</span>）と、2022年度</Tag><Head no="3" k={ease(t, at('s4a') - 0.1)}>変化と、街の特徴</Head><Foot>名目の額で比べたもの　{GAI}</Foot></AbsoluteFill>;
+};
+const Hub: React.FC = () => {
+  const t = useT(), g = 840, c = ease(t, at('s4b', 4) - 0.2);
+  return <AbsoluteFill style={{background: DAY}}><SV><rect y={g} width={1920} height={240} fill="#6f7d88" />{([[700, 330, '#c9b48f', 1], [960, 430, '#5f8fb5', 2], [1220, 370, '#4f6c86', 2], [1420, 290, '#7892a8', 2], [500, 270, '#b59f7c', 1]] as [number, number, string, number][]).map(([x, h, f, i]) => <g key={x} transform={`translate(0,${(1 - ease(t, at('s4b', i) - 0.1, 0.7)) * 620})`}><Tower x={x} y={g} w={180} h={h} fill={f} floor={34} /></g>)}<rect y={g} width={1920} height={240} fill="#6f7d88" />{Array.from({length: 16}).map((_, i) => { const L = i % 2 === 0, p = Math.min(1, Math.max(0, (t - at('s4b', 4) + 0.3 - (i % 8) * 0.28) / 2.6)), e = 610 + i * 45; return p > 0 ? <Person key={i} x={lerp(L ? -80 : 2000, e, p)} y={920 + (i % 3) * 18} s={1.5} c={['#fff', YEL, ORG][i % 3]} w={p < 1 ? t * 8 + i : 0} /> : null; })}</SV><Tag x={590} y={490} size={56} color="#f0e2c0" k={ease(t, at('s4b', 1))}>国の出先機関</Tag><Tag x={1180} y={345} size={56} color="#cfe3f5" k={ease(t, at('s4b', 2))}>大きな会社の支店</Tag><Tag x={960} y={215} size={74} color={YEL} k={c}>昼の人口は、夜の108.8%（2020年）</Tag><Head no="3" k={1}>変化と、街の特徴</Head><Foot>夜の人口＝住んでいる人。図はイメージ　{IR}</Foot></AbsoluteFill>;
+};
+const End: React.FC = () => {
+  const t = useT(), g = 840, m = ease(t, at('s5a', 4) - 0.2);
+  return <AbsoluteFill style={{background: DAY}}><SV><Skyline y={g} /><rect y={g} width={1920} height={240} fill="#6f7d88" /><Walk t={t} n={18} /></SV><Tag x={430} y={400} size={68} color="#fff" k={ease(t, at('s5a') + 0.1)}>人と会社が集まる</Tag><Tag x={845} y={400} size={68} color={ORG} k={ease(t, at('s5a', 1) - 0.1)}>→</Tag><Tag x={1370} y={400} size={68} color={YEL} k={ease(t, at('s5a', 1))}>商売・サービスが生まれる</Tag><Tag x={960} y={225} size={80} color={NAVY} fg="#fff" k={m}>福岡市の<span style={{color: YEL}}>稼ぎ方の特徴</span></Tag><Head no="4" k={ease(t, at('s5a') - 0.1)}>まとめ</Head><Foot>図はイメージ</Foot>{t > CR - 0.1 && <CreditsCard at={CR} map={false} src="福岡市経済の概況（2026年9月）、福岡市IR資料（2026年10月）" next="福岡市と北九州市の人口はなぜ逆転したのか" />}</AbsoluteFill>;
+};
+const s = (id: string, k = 0) => at(id, k) - 0.4;
+export const No64: React.FC = () => <Film no="no64" timing={timing} end={DURATION} scenes={[[0, Intro], [s('s1b'), Q], [s('s2a'), Rank], [s('s2b'), Third], [s('s3a'), Top], [s('s4a'), Change], [s('s4b'), Hub], [s('s5a'), End]]} />;
