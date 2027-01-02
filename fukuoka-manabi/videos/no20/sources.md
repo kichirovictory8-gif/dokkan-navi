@@ -16,13 +16,14 @@
 - 人物・建物・船などの絵はイメージで、当時の正確な姿ではない。
 - 地図の福岡・博多の範囲、城の位置はおおよそ。
 - 石垣・橋・門の図は縮尺どおりではない。
+- 出典[E]の旧URL https://museum.city.fukuoka.jp/archives/leaflet/632/index.html は2027年1月2日に404を確認し、同じ展示の公式ページに替えた。
 
 ## 資料URL
 - [A] 福岡市「福岡歴史コラム」（新修 福岡市史） https://www.city.fukuoka.lg.jp/shishi/column_b01.html
 - [B] 福岡市の文化財「博多と福岡」 https://bunkazai.city.fukuoka.lg.jp/fukuoka_histories/detail/1
 - [C] 福岡市博物館 企画展示 No.488 https://museum.city.fukuoka.jp/archives/leaflet/488/index.html
 - [D] 福岡市博物館 企画展示 No.209 https://museum.city.fukuoka.jp/archives/leaflet/209/index.html
-- [E] 福岡市博物館 企画展示 No.632 https://museum.city.fukuoka.jp/archives/leaflet/632/index.html
+- [E] 福岡市博物館 企画展示 No.632 https://museum.city.fukuoka.jp/exhibition/632/
 - [F] 福岡市 文化財の基本方針（PDF）p.21 https://bunkazai.city.fukuoka.lg.jp/files/NewsBlocks/9add22bc-a258-4899-9bd9-a910f1275ee8/value01/3c8a75019e3a259a7d26cd556dd7b600.pdf
 
 ## 素材
